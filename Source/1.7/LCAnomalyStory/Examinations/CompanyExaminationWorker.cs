@@ -4,13 +4,6 @@ using LCAnomalyStory.Defs;
 
 namespace LCAnomalyStory.Examinations
 {
-    public enum ExaminationOutcome
-    {
-        None,
-        Passed,
-        Failed
-    }
-
     public class CompanyExaminationWorker
     {
         public CompanyExaminationDef Def { get; private set; }

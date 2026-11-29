@@ -63,12 +63,4 @@ namespace LCAnomalyStory
             StoryComponents.Development?.RecordStatistic(GameComponent_CompanyDevelopment.StatisticAbnormalitiesExtracted, 1L);
         }
     }
-
-    public static class StoryComponents
-    {
-        public static GameComponent_CompanyDevelopment Development
-        {
-            get { return Current.Game == null ? null : Current.Game.GetComponent<GameComponent_CompanyDevelopment>(); }
-        }
-    }
 }

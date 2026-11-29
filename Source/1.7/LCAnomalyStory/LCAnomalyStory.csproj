@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\RimWorld17.props" />
   <PropertyGroup>
     <AssemblyName>LCAnomalyStory</AssemblyName>
@@ -6,22 +6,53 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Bootstrap.cs" />
-    <Compile Include="Compatibility\ManagedResearch.cs" />
+    <Compile Include="StoryComponents.cs" />
+    <Compile Include="Compatibility\ManagedResearchExtension.cs" />
+    <Compile Include="Compatibility\ManagedResearchUtility.cs" />
 
+    <Compile Include="Components\ExaminationStatus.cs" />
+    <Compile Include="Components\ExaminationRuntime.cs" />
+    <Compile Include="Components\DevelopmentNodeRuntime.cs" />
+    <Compile Include="Components\DirectiveRuntime.cs" />
     <Compile Include="Components\GameComponent_CompanyDevelopment.cs" />
-    <Compile Include="Conditions\DevelopmentConditions.cs" />
+    <Compile Include="Conditions\DevelopmentCondition.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_StatisticAtLeast.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_ThingCountAtLeast.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_CoreAnomalyCountAtLeast.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_AnyCoreStudyLevelAtLeast.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_ExaminationPassed.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_DepartmentPrioritized.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_AnyNodeCompleted.cs" />
     <Compile Include="Debug\DevelopmentDebugActions.cs" />
+    <Compile Include="Defs\DevelopmentNodeKind.cs" />
     <Compile Include="Defs\CompanyDevelopmentDef.cs" />
     <Compile Include="Defs\CompanyDepartmentDef.cs" />
+    <Compile Include="Defs\DirectiveObjective.cs" />
+    <Compile Include="Defs\DirectiveObjective_Statistic.cs" />
     <Compile Include="Defs\CompanyDirectiveDef.cs" />
+    <Compile Include="Defs\ExaminationObjective.cs" />
+    <Compile Include="Defs\ExaminationObjective_Statistic.cs" />
     <Compile Include="Defs\CompanyExaminationDef.cs" />
+    <Compile Include="Examinations\ExaminationOutcome.cs" />
     <Compile Include="Examinations\CompanyExaminationWorker.cs" />
     <Compile Include="Examinations\ExaminationContext.cs" />
-    <Compile Include="Examinations\ExaminationEffects.cs" />
-    <Compile Include="Patches\CoreEventPatches.cs" />
-    <Compile Include="Patches\ResearchPatches.cs" />
+    <Compile Include="Examinations\ExaminationEffect.cs" />
+    <Compile Include="Examinations\ExaminationEffect_WorkSuccessPenalty.cs" />
+    <Compile Include="Examinations\ExaminationEffect_ColonistHediff.cs" />
+    <Compile Include="Examinations\ExaminationEffect_HealLockout.cs" />
+    <Compile Include="Examinations\ExaminationEffect_MentalStressPulse.cs" />
+    <Compile Include="Patches\Patch_CompAbnormality_NotifyStudied.cs" />
+    <Compile Include="Patches\Patch_CompPeBoxProduce_CheckSpawnPeBox.cs" />
+    <Compile Include="Patches\Patch_CompAbnormality_StudySuccessRateCalculate.cs" />
+    <Compile Include="Patches\Patch_ResearchProjectDef_IsHidden.cs" />
+    <Compile Include="Patches\Patch_ResearchProjectDef_CanStartNow.cs" />
+    <Compile Include="Patches\Patch_ResearchManager_SetCurrentProject.cs" />
+    <Compile Include="Patches\Patch_ResearchManager_AddProgress.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Rewards\DevelopmentRewards.cs" />
+    <Compile Include="Rewards\DevelopmentReward.cs" />
+    <Compile Include="Rewards\DevelopmentReward_FinishResearch.cs" />
+    <Compile Include="Rewards\DevelopmentReward_OpenDepartment.cs" />
+    <Compile Include="Rewards\DevelopmentReward_CoreSuppression.cs" />
     <Compile Include="UI\MainTabWindow_CompanyDevelopment.cs" />
     <ProjectReference Include="..\..\..\..\LC Anomaly Core\Source\1.7\LCAnomalyCore\LCAnomalyCore.csproj"><Private>false</Private></ProjectReference>
     <Reference Include="0Harmony"><HintPath>$(HarmonyAssembliesDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>

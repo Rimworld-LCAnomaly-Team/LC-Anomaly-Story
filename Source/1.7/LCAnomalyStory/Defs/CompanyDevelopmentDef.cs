@@ -8,13 +8,6 @@ using Verse;
 
 namespace LCAnomalyStory.Defs
 {
-    public enum DevelopmentNodeKind
-    {
-        Milestone,
-        DepartmentTask,
-        StageGate
-    }
-
     public class CompanyDevelopmentDef : Def
     {
         public int phase;

@@ -7,10 +7,6 @@ using Verse;
 
 namespace LCAnomalyStory.Compatibility
 {
-    public class ManagedResearchExtension : DefModExtension
-    {
-    }
-
     public static class ManagedResearchUtility
     {
         public static bool IsManaged(ResearchProjectDef project)
