@@ -18,6 +18,8 @@
   <LCStory_TrainingPractice.description>优先发展培训工作，培养至少两名 II 级员工并稳定产出 PE-Box，解锁物质转化技术。</LCStory_TrainingPractice.description>
   <LCStory_OrganizationalIntegration.label>组织整合</LCStory_OrganizationalIntegration.label>
   <LCStory_OrganizationalIntegration.description>整合情报与培训实践并收容至少一只 TETH 级以上异想体，正式批准脑啡肽能源发电设施。</LCStory_OrganizationalIntegration.description>
+  <LCStory_DeepBranchExpedition.label>探索深层支部遗迹</LCStory_DeepBranchExpedition.label>
+  <LCStory_DeepBranchExpedition.description>通讯阵列锁定的深层外围支部地下核心区域仍保存着黑匣子档案。派遣远行队突破封锁区并回收深层核心黑匣子，以获取中期战略物资并奠定核心抑制基础。</LCStory_DeepBranchExpedition.description>
   <LCStory_SecurityExpansion.label>安保扩张</LCStory_SecurityExpansion.label>
   <LCStory_SecurityExpansion.description>优先发展安保部，在实战中解除逆卡巴拉熔毁，并解锁高功率脑啡肽发电机组。</LCStory_SecurityExpansion.description>
   <LCStory_CentralCommandEstablishment.label>设立中央本部</LCStory_CentralCommandEstablishment.label>
@@ -30,6 +32,10 @@
   <LCStory_RecordPreservation.description>优先发展记录部，保持三名 III 级员工在岗并完成多次高质量“优”评级工作归档。</LCStory_RecordPreservation.description>
   <LCStory_InstitutionalCrisis.label>制度危机</LCStory_InstitutionalCrisis.label>
   <LCStory_InstitutionalCrisis.description>收容 WAW 级以上高危异想体并成功应对三次逆卡巴拉熔毁，正式开启研发/提取部深层权限。</LCStory_InstitutionalCrisis.description>
+  <LCStory_SunkenVaultExpedition.label>探索沉没军械支部</LCStory_SunkenVaultExpedition.label>
+  <LCStory_SunkenVaultExpedition.description>遥测阵列定位到一座掩埋在深层底部的沉没下层支部遗址，内部维持着三级警报并封存着高阶 E.G.O 军械库档案。突入封锁区并夺回沉没军械黑匣终端。</LCStory_SunkenVaultExpedition.description>
   <LCStory_CorporateEndgame.label>分部终局架构</LCStory_CorporateEndgame.label>
   <LCStory_CorporateEndgame.description>打造一支全副武装 E.G.O 的 IV 级精锐员工队伍，将图鉴认知推进至 IV 级并度过五次熔毁，成立架构部。</LCStory_CorporateEndgame.description>
+  <LCStory_AbyssalOriginExpedition.label>突袭旧日核心圣所（可选终局）</LCStory_AbyssalOriginExpedition.label>
+  <LCStory_AbyssalOriginExpedition.description>向旧翼最深处的渊底核心圣所发起可选的高烈度远征挑战。迎战三级警报峰值下的 ALEPH 级实体与收尾人协议残影，夺取旧日之光圣所核心档案。</LCStory_AbyssalOriginExpedition.description>
 </LanguageData>

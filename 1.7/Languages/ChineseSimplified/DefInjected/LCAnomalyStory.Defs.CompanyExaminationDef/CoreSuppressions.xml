@@ -12,4 +12,12 @@
   <LCStory_CoreSuppression_Gebura.description>高强度军械镇压压力测试（工作成功率 -18% 并伴随更强的精神压力脉冲）。完成十二次有效工作并提取一件 E.G.O 装备以掌控惩戒教条。</LCStory_CoreSuppression_Gebura.description>
   <LCStory_CoreSuppression_Binah.label>研发部核心抑制 — 调律者</LCStory_CoreSuppression_Binah.label>
   <LCStory_CoreSuppression_Binah.description>深层 Cogito 反噬（工作成功率 -20% 并伴随持续精神侵蚀）。完成十二次有效工作并生产八十点 PE-Box 以掌握深层提取锻造。</LCStory_CoreSuppression_Binah.description>
+  <LCStory_CoreSuppression_Tiphereth.label>中央本部核心抑制 — 存在之意义的期盼</LCStory_CoreSuppression_Tiphereth.label>
+  <LCStory_CoreSuppression_Tiphereth.description>双层扇区调度超负荷测试（工作成功率 -12% 并伴随持续精神压力脉冲）。在高压下完成十次有效工作并生产五十五点 PE-Box，接纳丧失与延续的意义。</LCStory_CoreSuppression_Tiphereth.description>
+  <LCStory_CoreSuppression_Chesed.label>福利部核心抑制 — 可以被信赖的某人</LCStory_CoreSuppression_Chesed.label>
+  <LCStory_CoreSuppression_Chesed.description>物资与能源配给陷入极度紧缩（工作成功率 -15% 且核心自动恢复压制）。取得八次“优”评级工作并生产七十点 PE-Box，在绝境中凝聚团队信任。</LCStory_CoreSuppression_Chesed.description>
+  <LCStory_CoreSuppression_Hokma.label>记录部核心抑制 — 接纳过去，创造未来的目光</LCStory_CoreSuppression_Hokma.label>
+  <LCStory_CoreSuppression_Hokma.description>全设施进入高熵时序滞缓减益（移动速度与工作速度 -20%、精神压力上升）。在凝滞的时间流中完成十二次有效工作并生产九十点 PE-Box。</LCStory_CoreSuppression_Hokma.description>
+  <LCStory_Exam_RimLightFinale.label>构筑部终局共鸣 — 边缘光之树升格</LCStory_Exam_RimLightFinale.label>
+  <LCStory_Exam_RimLightFinale.description>最后的总清算考验（工作成功率 -20%、高频精神冲击且部门再生停摆）。在全部核心抑制余波中完成十六次有效工作并提炼一百二十点 PE-Box，点燃属于边缘分部的光之树。</LCStory_Exam_RimLightFinale.description>
 </LanguageData>

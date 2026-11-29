@@ -98,4 +98,129 @@
   <LCStory_LetterMainTerminalBody>{0} 成功破译了废弃支部主控终端内残留的加密协议，取回了完整的异想体收容墙、强化门与收容室控制终端工程图（已解锁「异常收容」）。</LCStory_LetterMainTerminalBody>
   <LCStory_LetterCogitoCacheTitle>已回收：Cogito 制备与员工档案</LCStory_LetterCogitoCacheTitle>
   <LCStory_LetterCogitoCacheBody>{0} 从破裂的休眠罐旁抢救出了 Cogito 处理协议与幸存物资，殖民地现已掌握员工心理属性测定与脑脊髓神经改造技术（已解锁「Cogito 应用」）。</LCStory_LetterCogitoCacheBody>
+
+  <!-- 控制台标签页与阶段导航 -->
+  <LCStory_Tab_Tree>发展脉络</LCStory_Tab_Tree>
+  <LCStory_Tab_Departments>部门与抑制</LCStory_Tab_Departments>
+  <LCStory_Tab_Chronicles>分部档案</LCStory_Tab_Chronicles>
+  <LCStory_PhaseFilterAll>全部 ({0}/{1})</LCStory_PhaseFilterAll>
+  <LCStory_PhaseShort_0>P0 ({0}/{1})</LCStory_PhaseShort_0>
+  <LCStory_PhaseShort_1>P1 ({0}/{1})</LCStory_PhaseShort_1>
+  <LCStory_PhaseShort_2>P2 ({0}/{1})</LCStory_PhaseShort_2>
+  <LCStory_PhaseShort_3>P3 ({0}/{1})</LCStory_PhaseShort_3>
+  <LCStory_PhaseShort_4>P4 ({0}/{1})</LCStory_PhaseShort_4>
+  <LCStory_PhaseShort_5>P5 ({0}/{1})</LCStory_PhaseShort_5>
+  <LCStory_PhaseBanner>阶段 {0}</LCStory_PhaseBanner>
+
+  <!-- 部门与核心抑制管理卡片 -->
+  <LCStory_DeptStatus_Open>已正式开放</LCStory_DeptStatus_Open>
+  <LCStory_DeptStatus_Prioritized>当前优先推进</LCStory_DeptStatus_Prioritized>
+  <LCStory_DeptStatus_Pending>待开放（可设为优先）</LCStory_DeptStatus_Pending>
+  <LCStory_DeptStatus_Locked>阶段 {0} 后开放</LCStory_DeptStatus_Locked>
+  <LCStory_DeptSuppression_Done>抑制状态：已完成（{0}）</LCStory_DeptSuppression_Done>
+  <LCStory_DeptSuppression_Active>抑制状态：抑制进行中（剩余 {0}）</LCStory_DeptSuppression_Active>
+  <LCStory_DeptSuppression_Ready>抑制状态：待完成（{0}）</LCStory_DeptSuppression_Ready>
+  <LCStory_DeptSuppression_None>抑制状态：该部门无独立抑制协议</LCStory_DeptSuppression_None>
+  <LCStory_DeptAction_SetPriority>设为优先部门</LCStory_DeptAction_SetPriority>
+  <LCStory_DeptAction_Prioritized>已设为优先</LCStory_DeptAction_Prioritized>
+  <LCStory_DeptAction_InspectNode>查看关联节点</LCStory_DeptAction_InspectNode>
+
+  <!-- 分部纪事档案库 -->
+  <LCStory_Chronicle_LockedEntry>[加密档案 — 阶段 {0} 权限不足]</LCStory_Chronicle_LockedEntry>
+  <LCStory_Chronicle_LockedHint>完成发展节点“{0}”后，可解密此段边缘独立分部档案纪事。</LCStory_Chronicle_LockedHint>
+  <LCStory_Chronicle_SelectPrompt>从左侧档案列表选择一条分部纪事以阅读完整记录。</LCStory_Chronicle_SelectPrompt>
+
+  <!-- 新增条件与奖励文本 -->
+  <LCStory_Condition_CoreSuppressions>已完成核心抑制数</LCStory_Condition_CoreSuppressions>
+  <LCStory_Condition_DeepCoreRecovered>回收深层支部核心黑匣子</LCStory_Condition_DeepCoreRecovered>
+  <LCStory_Reward_CoreSuppression_Tiphereth>核心抑制（中央本部）：跨扇区员工精神崩溃阈值永久 -10%</LCStory_Reward_CoreSuppression_Tiphereth>
+  <LCStory_Reward_CoreSuppression_Chesed>核心抑制（福利部）：额外 PE-Box 概率 +15% 且工作成功率 +8%</LCStory_Reward_CoreSuppression_Chesed>
+  <LCStory_Reward_CoreSuppression_Hokma>核心抑制（记录部）：全员全局工作速度再 +10% 且研究速度 +15%</LCStory_Reward_CoreSuppression_Hokma>
+  <LCStory_Reward_RimBranchVictory>边缘光之树升格：全设施额外 PE-Box 概率 +15%、四维训练 +50% 并达成边缘分部终局</LCStory_Reward_RimBranchVictory>
+
+  <!-- T2 深层支部核心遗迹与终局对话 -->
+  <LCStory_LocateDeepBranch>定位深层遗迹</LCStory_LocateDeepBranch>
+  <LCStory_ScanDeepBranch>扫描深层脉冲</LCStory_ScanDeepBranch>
+  <LCStory_DeepBranchLocked>需先整合上层部门（完成“组织整合”）。</LCStory_DeepBranchLocked>
+  <LCStory_DeepBranchComplete>已完成深层支部核心黑匣子回收。</LCStory_DeepBranchComplete>
+  <LCStory_DeepBranchArrivedText>探索队已抵达深层支部核心遗迹南侧入口外围（二级警报持续回响）。请做好重火力与抗精神侵蚀准备：深层走廊盘踞着出逃的 HE/TETH 级异想体、5 名高阶癫狂员工、4 名恐慌文职与 6 只游荡罪种。突入中央与东西隔舱，夺取「深层核心黑匣子终端」。</LCStory_DeepBranchArrivedText>
+  <LCStory_Action_RecoverDeepCoreVault>破译深层核心黑匣子</LCStory_Action_RecoverDeepCoreVault>
+  <LCStory_LetterDeepBranchDiscoveredTitle>深层信号锁定：地下核区遗迹</LCStory_LetterDeepBranchDiscoveredTitle>
+  <LCStory_LetterDeepBranchDiscoveredText>随着情报部与培训部完成组织整合，殖民地截获了一段来自更深地下扇区的加密脉冲。那是一座被遗忘的深层支部遗迹，内藏决定高能能源配比与核心抑制协议的「深层核心黑匣子终端」，但也充斥着二级警报下的出逃异想体与狂暴员工。\n\n组建精锐远行队，抢在信号彻底熄灭前夺回黑匣子吧。</LCStory_LetterDeepBranchDiscoveredText>
+  <LCStory_LetterDeepCoreVaultTitle>已回收：深层支部黑匣子</LCStory_LetterDeepCoreVaultTitle>
+  <LCStory_LetterDeepCoreVaultBody>{0} 成功解封了深层核心黑匣子终端，取回了旧世界分部的应急超凡物资与高层抑制密钥。边缘独立分部现已具备冲击各部门核心抑制的底气。</LCStory_LetterDeepCoreVaultBody>
+  <LCStory_VictoryDialogTitle>边缘之光 — 光之树升格</LCStory_VictoryDialogTitle>
+  <LCStory_VictoryDialogText>当最后一组逆卡巴拉稳定回路锁止、一万倍稀释的光之种共鸣掠过边缘星域的夜空，这座从废弃支部废墟中重建起来的独立分部终于摆脱了旧翼宿命的循环。\n\n你们没有沦为公司总部冷冰冰的燃料，而是用血、E.G.O 与未曾熄灭的人性，在边缘世界点亮了一株属于自己的光之树。\n\n请选择立即观看胜利通关致谢，或保留当前殖民地档案继续书写你们的故事。</LCStory_VictoryDialogText>
+  <LCStory_VictoryDialogContinue>继续经营分部</LCStory_VictoryDialogContinue>
+  <LCStory_VictoryDialogShowCredits>播放通关致谢</LCStory_VictoryDialogShowCredits>
+  <LCStory_VictoryCreditsIntro>在旧世界崩塌的白夜余烬之上，一座独立的边缘分部点亮了属于自己的光之树。</LCStory_VictoryCreditsIntro>
+  <LCStory_VictoryCreditsEnding>愿每一个曾凝视深渊的人，都能在这片边缘土地上拥有抬起头的明天。</LCStory_VictoryCreditsEnding>
+
+  <!-- 原创分部剧情纪事档案（阶段 0–5） -->
+  <LCStory_Chronicle_OriginTerminalTitle>档案 00-A · 废墟里的第一道电报</LCStory_Chronicle_OriginTerminalTitle>
+  <LCStory_Chronicle_OriginTerminalText>废弃支部的一级警报仍在灰尘与铁锈之间回响。我们在失血的走廊尽头撬开了主控终端的外壳——屏幕闪烁着 Lobotomy Corporation 残留的加密自检字样。\n\n没有人再期待总部会派来救援班车了。但只要把这些收容墙与终端蓝图带回殖民地，我们至少不用在毫无防备的黑夜里面对那些名字都不能提的东西。</LCStory_Chronicle_OriginTerminalText>
+  <LCStory_Chronicle_OriginCogitoTitle>档案 00-B · 冻土之下的泉水</LCStory_Chronicle_OriginCogitoTitle>
+  <LCStory_Chronicle_OriginCogitoText>在布满裂痕的 Cogito 休眠罐旁，最后一名留守医官把日志封进了铁盒：“水井早已被埋葬，而我们提取的不过是他人噩梦里渗出的露水。”\n\n带着这些残破的神经改造协议回到地面吧。若想在这片边缘世界驾驭异想体，员工们终究需要直面内心深处的勇气、谨慎、自律与正义。</LCStory_Chronicle_OriginCogitoText>
+  <LCStory_Chronicle_CompanyCharterTitle>档案 01-A · 边缘独立分部挂牌</LCStory_Chronicle_CompanyCharterTitle>
+  <LCStory_Chronicle_CompanyCharterText>收容室控制终端的绿色指示灯终于亮起，来自废墟深处的一罪与百善被重新安放于高墙之后。没有任何翼的批准印章，也没有冷酷的中央AI监看屏幕——这里只有我们亲手立下的规章。\n\n随着提取井发出低沉的嗡鸣，一段既非救赎也非奴役的新分部纪元正式启程。</LCStory_Chronicle_CompanyCharterText>
+  <LCStory_Chronicle_FoundationTitle>档案 01-B · 从一到多的界线</LCStory_Chronicle_FoundationTitle>
+  <LCStory_Chronicle_FoundationText>第二只异想体被登记进图鉴的那天，第一批真正意义上的 II 级员工也换上了标准化的工作护服。收容不再只是侥幸，而是轮班、观察笔记与一次次克制的对话。\n\n我们开始明白，可怕的从来不是未知，而是把未知当成理所当然的工具。</LCStory_Chronicle_FoundationText>
+  <LCStory_Chronicle_BasicEnergyTitle>档案 01-C · 第一桶微亮的 PE-Box</LCStory_Chronicle_BasicEnergyTitle>
+  <LCStory_Chronicle_BasicEnergyText>稳定度考核在零星的警笛声中惊险过关。第一批高纯度 PE-Box 被提炼成澄蓝色的脑啡肽，为寒冷的边缘哨站带来了前所未有的热能与光亮。\n\n控制部的大门随之开启——主管，请务必抓紧手中的指令表，别让效率吞噬掉同伴的名字。</LCStory_Chronicle_BasicEnergyText>
+  <LCStory_Chronicle_UpperIntegrationTitle>档案 02-A · 上层整合与双翼并转</LCStory_Chronicle_UpperIntegrationTitle>
+  <LCStory_Chronicle_UpperIntegrationText>情报部的加密归档与培训部的新兵教纲终于汇合在同一张调度蓝图上。第一台脑啡肽能源机组轰然启动，取代了粗糙的木柴与地热引擎。\n\n可谁也没料到，能源管线的震动唤醒了埋藏在地壳更深处的另一段求救频率……</LCStory_Chronicle_UpperIntegrationText>
+  <LCStory_Chronicle_DeepBranchTitle>档案 02-B · 黑匣子里的总部密令</LCStory_Chronicle_DeepBranchTitle>
+  <LCStory_Chronicle_DeepBranchText>在二级警报刺耳的红光与癫狂守卫的拦截中，远行队撬开了深层核心黑匣子。里面没有黄金与神迹，只有总部在末日来临前发往外围各支部的密令：“若光之树无法在这里扎根，便将火种散往无名之地。”\n\n现在，整座分部的核心抑制权限已经对我们敞开。</LCStory_Chronicle_DeepBranchText>
+  <LCStory_Chronicle_InstitutionalCrisisTitle>档案 04-A · 制度的裂纹与深层提取</LCStory_Chronicle_InstitutionalCrisisTitle>
+  <LCStory_Chronicle_InstitutionalCrisisText>当 WAW 级的庞然阴影开始叩击收容门，三次逆卡巴拉熔毁的警报几乎震碎控制室的玻璃。单纯靠热情与肉体无法撑过这样的夜晚。\n\n我们不得不叩响研发与提取部的深层铁门——那里不仅锻造 E.G.O 武装，也质问着我们究竟为了什么而挥剑。</LCStory_Chronicle_InstitutionalCrisisText>
+  <LCStory_Chronicle_CorporateEndgameTitle>档案 05-A · 构筑最终之夜前夕</LCStory_Chronicle_CorporateEndgameTitle>
+  <LCStory_Chronicle_CorporateEndgameText>全副武装 E.G.O 的 IV 级精锐小队在走廊尽头列队就位，五次熔毁留下的焦痕清晰地刻在每一面装甲板上。构筑部的蓝图终于铺展在主控桌上——这不是为了复制总部的惨剧，而是为了向这片荒原宣告：我们已准备好迎接最后的共鸣。</LCStory_Chronicle_CorporateEndgameText>
+  <LCStory_Chronicle_SuppressMalkuthTitle>核心抑制 · 控制部：挺直腰板的意志</LCStory_Chronicle_SuppressMalkuthTitle>
+  <LCStory_Chronicle_SuppressMalkuthText>“请看着我！只要还能照着手册做完每一件事，就证明我并不是无能为力的……”\n\n当错乱的指令灯逐渐恢复清明，控制部核心不再盲目渴求不可能的完美。每一个奔跑在廊道上的身影，都记住了在混乱中保持秩序的步调。</LCStory_Chronicle_SuppressMalkuthText>
+  <LCStory_Chronicle_SuppressYesodTitle>核心抑制 · 情报部：保持理智的克制</LCStory_Chronicle_SuppressYesodTitle>
+  <LCStory_Chronicle_SuppressYesodText>“别被表象和情绪遮住眼睛，去记录真实发生了什么。”\n\n穿透扭曲的遥测噪声后，情报部学会了在直面血淋淋的事实时依然保持精准与慈悲。研究报告不再是冷冰冰的遮羞布，而是守护生者的盾牌。</LCStory_Chronicle_SuppressYesodText>
+  <LCStory_Chronicle_SuppressHodTitle>核心抑制 · 培训部：想要成为好人的希望</LCStory_Chronicle_SuppressHodTitle>
+  <LCStory_Chronicle_SuppressHodText>“即便曾犯下不可挽回的怯懦与背叛，我还是想教好每一个刚踏进这里的孩子。”\n\n在全身乏力的沉重枷锁下完成了十次艰难收容，培训部终于接纳了自己残缺的善意——真正的成长，始于坦诚自身的软弱。</LCStory_Chronicle_SuppressHodText>
+  <LCStory_Chronicle_SuppressNetzachTitle>核心抑制 · 安保部：活下去的勇气</LCStory_Chronicle_SuppressNetzachTitle>
+  <LCStory_Chronicle_SuppressNetzachText>“既然连再生器都停了，那这次……就由我们自己互相照看好吧。”\n\n没有自动医疗喷雾的庇护，一线人员却在彼此的掩护下挺过了漫长的班次。那杯总是冰凉的罐装啤酒，第一次尝出了微小的明天。</LCStory_Chronicle_SuppressNetzachText>
+  <LCStory_Chronicle_SuppressTipherethTitle>核心抑制 · 中央本部：存在之意义的期盼</LCStory_Chronicle_SuppressTipherethTitle>
+  <LCStory_Chronicle_SuppressTipherethText>“无论失去过多少次，留下来的人都必须把尚未完成的那一半路走完。”\n\n双层扇区的共鸣归于平静，中央调度台再也不需要用冷漠来掩饰失去的痛楚。员工们的心防变得前所未有的坚韧。</LCStory_Chronicle_SuppressTipherethText>
+  <LCStory_Chronicle_SuppressChesedTitle>核心抑制 · 福利部：可以被信赖的某人</LCStory_Chronicle_SuppressChesedTitle>
+  <LCStory_Chronicle_SuppressChesedText>“好吧，就算咖啡见底、配给归零，我也不会再把你们推上无谓的牺牲席了。”\n\n绝境中的并肩作战让孤立的各个隔舱连成一体，福利部的每一个决定终于有了承担责任的温度与丰厚回报。</LCStory_Chronicle_SuppressChesedText>
+  <LCStory_Chronicle_SuppressGeburaTitle>核心抑制 · 惩戒部：守护他人的勇气</LCStory_Chronicle_SuppressGeburaTitle>
+  <LCStory_Chronicle_SuppressGeburaText>“别把 E.G.O 当成发泄仇恨的凶器——举起它，只为了不再让任何人被撕碎。”\n\n当猩红的怒火收敛为沉静的剑意，惩戒部赋予了整座分部更沉稳的武装承载能力与战术支援底线。</LCStory_Chronicle_SuppressGeburaText>
+  <LCStory_Chronicle_SuppressHokmaTitle>核心抑制 · 记录部：接纳过去，创造未来的目光</LCStory_Chronicle_SuppressHokmaTitle>
+  <LCStory_Chronicle_SuppressHokmaText>“时间的齿轮不会倒转，可正因如此，此刻迈出的每一步才有重量。”\n\n在几近凝固的高熵时滞里，记录部放下了对旧日幽灵的执念，将严谨与专注刻进了分部永恒的脉搏。</LCStory_Chronicle_SuppressHokmaText>
+  <LCStory_Chronicle_SuppressBinahTitle>核心抑制 · 研发部：调律者</LCStory_Chronicle_SuppressBinahTitle>
+  <LCStory_Chronicle_SuppressBinahText>“茶还温热着。既然你们敢把深渊反复抽丝剥茧，我便看看这片土地能开出什么花。”\n\n直面 Cogito 最深层的反噬后，研发部揭开了万物潜能二次提取的奥秘，古老而锋利的技艺归于守护者之手。</LCStory_Chronicle_SuppressBinahText>
+  <LCStory_Chronicle_RimLightTitle>终章纪事 · 边缘世界的光之树</LCStory_Chronicle_RimLightTitle>
+  <LCStory_Chronicle_RimLightText>九重部门核心抑制的共鸣在构筑部顶端交汇。纯净而不灼人的金白光柱穿过殖民地的天窗，映照着每一位幸存与并肩而立的员工。\n\n昔日遗弃于边缘星域的废墟支部，如今已蜕变为真正独立的“新光分部”——既承载了 L 社所有血泪与智慧，又不再受困于任何人的剧本。你们赢了。</LCStory_Chronicle_RimLightText>
+
+  <!-- T3 沉没军械支部与 T4 旧日核心圣所 -->
+  <LCStory_Condition_SunkenVaultRecovered>回收沉没 E.G.O 军械黑匣库</LCStory_Condition_SunkenVaultRecovered>
+  <LCStory_Condition_AbyssalOriginRecovered>回收旧日之光圣所核心库</LCStory_Condition_AbyssalOriginRecovered>
+  <LCStory_LocateSunkenVault>定位沉没军械库</LCStory_LocateSunkenVault>
+  <LCStory_ScanSunkenVault>扫描沉没支部</LCStory_ScanSunkenVault>
+  <LCStory_SunkenVaultLocked>需先通过阶段四“制度危机”。</LCStory_SunkenVaultLocked>
+  <LCStory_SunkenVaultComplete>已完成沉没军械支部档案回收。</LCStory_SunkenVaultComplete>
+  <LCStory_LocateAbyssalOrigin>定位旧日圣所</LCStory_LocateAbyssalOrigin>
+  <LCStory_ScanAbyssalOrigin>扫描圣所脉冲</LCStory_ScanAbyssalOrigin>
+  <LCStory_AbyssalOriginLocked>需先完成阶段五“分部终局架构”。</LCStory_AbyssalOriginLocked>
+  <LCStory_AbyssalOriginComplete>已完成旧日核心圣所探索。</LCStory_AbyssalOriginComplete>
+  <LCStory_SunkenVaultArrivedText>探索队已抵达沉没 E.G.O 军械支部南侧入口外围（三级警报正在回响）。做好与 WAW/HE 级出逃异想体及 6 名配备高阶 E.G.O 的 IV 级癫狂精锐正面交火的准备，突入北翼夺取「沉没 E.G.O 军械黑匣库」。</LCStory_SunkenVaultArrivedText>
+  <LCStory_AbyssalOriginArrivedText>探索队已抵达旧日核心圣所南侧气闸外围（最高级三级警报响彻穹顶）。ALEPH 级出逃实体、白昼收尾人残影与全副武装的 V 级癫狂守卫就在门后，击溃他们并解封北翼的「旧日之光圣所核心库」。</LCStory_AbyssalOriginArrivedText>
+  <LCStory_Action_RecoverSunkenVault>破译沉没军械黑匣库</LCStory_Action_RecoverSunkenVault>
+  <LCStory_Action_RecoverAbyssalOrigin>解封旧日之光圣所核心库</LCStory_Action_RecoverAbyssalOrigin>
+  <LCStory_LetterSunkenVaultDiscoveredTitle>三级警报残响：沉没军械支部</LCStory_LetterSunkenVaultDiscoveredTitle>
+  <LCStory_LetterSunkenVaultDiscoveredText>研发部深层权限开启后，深空侦测阵列捕捉到了封存于海底岩层下的沉没军械支部求救信号。\n\n该设施维持着恒定三级警报，内部封存着整套 WAW 级 E.G.O 原型与高纯度脑啡肽储备，但也盘踞着出逃的 WAW 级异想体与癫狂老兵。这是检验后期武装班组的理想战场。</LCStory_LetterSunkenVaultDiscoveredText>
+  <LCStory_LetterAbyssalOriginDiscoveredTitle>终极坐标解密：旧日核心圣所</LCStory_LetterAbyssalOriginDiscoveredTitle>
+  <LCStory_LetterAbyssalOriginDiscoveredText>构筑部成立后，主控台在最高密级分区解密了一处从未写入公文体系的“旧日核心圣所”坐标。\n\n这座可选挑战遗迹被死死锁在三级警报峰值中，守卫包含 ALEPH 级出逃异想体、白昼收尾人以及全副武装的 V 级癫狂精锐。攻克它虽非迈向光之树终局的强制条件，但唯有真正的最强班组方能取回其中沉睡的 ALEPH 级传世武装。</LCStory_LetterAbyssalOriginDiscoveredText>
+  <LCStory_LetterSunkenVaultTitle>已回收：沉没军械支部黑匣</LCStory_LetterSunkenVaultTitle>
+  <LCStory_LetterSunkenVaultBody>{0} 成功解封了沉没 E.G.O 军械黑匣库，夺回了一件成品 WAW/HE 级 E.G.O 武器、K 公司安瓿以及大量高纯度脑啡肽能源。</LCStory_LetterSunkenVaultBody>
+  <LCStory_LetterAbyssalOriginTitle>已解封：旧日之光圣所遗珍</LCStory_LetterAbyssalOriginTitle>
+  <LCStory_LetterAbyssalOriginBody>{0} 穿过血与光铸就的廊道，亲手开启了旧日之光圣所核心库，取回了成品 ALEPH 级 E.G.O 装备与珍稀神经改造物资。</LCStory_LetterAbyssalOriginBody>
+  <LCStory_Chronicle_SunkenVaultTitle>档案 04-B · 沉没军械库的火种</LCStory_Chronicle_SunkenVaultTitle>
+  <LCStory_Chronicle_SunkenVaultText>三级警报的猩红光束劈开沉没隔舱的水雾。昔日精锐小队早已在互相残杀与 WAW 异想体的狂潮中化为执念，但军械黑匣库依旧完好无损。\n\n擦去原型兵器上的铁锈与脑啡肽结晶，这批被深埋于地底的武装，终于再次回到理智尚未熄灭的人类手中。</LCStory_Chronicle_SunkenVaultText>
+  <LCStory_Chronicle_AbyssalOriginTitle>档案 05-B · 旧日圣所的最后回声</LCStory_Chronicle_AbyssalOriginTitle>
+  <LCStory_Chronicle_AbyssalOriginText>即便旧翼总部的白昼收尾人与深渊中的 ALEPH 实体一同阻挡在最后那扇门前，我们的精锐班组依然以血肉与 E.G.O 的共鸣劈开了前路。\n\n当圣所核心黑匣停止闪烁，过往那个无止境循环的“公司噩梦”也随之彻底落幕——从此以后，边缘世界只有我们的名字。</LCStory_Chronicle_AbyssalOriginText>
 </LanguageData>

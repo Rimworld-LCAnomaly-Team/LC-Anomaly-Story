@@ -170,4 +170,126 @@
       </li>
     </objectives>
   </LCAnomalyStory.Defs.CompanyExaminationDef>
+
+  <!-- 7. Central Command Core Suppression (Tiphereth) -->
+  <LCAnomalyStory.Defs.CompanyExaminationDef>
+    <defName>LCStory_CoreSuppression_Tiphereth</defName>
+    <label>Central Command Core Suppression — Expectations of the Twin Wings</label>
+    <description>Central Command synchronization enters overpressure (-14% work success rate and periodic mental stress pulses). Complete ten valid works and produce fifty-five PE-Box before the suppression window ends.</description>
+    <durationTicks>90000</durationTicks>
+    <retryCooldownTicks>45000</retryCooldownTicks>
+    <workerTickInterval>60</workerTickInterval>
+    <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
+        <amount>0.14</amount>
+      </li>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
+        <intervalTicks>3500</intervalTicks>
+        <severity>0.05</severity>
+      </li>
+    </effects>
+    <objectives>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_ValidWorks</labelKey>
+        <statistic>validWorks</statistic>
+        <target>10</target>
+      </li>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_PEBox</labelKey>
+        <statistic>peBoxProduced</statistic>
+        <target>55</target>
+      </li>
+    </objectives>
+  </LCAnomalyStory.Defs.CompanyExaminationDef>
+
+  <!-- 8. Welfare Team Core Suppression (Chesed) -->
+  <LCAnomalyStory.Defs.CompanyExaminationDef>
+    <defName>LCStory_CoreSuppression_Chesed</defName>
+    <label>Welfare Core Suppression — Those Who Could Save, Yet Stood By</label>
+    <description>Department Core room regenerators lock offline while work reliability degrades (-14% work success rate). Complete ten valid works and produce sixty PE-Box under austere emergency rations.</description>
+    <durationTicks>90000</durationTicks>
+    <retryCooldownTicks>45000</retryCooldownTicks>
+    <workerTickInterval>60</workerTickInterval>
+    <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_HealLockout" />
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
+        <amount>0.14</amount>
+      </li>
+    </effects>
+    <objectives>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_ValidWorks</labelKey>
+        <statistic>validWorks</statistic>
+        <target>10</target>
+      </li>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_PEBox</labelKey>
+        <statistic>peBoxProduced</statistic>
+        <target>60</target>
+      </li>
+    </objectives>
+  </LCAnomalyStory.Defs.CompanyExaminationDef>
+
+  <!-- 9. Record Team Core Suppression (Hokma) -->
+  <LCAnomalyStory.Defs.CompanyExaminationDef>
+    <defName>LCStory_CoreSuppression_Hokma</defName>
+    <label>Record Core Suppression — The Price of Silence</label>
+    <description>Temporal distortion oppresses the entire branch (LC_CoreSuppression_HokmaDebuff and periodic mental stress pulses). Deliver ten Good-grade works and produce seventy PE-Box before time runs out.</description>
+    <durationTicks>105000</durationTicks>
+    <retryCooldownTicks>60000</retryCooldownTicks>
+    <workerTickInterval>60</workerTickInterval>
+    <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_ColonistHediff">
+        <hediff>LC_CoreSuppression_HokmaDebuff</hediff>
+      </li>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
+        <intervalTicks>3400</intervalTicks>
+        <severity>0.05</severity>
+      </li>
+    </effects>
+    <objectives>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_GoodWorks</labelKey>
+        <statistic>goodWorks</statistic>
+        <target>10</target>
+      </li>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_PEBox</labelKey>
+        <statistic>peBoxProduced</statistic>
+        <target>70</target>
+      </li>
+    </objectives>
+  </LCAnomalyStory.Defs.CompanyExaminationDef>
+
+  <!-- 10. Phase 5 Finale Assessment: RimLight Ascension -->
+  <LCAnomalyStory.Defs.CompanyExaminationDef>
+    <defName>LCStory_Exam_RimLightFinale</defName>
+    <label>Architecture Final Sequence — Light on the Outer Rim</label>
+    <description>All branch systems push to critical threshold (-18% work success rate, room regenerator lockout, and sustained mental stress pulses). Complete fourteen valid works and extract one hundred twenty PE-Box to ignite the independent RimWorld Branch.</description>
+    <durationTicks>120000</durationTicks>
+    <retryCooldownTicks>60000</retryCooldownTicks>
+    <workerTickInterval>60</workerTickInterval>
+    <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
+        <amount>0.18</amount>
+      </li>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_HealLockout" />
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
+        <intervalTicks>3200</intervalTicks>
+        <severity>0.06</severity>
+      </li>
+    </effects>
+    <objectives>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_ValidWorks</labelKey>
+        <statistic>validWorks</statistic>
+        <target>14</target>
+      </li>
+      <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
+        <labelKey>LCStory_Condition_PEBox</labelKey>
+        <statistic>peBoxProduced</statistic>
+        <target>120</target>
+      </li>
+    </objectives>
+  </LCAnomalyStory.Defs.CompanyExaminationDef>
 </Defs>

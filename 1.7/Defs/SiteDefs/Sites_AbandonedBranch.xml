@@ -22,4 +22,73 @@
     <order>460</order>
     <genStep Class="LCAnomalyStory.Sites.GenStep_AbandonedBranchEntry" />
   </GenStepDef>
+
+  <SitePartDef>
+    <defName>LCStory_DeepBranchRuin</defName>
+    <label>runaway middle-wing L-Corp branch</label>
+    <description>A sealed mid-wing Lobotomy Corporation branch complex frozen in perpetual Second Warning. Wandering HE-class abnormalities, 6 Peccatula, 5 veteran maddened staff, 4 panicked clerks, and an intact deep-core black-box archive await inside its single front airlock.</description>
+    <workerClass>LCAnomalyStory.Sites.SitePartWorker_DeepBranchRuin</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <forceExitAndRemoveMapCountdownDurationDays>7</forceExitAndRemoveMapCountdownDurationDays>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minMapSize>(150, 1, 150)</minMapSize>
+    <tags>
+      <li>LCStory_DeepBranchRuin</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>LCStory_GenStep_DeepBranchRuin</defName>
+    <linkWithSite>LCStory_DeepBranchRuin</linkWithSite>
+    <order>460</order>
+    <genStep Class="LCAnomalyStory.Sites.GenStep_DeepBranchRuin" />
+  </GenStepDef>
+
+  <SitePartDef>
+    <defName>LCStory_SunkenVaultBranch</defName>
+    <label>sunken E.G.O armory branch</label>
+    <description>A high-pressure submerged Lobotomy Corporation branch trapped under Third Warning. Wandering WAW-class abnormalities, 6 Peccatula, 6 E.G.O-armed Level IV elites, 3 panicked clerks, and a sealed E.G.O armory black-box archive await inside its single front airlock.</description>
+    <workerClass>LCAnomalyStory.Sites.SitePartWorker_SunkenVaultBranch</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <forceExitAndRemoveMapCountdownDurationDays>8</forceExitAndRemoveMapCountdownDurationDays>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minMapSize>(150, 1, 150)</minMapSize>
+    <tags>
+      <li>LCStory_SunkenVaultBranch</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>LCStory_GenStep_SunkenVaultBranch</defName>
+    <linkWithSite>LCStory_SunkenVaultBranch</linkWithSite>
+    <order>460</order>
+    <genStep Class="LCAnomalyStory.Sites.GenStep_SunkenVaultBranch" />
+  </GenStepDef>
+
+  <SitePartDef>
+    <defName>LCStory_AbyssalOriginBranch</defName>
+    <label>abyssal origin sanctuary branch</label>
+    <description>An apex subterranean Lobotomy Corporation sanctuary sealed under maximum Third Warning. ALEPH-class escaped entities, apex E.G.O elites, White Fixer protocols, 6 Peccatula, and the Old Wing Origin Archive rest behind its single airlock.</description>
+    <workerClass>LCAnomalyStory.Sites.SitePartWorker_AbyssalOriginBranch</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <forceExitAndRemoveMapCountdownDurationDays>9</forceExitAndRemoveMapCountdownDurationDays>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minMapSize>(150, 1, 150)</minMapSize>
+    <tags>
+      <li>LCStory_AbyssalOriginBranch</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>LCStory_GenStep_AbyssalOriginBranch</defName>
+    <linkWithSite>LCStory_AbyssalOriginBranch</linkWithSite>
+    <order>460</order>
+    <genStep Class="LCAnomalyStory.Sites.GenStep_AbyssalOriginBranch" />
+  </GenStepDef>
 </Defs>

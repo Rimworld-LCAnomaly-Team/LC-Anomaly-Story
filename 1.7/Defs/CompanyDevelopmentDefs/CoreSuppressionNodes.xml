@@ -21,6 +21,8 @@
         <labelKey>LCStory_Reward_CoreSuppression_Malkuth</labelKey>
       </li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressMalkuthTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressMalkuthText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -44,6 +46,8 @@
         <labelKey>LCStory_Reward_CoreSuppression_Yesod</labelKey>
       </li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressYesodTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressYesodText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -67,6 +71,8 @@
         <labelKey>LCStory_Reward_CoreSuppression_Hod</labelKey>
       </li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressHodTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressHodText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -90,6 +96,8 @@
         <labelKey>LCStory_Reward_CoreSuppression_Netzach</labelKey>
       </li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressNetzachTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressNetzachText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -113,6 +121,8 @@
         <labelKey>LCStory_Reward_CoreSuppression_Gebura</labelKey>
       </li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressGeburaTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressGeburaText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -136,5 +146,111 @@
         <labelKey>LCStory_Reward_CoreSuppression_Binah</labelKey>
       </li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressBinahTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressBinahText</completionLetterText>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_Node_SuppressTiphereth</defName>
+    <label>Central Command Core Suppression</label>
+    <description>Overcome the Central Command Core Suppression to permanently grant +8% Global Work Speed and -8% Incoming Damage for all agents assigned to any Department Core.</description>
+    <phase>3</phase>
+    <displayOrder>77</displayOrder>
+    <kind>StageGate</kind>
+    <department>LCStory_CentralCommand</department>
+    <prerequisites><li>LCStory_CentralCommandEstablishment</li></prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_ExaminationPassed">
+        <labelKey>LCStory_Condition_Examination</labelKey>
+        <examination>LCStory_CoreSuppression_Tiphereth</examination>
+      </li>
+    </conditions>
+    <rewards>
+      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_CoreSuppression">
+        <suppressionId>CoreSuppression_Tiphereth</suppressionId>
+        <labelKey>LCStory_Reward_CoreSuppression_Tiphereth</labelKey>
+      </li>
+    </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressTipherethTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressTipherethText</completionLetterText>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_Node_SuppressChesed</defName>
+    <label>Welfare Core Suppression</label>
+    <description>Overcome the Welfare Core Suppression to permanently grant +20% Injury Healing Speed, -10% Mental Break Threshold, and +15% bonus PE-Box yield chance facility-wide.</description>
+    <phase>4</phase>
+    <displayOrder>83</displayOrder>
+    <kind>StageGate</kind>
+    <department>LCStory_Welfare</department>
+    <prerequisites><li>LCStory_WelfareExpansion</li></prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_ExaminationPassed">
+        <labelKey>LCStory_Condition_Examination</labelKey>
+        <examination>LCStory_CoreSuppression_Chesed</examination>
+      </li>
+    </conditions>
+    <rewards>
+      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_CoreSuppression">
+        <suppressionId>CoreSuppression_Chesed</suppressionId>
+        <labelKey>LCStory_Reward_CoreSuppression_Chesed</labelKey>
+      </li>
+    </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressChesedTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressChesedText</completionLetterText>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_Node_SuppressHokma</defName>
+    <label>Record Core Suppression</label>
+    <description>Overcome the Record Core Suppression to permanently grant +25% Global Learning Factor, +10% Abnormality Study Rate, and -12% Mental Break Threshold across all departments.</description>
+    <phase>4</phase>
+    <displayOrder>89</displayOrder>
+    <kind>StageGate</kind>
+    <department>LCStory_Record</department>
+    <prerequisites><li>LCStory_RecordPreservation</li></prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_ExaminationPassed">
+        <labelKey>LCStory_Condition_Examination</labelKey>
+        <examination>LCStory_CoreSuppression_Hokma</examination>
+      </li>
+    </conditions>
+    <rewards>
+      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_CoreSuppression">
+        <suppressionId>CoreSuppression_Hokma</suppressionId>
+        <labelKey>LCStory_Reward_CoreSuppression_Hokma</labelKey>
+      </li>
+    </rewards>
+    <completionLetterLabel>LCStory_Chronicle_SuppressHokmaTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SuppressHokmaText</completionLetterText>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_Node_RimLightAscension</defName>
+    <label>Light on the Outer Rim (Branch Finale)</label>
+    <description>Synthesize at least six suppressed department cores, establish Architecture oversight, and clear the final critical assessment to achieve permanent independent RimWorld branch ascension.</description>
+    <phase>5</phase>
+    <displayOrder>110</displayOrder>
+    <kind>Milestone</kind>
+    <department>LCStory_Architecture</department>
+    <manualCompletion>true</manualCompletion>
+    <prerequisites><li>LCStory_CorporateEndgame</li></prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_CoreSuppressionsAtLeast">
+        <labelKey>LCStory_Condition_CoreSuppressions</labelKey>
+        <count>6</count>
+      </li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_ExaminationPassed">
+        <labelKey>LCStory_Condition_Examination</labelKey>
+        <examination>LCStory_Exam_RimLightFinale</examination>
+      </li>
+    </conditions>
+    <rewards>
+      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_RimBranchVictory">
+        <labelKey>LCStory_Reward_RimBranchVictory</labelKey>
+      </li>
+    </rewards>
+    <completionLetterLabel>LCStory_Chronicle_RimLightTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_RimLightText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 </Defs>

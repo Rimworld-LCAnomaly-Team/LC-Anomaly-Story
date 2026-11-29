@@ -11,6 +11,9 @@ namespace LCAnomalyStory.Defs
     {
         public static ThingDef LCStory_BranchMainTerminal;
         public static ThingDef LCStory_BranchCogitoCache;
+        public static ThingDef LCStory_BranchDeepCoreVault;
+        public static ThingDef LCStory_BranchEgoArmoryVault;
+        public static ThingDef LCStory_BranchOriginLightVault;
 
         static StoryThingDefOf()
         {

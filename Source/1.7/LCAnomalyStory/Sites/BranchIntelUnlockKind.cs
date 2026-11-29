@@ -6,6 +6,9 @@ namespace LCAnomalyStory.Sites
     public enum BranchIntelUnlockKind
     {
         MainTerminal,
-        CogitoCache
+        CogitoCache,
+        DeepBranchCore,
+        SunkenVault,
+        AbyssalOriginCore
     }
 }

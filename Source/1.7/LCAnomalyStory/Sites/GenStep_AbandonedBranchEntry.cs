@@ -25,8 +25,8 @@ namespace LCAnomalyStory.Sites
     /// </summary>
     public class GenStep_AbandonedBranchEntry : GenStep
     {
-        private const int FacilityWidth = 45;
-        private const int FacilityHeight = 39;
+        internal const int FacilityWidth = 45;
+        internal const int FacilityHeight = 39;
 
         // Non-SevenSin TETH roaming abnormalities (VoidDream removed)
         private static readonly string[] RoamingNonSinAbnormalityPool =
@@ -117,7 +117,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static CellRect FindFacilityRect(Map map)
+        internal static CellRect FindFacilityRect(Map map)
         {
             IntVec3 center = map.Center;
             int halfW = FacilityWidth / 2;
@@ -156,7 +156,7 @@ namespace LCAnomalyStory.Sites
             return CellRect.CenteredOn(center, FacilityWidth, FacilityHeight).ClipInsideMap(map);
         }
 
-        private static void ClearAndPrepareFootprint(Map map, CellRect rect, int zL1, int zL2, int zL3)
+        internal static void ClearAndPrepareFootprint(Map map, CellRect rect, int zL1, int zL2, int zL3)
         {
             TerrainDef baseFloor = DefDatabase<TerrainDef>.GetNamedSilentFail("LC_HoldingPlatformPlate")
                 ?? TerrainDefOf.MetalTile;
@@ -193,7 +193,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void BuildFourLayerArchitecture(
+        internal static void BuildFourLayerArchitecture(
             Map map,
             CellRect rect,
             int zL1,
@@ -361,13 +361,14 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void SpawnPropsRelicsAndOriginEgg(
+        internal static void SpawnPropsRelicsAndOriginEgg(
             Map map,
             CellRect rect,
             int zL1,
             int zL2,
             int zL3,
-            HashSet<IntVec3> occupied)
+            HashSet<IntVec3> occupied,
+            int branchTier = 1)
         {
             int cx = rect.minX + 22;
 
@@ -395,54 +396,110 @@ namespace LCAnomalyStory.Sites
             TryDropStackNear(map, new IntVec3(rect.maxX - 4, 0, zL1 + 6), RimWorld.ThingDefOf.ComponentIndustrial, 2);
 
             // === Layer 3 Mid-Depth Core Exploration Sector ===
-            // West Mid-Core: Branch Control Command Room (Main Terminal)
+            // West Mid-Core: Branch Control Command Room (Main Terminal or Backup Terminal)
             IntVec3 mainTerminalPos = new IntVec3(rect.minX + 7, 0, zL2 + 5);
-            TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchMainTerminal, mainTerminalPos, Rot4.North, false, occupied);
+            if (branchTier <= 1)
+            {
+                TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchMainTerminal, mainTerminalPos, Rot4.North, false, occupied);
+            }
+            else
+            {
+                TryPlaceProp(map, mainTerminalPos, "MultiAnalyzer", Rot4.North, occupied, out _, damaged: true);
+            }
             TryPlaceProp(map, new IntVec3(rect.minX + 4, 0, zL2 + 2), "Table1x2c", Rot4.North, occupied, out _);
             TryPlaceProp(map, new IntVec3(rect.minX + 4, 0, zL2 + 3), "DiningChair", Rot4.South, occupied, out _);
             TryPlaceProp(map, new IntVec3(rect.minX + 10, 0, zL2 + 7), "StandingLamp", Rot4.South, occupied, out _);
 
             // Center Mid-Core: Production & Energy Bay (LC_UniversalBench + EnkephalinGenerator)
-            TryPlaceProp(map, new IntVec3(cx - 3, 0, zL2 + 6), "LC_UniversalBench", Rot4.South, occupied, out _, damaged: true);
-            TryPlaceProp(map, new IntVec3(cx + 3, 0, zL2 + 6), "EnkephalinGenerator", Rot4.South, occupied, out _, damaged: true);
+            TryPlaceProp(map, new IntVec3(cx - 3, 0, zL2 + 6), "LC_UniversalBench", Rot4.North, occupied, out _, damaged: true);
+            string generatorDef = branchTier switch
+            {
+                2 => "EnkephalinGeneratorAdvanced",
+                3 => "EnkephalinGeneratorECO",
+                4 => "EnkephalinGeneratorAdvanced",
+                _ => "EnkephalinGenerator"
+            };
+            TryPlaceProp(map, new IntVec3(cx + 3, 0, zL2 + 6), generatorDef, Rot4.North, occupied, out _, damaged: true);
             TryPlaceProp(map, new IntVec3(cx - 4, 0, zL2 + 3), "Shelf", Rot4.East, occupied, out _);
-            TryDropStackNear(map, new IntVec3(cx - 3, 0, zL2 + 3), ThingDefOf.Steel, 40);
+            int steelDrop = branchTier switch { 2 => 60, 3 => 75, 4 => 90, _ => 40 };
+            TryDropStackNear(map, new IntVec3(cx - 3, 0, zL2 + 3), ThingDefOf.Steel, steelDrop);
             ThingDef peBoxDef = DefDatabase<ThingDef>.GetNamedSilentFail("EnkephalinBox");
             if (peBoxDef != null)
             {
-                TryDropStackNear(map, new IntVec3(cx + 3, 0, zL2 + 3), peBoxDef, 6);
+                int peBoxDrop = branchTier switch { 2 => 14, 3 => 22, 4 => 32, _ => 6 };
+                TryDropStackNear(map, new IntVec3(cx + 3, 0, zL2 + 3), peBoxDef, peBoxDrop);
+            }
+            if (branchTier >= 3)
+            {
+                TryDropStackNear(
+                    map,
+                    new IntVec3(cx + 1, 0, zL2 + 3),
+                    DefDatabase<ThingDef>.GetNamedSilentFail("EnkephalinModule"),
+                    branchTier >= 4 ? 4 : 2);
             }
 
-            // East Mid-Core: Cogito Stasis Lab (Cogito Cache)
+            // East Mid-Core: Cogito Stasis Lab
             IntVec3 cogitoCachePos = new IntVec3(rect.maxX - 7, 0, zL2 + 5);
-            TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchCogitoCache, cogitoCachePos, Rot4.North, false, occupied);
+            if (branchTier <= 1)
+            {
+                TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchCogitoCache, cogitoCachePos, Rot4.North, false, occupied);
+            }
+            else if (branchTier == 2)
+            {
+                TryDropStackNear(map, cogitoCachePos, DefDatabase<ThingDef>.GetNamedSilentFail("Cogito"), 2);
+            }
+            else if (branchTier == 3)
+            {
+                TryDropStackNear(map, cogitoCachePos, DefDatabase<ThingDef>.GetNamedSilentFail("Cogito"), 2);
+                TryDropStackNear(map, new IntVec3(rect.maxX - 7, 0, zL2 + 3), DefDatabase<ThingDef>.GetNamedSilentFail("KCorpAmpoule"), 1);
+            }
+            else
+            {
+                TryPlaceProp(map, cogitoCachePos, "EnkephalinGeneratorECO", Rot4.North, occupied, out _, damaged: true);
+                TryDropStackNear(map, new IntVec3(rect.maxX - 7, 0, zL2 + 3), DefDatabase<ThingDef>.GetNamedSilentFail("KCorpAmpoule"), 2);
+            }
             TryPlaceProp(map, new IntVec3(rect.maxX - 4, 0, zL2 + 2), "Bed", Rot4.West, occupied, out _);
             TryPlaceProp(map, new IntVec3(rect.maxX - 10, 0, zL2 + 7), "StandingLamp", Rot4.South, occupied, out _);
 
             // === Layer 4 Deep North Containment Wing ===
             // West & East Deep Archive Alcoves
             TryPlaceProp(map, new IntVec3(rect.minX + 4, 0, zL3 + 6), "Shelf", Rot4.South, occupied, out _);
-            TryDropStackNear(map, new IntVec3(rect.minX + 4, 0, zL3 + 6), RimWorld.ThingDefOf.ComponentIndustrial, 2);
+            TryDropStackNear(map, new IntVec3(rect.minX + 4, 0, zL3 + 6), RimWorld.ThingDefOf.ComponentIndustrial, branchTier >= 2 ? 4 : 2);
             TryPlaceProp(map, new IntVec3(rect.maxX - 4, 0, zL3 + 6), "Shelf", Rot4.South, occupied, out _);
-            TryDropStackNear(map, new IntVec3(rect.maxX - 4, 0, zL3 + 6), RimWorld.ThingDefOf.MedicineIndustrial, 2);
+            TryDropStackNear(map, new IntVec3(rect.maxX - 4, 0, zL3 + 6), RimWorld.ThingDefOf.MedicineIndustrial, branchTier >= 2 ? 4 : 2);
 
             // NW & NE Breached Side Containment Cells (damaged terminals)
-            TryPlaceProp(map, new IntVec3(rect.minX + 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.South, occupied, out _, damaged: true);
-            TryPlaceProp(map, new IntVec3(rect.maxX - 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.South, occupied, out _, damaged: true);
+            TryPlaceProp(map, new IntVec3(rect.minX + 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.North, occupied, out _, damaged: true);
+            TryPlaceProp(map, new IntVec3(rect.maxX - 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.North, occupied, out _, damaged: true);
 
-            // Deep North-Center Emergency Cell 01 (LC_ContainmentTerminal + Fixed OneSinEgg!)
-            TryPlaceProp(map, new IntVec3(cx - 2, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.South, occupied, out _, damaged: true);
-            IntVec3 eggPos = new IntVec3(cx + 1, 0, rect.maxZ - 3);
-            occupied.Add(eggPos);
-            ThingDef oneSinEggDef = DefDatabase<ThingDef>.GetNamedSilentFail("OneSinEgg");
-            if (oneSinEggDef != null)
+            // Deep North-Center Emergency Cell 01
+            TryPlaceProp(map, new IntVec3(cx - 2, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.North, occupied, out _, damaged: true);
+            IntVec3 vaultPos = new IntVec3(cx + 1, 0, rect.maxZ - 3);
+            if (branchTier == 2)
             {
-                Thing egg = ThingMaker.MakeThing(oneSinEggDef);
-                GenPlace.TryPlaceThing(egg, eggPos, map, ThingPlaceMode.Direct);
+                TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchDeepCoreVault, new IntVec3(cx + 1, 0, rect.maxZ - 4), Rot4.North, false, occupied);
+            }
+            else if (branchTier == 3)
+            {
+                TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchEgoArmoryVault, new IntVec3(cx + 1, 0, rect.maxZ - 4), Rot4.North, false, occupied);
+            }
+            else if (branchTier >= 4)
+            {
+                TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchOriginLightVault, new IntVec3(cx + 1, 0, rect.maxZ - 4), Rot4.North, false, occupied);
             }
             else
             {
-                TryDropStackNear(map, eggPos, ThingDefOf.Silver, 150);
+                occupied.Add(vaultPos);
+                ThingDef oneSinEggDef = DefDatabase<ThingDef>.GetNamedSilentFail("OneSinEgg");
+                if (oneSinEggDef != null)
+                {
+                    Thing egg = ThingMaker.MakeThing(oneSinEggDef);
+                    GenPlace.TryPlaceThing(egg, vaultPos, map, ThingPlaceMode.Direct);
+                }
+                else
+                {
+                    TryDropStackNear(map, vaultPos, ThingDefOf.Silver, 150);
+                }
             }
         }
 
@@ -495,6 +552,11 @@ namespace LCAnomalyStory.Sites
             if (def == null || !pos.InBounds(map))
             {
                 return null;
+            }
+
+            if (!def.rotatable)
+            {
+                rot = def.defaultPlacingRot;
             }
 
             CellRect footprints = GenAdj.OccupiedRect(pos, rot, def.Size);
@@ -581,7 +643,120 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void SpawnPeccatula(Map map, CellRect rect, List<IntVec3> candidateCells)
+        internal static void SpawnRoamingEntities(
+            Map map,
+            CellRect rect,
+            int zL3,
+            List<IntVec3> candidateCells,
+            IEnumerable<string> kindDefNames,
+            int count,
+            bool distinct = true)
+        {
+            List<PawnKindDef> pool = (kindDefNames ?? System.Array.Empty<string>())
+                .Select(DefDatabase<PawnKindDef>.GetNamedSilentFail)
+                .Where(k => k != null)
+                .ToList();
+            if (pool.Count == 0 || candidateCells.Count == 0 || count <= 0)
+            {
+                return;
+            }
+
+            pool.Shuffle();
+            Faction abnFaction = LCContainmentUtility.AbnormalityFaction;
+            var lordPawns = new List<Pawn>();
+
+            for (int i = 0; i < count; i++)
+            {
+                PawnKindDef kind = distinct ? pool[i % pool.Count] : pool.RandomElement();
+                IntVec3 cell = candidateCells.RandomElement();
+                Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                    kind,
+                    abnFaction,
+                    PawnGenerationContext.NonPlayer,
+                    map.Tile,
+                    forceGenerateNewPawn: true,
+                    canGeneratePawnRelations: false));
+                GenSpawn.Spawn(pawn, cell, map);
+
+                CompAbnormality abnComp = pawn.TryGetComp<CompAbnormality>();
+                if (abnComp != null)
+                {
+                    abnComp.suppressEggOnDeath = true;
+                    abnComp.MarkRoamingWithoutAlert();
+                }
+
+                if (abnFaction != null && pawn.Faction == abnFaction)
+                {
+                    lordPawns.Add(pawn);
+                }
+            }
+
+            if (abnFaction != null && lordPawns.Count > 0)
+            {
+                IntVec3 patrolCenter = new IntVec3(rect.CenterCell.x, 0, (zL3 + rect.maxZ) / 2);
+                LordMaker.MakeNewLord(abnFaction, new LordJob_DefendPoint(patrolCenter, 16f, 24f), map, lordPawns);
+            }
+        }
+
+        internal static void SpawnTieredMaddenedEmployees(
+            Map map,
+            List<IntVec3> candidateCells,
+            int totalCount,
+            int fleeCount,
+            IEnumerable<string> suitNames,
+            IEnumerable<string> weaponNames,
+            int minStat,
+            int maxStat)
+        {
+            Faction hostileFaction = FindOrFallbackHostileFaction();
+            if (hostileFaction == null || candidateCells.Count == 0 || totalCount <= 0)
+            {
+                return;
+            }
+
+            List<ThingDef> suitPool = (suitNames ?? System.Array.Empty<string>())
+                .Select(DefDatabase<ThingDef>.GetNamedSilentFail)
+                .Where(d => d != null)
+                .ToList();
+            List<ThingDef> weaponPool = (weaponNames ?? System.Array.Empty<string>())
+                .Select(DefDatabase<ThingDef>.GetNamedSilentFail)
+                .Where(d => d != null)
+                .ToList();
+
+            PawnKindDef baseKind = PawnKindDefOf.SpaceRefugee ?? PawnKindDefOf.Colonist;
+            int chaseCount = System.Math.Max(0, totalCount - fleeCount);
+            for (int i = 0; i < totalCount; i++)
+            {
+                Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                    baseKind,
+                    hostileFaction,
+                    PawnGenerationContext.NonPlayer,
+                    map.Tile,
+                    forceGenerateNewPawn: true,
+                    canGeneratePawnRelations: false,
+                    fixedBiologicalAge: Rand.Range(22f, 40f)));
+
+                StripGeneratedGear(pawn);
+                EquipMaddenedEmployee(pawn, suitPool, weaponPool);
+                CompPawnStatus status = pawn?.GetComp<CompPawnStatus>();
+                if (status != null)
+                {
+                    status.GetPawnStatusLevel(EPawnStatus.Fortitude).Status = Rand.RangeInclusive(minStat, maxStat);
+                    status.GetPawnStatusLevel(EPawnStatus.Prudence).Status = Rand.RangeInclusive(minStat, maxStat);
+                    status.GetPawnStatusLevel(EPawnStatus.Temperance).Status = Rand.RangeInclusive(minStat, maxStat);
+                    status.GetPawnStatusLevel(EPawnStatus.Justice).Status = Rand.RangeInclusive(minStat, maxStat);
+                    status.SetPawnStatusEnabled(true);
+                }
+
+                bool fleeMode = i >= chaseCount;
+                HediffComp_BranchMadness madness = ApplyDoomedBranchStaffStatus(pawn, fleeMode);
+                IntVec3 spawnCell = candidateCells.RandomElement();
+                GenSpawn.Spawn(pawn, spawnCell, map);
+                madness?.ApplyMadnessNow();
+            }
+        }
+
+        internal static void SpawnPeccatula(Map map, CellRect rect, List<IntVec3> candidateCells)
         {
             List<PawnKindDef> pool = PeccatulumPool
                 .Select(DefDatabase<PawnKindDef>.GetNamedSilentFail)
@@ -629,7 +804,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static Faction FindOrFallbackHostileFaction()
+        internal static Faction FindOrFallbackHostileFaction()
         {
             Faction ancientHostile = Find.FactionManager.FirstFactionOfDef(FactionDefOf.AncientsHostile);
             if (ancientHostile != null && ancientHostile.HostileTo(Faction.OfPlayer))
@@ -683,7 +858,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void SpawnMaddenedClerks(Map map, List<IntVec3> candidateCells)
+        internal static void SpawnMaddenedClerks(Map map, List<IntVec3> candidateCells, int totalClerks = 6, int fleeCount = 4)
         {
             Faction hostileFaction = FindOrFallbackHostileFaction();
             if (hostileFaction == null || candidateCells.Count == 0)
@@ -699,8 +874,8 @@ namespace LCAnomalyStory.Sites
             ThingDef revolverDef = DefDatabase<ThingDef>.GetNamedSilentFail("Gun_Revolver");
             ThingDef knifeDef = DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Knife");
 
-            // 6 Clerks: 4 PanicFlee + 2 BerserkPermanent, poor gear, instant death on down & zero gear drops
-            for (int i = 0; i < 6; i++)
+            // Clerks: PanicFlee + BerserkPermanent, poor gear, instant death on down & zero gear drops
+            for (int i = 0; i < totalClerks; i++)
             {
                 Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
                     baseKind,
@@ -727,7 +902,7 @@ namespace LCAnomalyStory.Sites
                     }
                 }
 
-                bool fleeMode = i < 4;
+                bool fleeMode = i < fleeCount;
                 HediffComp_BranchMadness madness = ApplyDoomedBranchStaffStatus(pawn, fleeMode);
 
                 IntVec3 spawnCell = candidateCells.RandomElement();
@@ -736,7 +911,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void PrepareSouthEntranceStagingArea(
+        internal static void PrepareSouthEntranceStagingArea(
             Map map,
             CellRect facilityRect,
             IntVec3 mainEntranceDoor,
@@ -786,7 +961,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void SpawnRuinedCorpses(Map map, List<IntVec3> candidateCells)
+        internal static void SpawnRuinedCorpses(Map map, List<IntVec3> candidateCells)
         {
             int corpseCount = Rand.RangeInclusive(8, 12);
             PawnKindDef baseKind = PawnKindDefOf.SpaceRefugee ?? PawnKindDefOf.Colonist;
@@ -826,7 +1001,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void StripGeneratedGear(Pawn pawn)
+        internal static void StripGeneratedGear(Pawn pawn)
         {
             pawn?.equipment?.DestroyAllEquipment();
             pawn?.apparel?.DestroyAll();
@@ -834,7 +1009,7 @@ namespace LCAnomalyStory.Sites
             pawn?.carryTracker?.DestroyCarriedThing();
         }
 
-        private static void EquipMaddenedEmployee(Pawn pawn, List<ThingDef> suitPool, List<ThingDef> weaponPool)
+        internal static void EquipMaddenedEmployee(Pawn pawn, List<ThingDef> suitPool, List<ThingDef> weaponPool)
         {
             if (suitPool.Count > 0 && pawn.apparel != null)
             {
@@ -888,7 +1063,7 @@ namespace LCAnomalyStory.Sites
             status.SetPawnStatusEnabled(true);
         }
 
-        private static HediffComp_BranchMadness ApplyDoomedBranchStaffStatus(Pawn pawn, bool fleeMode)
+        internal static HediffComp_BranchMadness ApplyDoomedBranchStaffStatus(Pawn pawn, bool fleeMode)
         {
             if (pawn == null)
             {

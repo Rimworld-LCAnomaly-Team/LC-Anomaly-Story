@@ -25,10 +25,19 @@ namespace LCAnomalyStory.Components
         public const string StatisticAbnormalitiesExtracted = "abnormalitiesExtracted";
         public const string StatisticBranchTerminalHacked = "branchTerminalHacked";
         public const string StatisticBranchCogitoRecovered = "branchCogitoRecovered";
+        public const string StatisticBranchDeepCoreRecovered = "branchDeepCoreRecovered";
+        public const string StatisticBranchSunkenVaultRecovered = "branchSunkenVaultRecovered";
+        public const string StatisticBranchAbyssalOriginRecovered = "branchAbyssalOriginRecovered";
 
         public const string NodeOriginContainment = "LCStory_OriginBranchContainment";
         public const string NodeOriginCogito = "LCStory_OriginBranchCogito";
         public const string NodeCompanyCharter = "LCStory_CompanyCharter";
+        public const string NodeOrganizationalIntegration = "LCStory_OrganizationalIntegration";
+        public const string NodeDeepBranchExpedition = "LCStory_DeepBranchExpedition";
+        public const string NodeInstitutionalCrisis = "LCStory_InstitutionalCrisis";
+        public const string NodeSunkenVaultExpedition = "LCStory_SunkenVaultExpedition";
+        public const string NodeCorporateEndgame = "LCStory_CorporateEndgame";
+        public const string NodeAbyssalOriginExpedition = "LCStory_AbyssalOriginExpedition";
 
         private int dataVersion = CurrentDataVersion;
         private int nextEvaluationTick;
@@ -47,6 +56,15 @@ namespace LCAnomalyStory.Components
         private int originBranchScheduledTick;
         private int nextOriginRescanTick;
         private Site activeOriginBranchSite;
+        private bool deepBranchSpawned;
+        private int nextDeepBranchScanTick;
+        private Site activeDeepBranchSite;
+        private bool sunkenVaultSpawned;
+        private int nextSunkenVaultScanTick;
+        private Site activeSunkenVaultSite;
+        private bool abyssalOriginSpawned;
+        private int nextAbyssalOriginScanTick;
+        private Site activeAbyssalOriginSite;
         private bool evaluating;
 
         public GameComponent_CompanyDevelopment(Game game)
@@ -144,6 +162,98 @@ namespace LCAnomalyStory.Components
             }
         }
 
+        public Site ActiveDeepBranchSite
+        {
+            get
+            {
+                if (activeDeepBranchSite == null || activeDeepBranchSite.Destroyed || !activeDeepBranchSite.Spawned)
+                {
+                    return null;
+                }
+                return activeDeepBranchSite;
+            }
+        }
+
+        public bool IsDeepBranchExpeditionUnlocked
+        {
+            get
+            {
+                return completedNodes.Contains(NodeOrganizationalIntegration);
+            }
+        }
+
+        public bool IsDeepBranchExpeditionCompleted
+        {
+            get
+            {
+                return completedNodes.Contains(NodeDeepBranchExpedition);
+            }
+        }
+
+        public Site ActiveSunkenVaultSite
+        {
+            get
+            {
+                if (activeSunkenVaultSite == null || activeSunkenVaultSite.Destroyed || !activeSunkenVaultSite.Spawned)
+                {
+                    return null;
+                }
+                return activeSunkenVaultSite;
+            }
+        }
+
+        public bool IsSunkenVaultExpeditionUnlocked
+        {
+            get
+            {
+                return completedNodes.Contains(NodeInstitutionalCrisis);
+            }
+        }
+
+        public bool IsSunkenVaultExpeditionCompleted
+        {
+            get
+            {
+                return completedNodes.Contains(NodeSunkenVaultExpedition);
+            }
+        }
+
+        public Site ActiveAbyssalOriginSite
+        {
+            get
+            {
+                if (activeAbyssalOriginSite == null || activeAbyssalOriginSite.Destroyed || !activeAbyssalOriginSite.Spawned)
+                {
+                    return null;
+                }
+                return activeAbyssalOriginSite;
+            }
+        }
+
+        public bool IsAbyssalOriginExpeditionUnlocked
+        {
+            get
+            {
+                return completedNodes.Contains(NodeCorporateEndgame);
+            }
+        }
+
+        public bool IsAbyssalOriginExpeditionCompleted
+        {
+            get
+            {
+                return completedNodes.Contains(NodeAbyssalOriginExpedition);
+            }
+        }
+
+        public IEnumerable<CompanyDevelopmentDef> GetUnlockedChronicles()
+        {
+            return OrderedNodes()
+                .Where(def => IsCompleted(def)
+                    && !def.completionLetterLabel.NullOrEmpty()
+                    && !def.completionLetterText.NullOrEmpty());
+        }
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref dataVersion, "dataVersion", 0);
@@ -162,6 +272,15 @@ namespace LCAnomalyStory.Components
             Scribe_Values.Look(ref originBranchScheduledTick, "originBranchScheduledTick", 0);
             Scribe_Values.Look(ref nextOriginRescanTick, "nextOriginRescanTick", 0);
             Scribe_References.Look(ref activeOriginBranchSite, "activeOriginBranchSite");
+            Scribe_Values.Look(ref deepBranchSpawned, "deepBranchSpawned", false);
+            Scribe_Values.Look(ref nextDeepBranchScanTick, "nextDeepBranchScanTick", 0);
+            Scribe_References.Look(ref activeDeepBranchSite, "activeDeepBranchSite");
+            Scribe_Values.Look(ref sunkenVaultSpawned, "sunkenVaultSpawned", false);
+            Scribe_Values.Look(ref nextSunkenVaultScanTick, "nextSunkenVaultScanTick", 0);
+            Scribe_References.Look(ref activeSunkenVaultSite, "activeSunkenVaultSite");
+            Scribe_Values.Look(ref abyssalOriginSpawned, "abyssalOriginSpawned", false);
+            Scribe_Values.Look(ref nextAbyssalOriginScanTick, "nextAbyssalOriginScanTick", 0);
+            Scribe_References.Look(ref activeAbyssalOriginSite, "activeAbyssalOriginSite");
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -662,6 +781,15 @@ namespace LCAnomalyStory.Components
             originBranchScheduledTick = 0;
             nextOriginRescanTick = 0;
             activeOriginBranchSite = null;
+            deepBranchSpawned = false;
+            nextDeepBranchScanTick = 0;
+            activeDeepBranchSite = null;
+            sunkenVaultSpawned = false;
+            nextSunkenVaultScanTick = 0;
+            activeSunkenVaultSite = null;
+            abyssalOriginSpawned = false;
+            nextAbyssalOriginScanTick = 0;
+            activeAbyssalOriginSite = null;
             InitializeRuntime(false);
         }
 
@@ -791,39 +919,250 @@ namespace LCAnomalyStory.Components
                 return true;
             }
 
-            if (StorySitePartDefOf.LCStory_AbandonedBranchEntry == null)
-            {
-                return false;
-            }
-
-            Map homeMap = Find.AnyPlayerHomeMap ?? Find.CurrentMap;
-            if (homeMap == null || !homeMap.Tile.Valid)
-            {
-                return false;
-            }
-
-            if (!TileFinder.TryFindNewSiteTile(out PlanetTile tile, homeMap.Tile, 3, 6)
-                && !TileFinder.TryFindNewSiteTile(out tile, homeMap.Tile, 2, 14))
-            {
-                return false;
-            }
-
-            Site site = SiteMaker.MakeSite(StorySitePartDefOf.LCStory_AbandonedBranchEntry, tile, null, ifHostileThenMustRemainHostile: false);
+            Site site = SpawnBranchSiteCore(
+                StorySitePartDefOf.LCStory_AbandonedBranchEntry,
+                3,
+                6,
+                2,
+                14,
+                LetterDefOf.NeutralEvent,
+                "LCStory_LetterOriginBranchDiscoveredTitle",
+                "LCStory_LetterOriginBranchDiscoveredText",
+                manual);
             if (site == null)
             {
                 return false;
             }
 
-            Find.WorldObjects.Add(site);
             activeOriginBranchSite = site;
             originBranchSpawned = true;
-            int now = Find.TickManager == null ? 0 : Find.TickManager.TicksGame;
-            nextOriginRescanTick = now + 15000;
+            nextOriginRescanTick = (Find.TickManager?.TicksGame ?? 0) + 15000;
+            return true;
+        }
 
+        public bool CanScanDeepBranchRuin(out string reason)
+        {
+            return CanScanBranchSite(
+                IsDeepBranchExpeditionUnlocked,
+                IsDeepBranchExpeditionCompleted,
+                ActiveDeepBranchSite,
+                nextDeepBranchScanTick,
+                "LCStory_DeepBranchLocked",
+                "LCStory_DeepBranchComplete",
+                StorySitePartDefOf.LCStory_DeepBranchRuin,
+                out reason);
+        }
+
+        public bool TrySpawnDeepBranchRuinSite(bool manual)
+        {
+            return TrySpawnTieredBranchSite(
+                ref activeDeepBranchSite,
+                ref deepBranchSpawned,
+                ref nextDeepBranchScanTick,
+                ActiveDeepBranchSite,
+                StorySitePartDefOf.LCStory_DeepBranchRuin,
+                4,
+                8,
+                3,
+                16,
+                LetterDefOf.ThreatSmall,
+                "LCStory_LetterDeepBranchDiscoveredTitle",
+                "LCStory_LetterDeepBranchDiscoveredText",
+                manual);
+        }
+
+        public bool CanScanSunkenVaultBranch(out string reason)
+        {
+            return CanScanBranchSite(
+                IsSunkenVaultExpeditionUnlocked,
+                IsSunkenVaultExpeditionCompleted,
+                ActiveSunkenVaultSite,
+                nextSunkenVaultScanTick,
+                "LCStory_SunkenVaultLocked",
+                "LCStory_SunkenVaultComplete",
+                StorySitePartDefOf.LCStory_SunkenVaultBranch,
+                out reason);
+        }
+
+        public bool TrySpawnSunkenVaultBranchSite(bool manual)
+        {
+            return TrySpawnTieredBranchSite(
+                ref activeSunkenVaultSite,
+                ref sunkenVaultSpawned,
+                ref nextSunkenVaultScanTick,
+                ActiveSunkenVaultSite,
+                StorySitePartDefOf.LCStory_SunkenVaultBranch,
+                5,
+                10,
+                3,
+                18,
+                LetterDefOf.ThreatBig,
+                "LCStory_LetterSunkenVaultDiscoveredTitle",
+                "LCStory_LetterSunkenVaultDiscoveredText",
+                manual);
+        }
+
+        public bool CanScanAbyssalOriginBranch(out string reason)
+        {
+            return CanScanBranchSite(
+                IsAbyssalOriginExpeditionUnlocked,
+                IsAbyssalOriginExpeditionCompleted,
+                ActiveAbyssalOriginSite,
+                nextAbyssalOriginScanTick,
+                "LCStory_AbyssalOriginLocked",
+                "LCStory_AbyssalOriginComplete",
+                StorySitePartDefOf.LCStory_AbyssalOriginBranch,
+                out reason);
+        }
+
+        public bool TrySpawnAbyssalOriginBranchSite(bool manual)
+        {
+            return TrySpawnTieredBranchSite(
+                ref activeAbyssalOriginSite,
+                ref abyssalOriginSpawned,
+                ref nextAbyssalOriginScanTick,
+                ActiveAbyssalOriginSite,
+                StorySitePartDefOf.LCStory_AbyssalOriginBranch,
+                6,
+                12,
+                4,
+                20,
+                LetterDefOf.ThreatBig,
+                "LCStory_LetterAbyssalOriginDiscoveredTitle",
+                "LCStory_LetterAbyssalOriginDiscoveredText",
+                manual);
+        }
+
+        private static bool CanScanBranchSite(
+            bool unlocked,
+            bool completed,
+            Site activeSite,
+            int nextScanTick,
+            string lockedKey,
+            string completeKey,
+            SitePartDef sitePart,
+            out string reason)
+        {
+            if (!unlocked)
+            {
+                reason = lockedKey.Translate();
+                return false;
+            }
+
+            if (completed)
+            {
+                reason = completeKey.Translate();
+                return false;
+            }
+
+            if (activeSite != null)
+            {
+                reason = null;
+                return true;
+            }
+
+            int now = Find.TickManager == null ? 0 : Find.TickManager.TicksGame;
+            if (now < nextScanTick)
+            {
+                int hours = Math.Max(1, (nextScanTick - now) / 2500);
+                reason = "LCStory_OriginBranchRescanCooldown".Translate(hours);
+                return false;
+            }
+
+            if ((Find.AnyPlayerHomeMap ?? Find.CurrentMap) == null)
+            {
+                reason = "LCStory_OriginBranchNoHomeMap".Translate();
+                return false;
+            }
+
+            reason = null;
+            return sitePart != null;
+        }
+
+        private static bool TrySpawnTieredBranchSite(
+            ref Site siteField,
+            ref bool spawnedFlag,
+            ref int nextScanTick,
+            Site currentActiveSite,
+            SitePartDef sitePart,
+            int minDistPrimary,
+            int maxDistPrimary,
+            int minDistFallback,
+            int maxDistFallback,
+            LetterDef letterDef,
+            string titleKey,
+            string textKey,
+            bool manual)
+        {
+            if (currentActiveSite != null)
+            {
+                if (manual)
+                {
+                    CameraJumper.TryJumpAndSelect(currentActiveSite);
+                }
+                return true;
+            }
+
+            Site site = SpawnBranchSiteCore(
+                sitePart,
+                minDistPrimary,
+                maxDistPrimary,
+                minDistFallback,
+                maxDistFallback,
+                letterDef,
+                titleKey,
+                textKey,
+                manual);
+            if (site == null)
+            {
+                return false;
+            }
+
+            siteField = site;
+            spawnedFlag = true;
+            nextScanTick = (Find.TickManager?.TicksGame ?? 0) + 15000;
+            return true;
+        }
+
+        private static Site SpawnBranchSiteCore(
+            SitePartDef sitePart,
+            int minDistPrimary,
+            int maxDistPrimary,
+            int minDistFallback,
+            int maxDistFallback,
+            LetterDef letterDef,
+            string titleKey,
+            string textKey,
+            bool manual)
+        {
+            if (sitePart == null)
+            {
+                return null;
+            }
+
+            Map homeMap = Find.AnyPlayerHomeMap ?? Find.CurrentMap;
+            if (homeMap == null || !homeMap.Tile.Valid)
+            {
+                return null;
+            }
+
+            if (!TileFinder.TryFindNewSiteTile(out PlanetTile tile, homeMap.Tile, minDistPrimary, maxDistPrimary)
+                && !TileFinder.TryFindNewSiteTile(out tile, homeMap.Tile, minDistFallback, maxDistFallback))
+            {
+                return null;
+            }
+
+            Site site = SiteMaker.MakeSite(sitePart, tile, null, ifHostileThenMustRemainHostile: false);
+            if (site == null)
+            {
+                return null;
+            }
+
+            Find.WorldObjects.Add(site);
             Find.LetterStack.ReceiveLetter(
-                "LCStory_LetterOriginBranchDiscoveredTitle".Translate(),
-                "LCStory_LetterOriginBranchDiscoveredText".Translate(),
-                LetterDefOf.NeutralEvent,
+                titleKey.Translate(),
+                textKey.Translate(),
+                letterDef,
                 site);
 
             if (manual)
@@ -831,31 +1170,50 @@ namespace LCAnomalyStory.Components
                 CameraJumper.TryJumpAndSelect(site);
             }
 
-            return true;
+            return site;
         }
 
         private void EvaluateOriginBranchTrigger()
         {
-            if (originBranchSpawned
-                || completedNodes.Contains(NodeCompanyCharter)
-                || completedNodes.Contains(NodeOriginContainment) && completedNodes.Contains(NodeOriginCogito))
+            if (Find.AnyPlayerHomeMap != null
+                && !originBranchSpawned
+                && !completedNodes.Contains(NodeCompanyCharter)
+                && !(completedNodes.Contains(NodeOriginContainment) && completedNodes.Contains(NodeOriginCogito))
+                && originBranchScheduledTick > 0
+                && Find.TickManager != null
+                && Find.TickManager.TicksGame >= originBranchScheduledTick)
             {
-                return;
+                if (!TrySpawnAbandonedBranchSite(manual: false))
+                {
+                    originBranchScheduledTick = Find.TickManager.TicksGame + 15000;
+                }
             }
 
-            if (originBranchScheduledTick <= 0 || Find.TickManager == null || Find.TickManager.TicksGame < originBranchScheduledTick)
+            if (Find.AnyPlayerHomeMap != null
+                && IsDeepBranchExpeditionUnlocked
+                && !IsDeepBranchExpeditionCompleted
+                && !deepBranchSpawned
+                && ActiveDeepBranchSite == null)
             {
-                return;
+                TrySpawnDeepBranchRuinSite(manual: false);
             }
 
-            if (Find.AnyPlayerHomeMap == null)
+            if (Find.AnyPlayerHomeMap != null
+                && IsSunkenVaultExpeditionUnlocked
+                && !IsSunkenVaultExpeditionCompleted
+                && !sunkenVaultSpawned
+                && ActiveSunkenVaultSite == null)
             {
-                return;
+                TrySpawnSunkenVaultBranchSite(manual: false);
             }
 
-            if (!TrySpawnAbandonedBranchSite(manual: false))
+            if (Find.AnyPlayerHomeMap != null
+                && IsAbyssalOriginExpeditionUnlocked
+                && !IsAbyssalOriginExpeditionCompleted
+                && !abyssalOriginSpawned
+                && ActiveAbyssalOriginSite == null)
             {
-                originBranchScheduledTick = Find.TickManager.TicksGame + 15000;
+                TrySpawnAbyssalOriginBranchSite(manual: false);
             }
         }
 

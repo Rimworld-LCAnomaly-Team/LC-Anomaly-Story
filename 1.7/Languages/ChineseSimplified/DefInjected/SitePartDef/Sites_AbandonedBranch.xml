@@ -2,4 +2,10 @@
 <LanguageData>
   <LCStory_AbandonedBranchEntry.label>废弃 L 社支部遗址</LCStory_AbandonedBranchEntry.label>
   <LCStory_AbandonedBranchEntry.description>一座外墙完好封锁、始终处于一级警报状态的 L 社外围支部设施，仅留有南侧主入口气闸。深处隔舱内残留着前任人员的遗骸、6 只游荡罪种、5 名陷入狂暴或溃逃的癫狂员工、6 名慌乱奔逃的文职、深层出逃的低阶异想体，以及可供回收的收容技术与休眠的一罪与百善。</LCStory_AbandonedBranchEntry.description>
+  <LCStory_DeepBranchRuin.label>深层支部核心遗迹</LCStory_DeepBranchRuin.label>
+  <LCStory_DeepBranchRuin.description>另一座掩埋在边缘星域的 L 社地下深层支部黑匣子遗迹，始终处于二级警报状态。高危 HE/TETH 级出逃异想体与精锐癫狂员工正封锁着通往深层核心黑匣子的路径。</LCStory_DeepBranchRuin.description>
+  <LCStory_SunkenVaultBranch.label>沉没 E.G.O 军械支部</LCStory_SunkenVaultBranch.label>
+  <LCStory_SunkenVaultBranch.description>一座封存于深层岩床之下的高压 L 社军械支部，始终处于三级警报状态。WAW 级出逃异想体、6 名配备 WAW/HE 级 E.G.O 武装的癫狂老兵、3 名文职与 6 只罪种正守卫着沉没军械黑匣库。</LCStory_SunkenVaultBranch.description>
+  <LCStory_AbyssalOriginBranch.label>旧日核心圣所遗迹</LCStory_AbyssalOriginBranch.label>
+  <LCStory_AbyssalOriginBranch.description>一座在三级警报峰值中彻底封闭的旧翼终极圣所遗迹。ALEPH 级出逃实体、高阶收尾人残影与 V 级巅峰癫狂守卫封锁了通往旧日之光核心档案馆的所有走廊。</LCStory_AbyssalOriginBranch.description>
 </LanguageData>

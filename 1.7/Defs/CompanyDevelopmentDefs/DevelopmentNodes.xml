@@ -19,6 +19,8 @@
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>LC_EntityContainment</project></li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_OriginTerminalTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_OriginTerminalText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -39,6 +41,8 @@
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>CogitoUsages</project></li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_OriginCogitoTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_OriginCogitoText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -66,6 +70,8 @@
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>ExtractAbnormalityRiturals</project></li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_CompanyCharterTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_CompanyCharterText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <!-- Phase 1: Naming & Upper Establishment -->
@@ -89,6 +95,8 @@
         <count>1</count>
       </li>
     </conditions>
+    <completionLetterLabel>LCStory_Chronicle_FoundationTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_FoundationText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
@@ -147,6 +155,8 @@
         <department>LCStory_Control</department>
       </li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_BasicEnergyTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_BasicEnergyText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <!-- Phase 2: Upper Wing Consolidation -->
@@ -208,9 +218,31 @@
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>Enkephalin_ElectricGenerator</project></li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_UpperIntegrationTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_UpperIntegrationText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <!-- Phase 3: Middle Wing Industrialization -->
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_DeepBranchExpedition</defName>
+    <label>Deep branch ruin expedition</label>
+    <description>Expedition scouts uncovered a collapsed middle-wing Lobotomy Corporation branch trapped under Second Warning. Breach its single airlock and recover the intact deep core black-box vault.</description>
+    <phase>3</phase>
+    <displayOrder>68</displayOrder>
+    <kind>Milestone</kind>
+    <department>LCStory_CentralCommand</department>
+    <prerequisites><li>LCStory_OrganizationalIntegration</li></prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast">
+        <labelKey>LCStory_Condition_DeepCoreRecovered</labelKey>
+        <statistic>branchDeepCoreRecovered</statistic>
+        <target>1</target>
+        <sinceNodeActivation>false</sinceNodeActivation>
+      </li>
+    </conditions>
+    <completionLetterLabel>LCStory_Chronicle_DeepBranchTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_DeepBranchText</completionLetterText>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_SecurityExpansion</defName>
     <label>Safety expansion</label>
@@ -334,6 +366,29 @@
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Extraction</department></li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_InstitutionalCrisisTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_InstitutionalCrisisText</completionLetterText>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_SunkenVaultExpedition</defName>
+    <label>Sunken E.G.O armory expedition</label>
+    <description>Telemetry isolated a submerged lower-wing Lobotomy Corporation branch trapped under Third Warning. Breach its single airlock and recover the sealed E.G.O armory black-box vault.</description>
+    <phase>4</phase>
+    <displayOrder>92</displayOrder>
+    <kind>Milestone</kind>
+    <department>LCStory_Extraction</department>
+    <prerequisites><li>LCStory_InstitutionalCrisis</li></prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast">
+        <labelKey>LCStory_Condition_SunkenVaultRecovered</labelKey>
+        <statistic>branchSunkenVaultRecovered</statistic>
+        <target>1</target>
+        <sinceNodeActivation>false</sinceNodeActivation>
+      </li>
+    </conditions>
+    <completionLetterLabel>LCStory_Chronicle_SunkenVaultTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_SunkenVaultText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <!-- Phase 5: Architecture & RimWorld Branch Endgame Foundation -->
@@ -355,5 +410,28 @@
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Architecture</department></li>
     </rewards>
+    <completionLetterLabel>LCStory_Chronicle_CorporateEndgameTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_CorporateEndgameText</completionLetterText>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_AbyssalOriginExpedition</defName>
+    <label>Abyssal origin sanctuary raid</label>
+    <description>An optional apex challenge against the deepest sunken Old Wing sanctuary under full Third Warning. Defeat ALEPH entities and White Fixer remnants to claim the Origin Light Vault.</description>
+    <phase>5</phase>
+    <displayOrder>104</displayOrder>
+    <kind>Milestone</kind>
+    <department>LCStory_Architecture</department>
+    <prerequisites><li>LCStory_CorporateEndgame</li></prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast">
+        <labelKey>LCStory_Condition_AbyssalOriginRecovered</labelKey>
+        <statistic>branchAbyssalOriginRecovered</statistic>
+        <target>1</target>
+        <sinceNodeActivation>false</sinceNodeActivation>
+      </li>
+    </conditions>
+    <completionLetterLabel>LCStory_Chronicle_AbyssalOriginTitle</completionLetterLabel>
+    <completionLetterText>LCStory_Chronicle_AbyssalOriginText</completionLetterText>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 </Defs>

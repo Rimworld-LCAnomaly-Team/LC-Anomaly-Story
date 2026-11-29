@@ -4,4 +4,10 @@
   <LCStory_BranchMainTerminal.description>一台已部分损毁的 L 社外围支部主控台。破译其中残存的数据库可回收收容室与终端建造蓝图。</LCStory_BranchMainTerminal.description>
   <LCStory_BranchCogitoCache.label>废弃 Cogito 休眠罐</LCStory_BranchCogitoCache.label>
   <LCStory_BranchCogitoCache.description>布满裂痕的 Cogito 休眠储液罐与支部医疗档案柜。回收其完整记录可解锁 Cogito 制备与员工改造协议。</LCStory_BranchCogitoCache.description>
+  <LCStory_BranchDeepCoreVault.label>深层核心黑匣子终端</LCStory_BranchDeepCoreVault.label>
+  <LCStory_BranchDeepCoreVault.description>封装在废弃支部最深处的军用级数据黑匣子与应急物资金库，记录着旧世界总部的异常能源配比与高层管理权限。</LCStory_BranchDeepCoreVault.description>
+  <LCStory_BranchEgoArmoryVault.label>沉没 E.G.O 军械黑匣库</LCStory_BranchEgoArmoryVault.label>
+  <LCStory_BranchEgoArmoryVault.description>沉没支部最深处保存完好的下层军械数据金库。解封后可回收成品 WAW/HE 级 E.G.O 武器、K 公司安瓿与高纯度脑啡肽模块。</LCStory_BranchEgoArmoryVault.description>
+  <LCStory_BranchOriginLightVault.label>旧日之光圣所核心库</LCStory_BranchOriginLightVault.label>
+  <LCStory_BranchOriginLightVault.description>封存在旧翼终极圣所北翼的最高密级遗物金库。突破重重绝境将其解封后，可夺取成品 ALEPH 级 E.G.O 装备与稀有的脑脊髓神经改造核心。</LCStory_BranchOriginLightVault.description>
 </LanguageData>

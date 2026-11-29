@@ -11,16 +11,20 @@ using Verse;
 namespace LCAnomalyStory.Sites
 {
     /// <summary>
-    /// 废弃 L 社支部地图状态组件：记录设施范围与南侧入口坐标，并在玩家处于该支部地图期间维持恒定一级警报。
+    /// 废弃 L 社支部遗址地图状态组件：记录设施范围与南侧入口坐标，并在玩家处于该支部地图期间维持恒定警报（T1 一级 / T2 二级 / T3–T4 三级）。
     /// </summary>
     public class MapComponent_AbandonedBranchSite : MapComponent
     {
         public const int ConstantFirstWarningPoints = 20;
+        public const int ConstantSecondWarningPoints = 55;
+        public const int ConstantThirdWarningPoints = 85;
+        public const int ConstantApexWarningPoints = 100;
 
         public bool isAbandonedBranchSite;
         public CellRect facilityRect = CellRect.Empty;
         public IntVec3 mainEntranceDoorCell = IntVec3.Invalid;
         public IntVec3 entranceSpawnCell = IntVec3.Invalid;
+        public int warningPoints = ConstantFirstWarningPoints;
 
         private bool holdingFirstWarning;
         private Map lastCheckedCurrentMap;
@@ -33,15 +37,23 @@ namespace LCAnomalyStory.Sites
         public static bool IsAbandonedBranchSite(Site site)
         {
             return site?.parts != null
-                && site.parts.Any(p => p?.def == StorySitePartDefOf.LCStory_AbandonedBranchEntry);
+                && site.parts.Any(p => p?.def == StorySitePartDefOf.LCStory_AbandonedBranchEntry
+                    || p?.def == StorySitePartDefOf.LCStory_DeepBranchRuin
+                    || p?.def == StorySitePartDefOf.LCStory_SunkenVaultBranch
+                    || p?.def == StorySitePartDefOf.LCStory_AbyssalOriginBranch);
         }
 
-        public void Configure(CellRect rect, IntVec3 doorCell, IntVec3 spawnCell)
+        public void Configure(
+            CellRect rect,
+            IntVec3 doorCell,
+            IntVec3 spawnCell,
+            int targetWarningPoints = ConstantFirstWarningPoints)
         {
             isAbandonedBranchSite = true;
             facilityRect = rect;
             mainEntranceDoorCell = doorCell;
             entranceSpawnCell = spawnCell;
+            warningPoints = System.Math.Max(ConstantFirstWarningPoints, targetWarningPoints);
         }
 
         public IntVec3 GetValidEntranceSpawnCell()
@@ -109,6 +121,7 @@ namespace LCAnomalyStory.Sites
             Scribe_Values.Look(ref facilityRect, "facilityRect", CellRect.Empty);
             Scribe_Values.Look(ref mainEntranceDoorCell, "mainEntranceDoorCell", IntVec3.Invalid);
             Scribe_Values.Look(ref entranceSpawnCell, "entranceSpawnCell", IntVec3.Invalid);
+            Scribe_Values.Look(ref warningPoints, "warningPoints", ConstantFirstWarningPoints);
         }
 
         private bool IsGoodEntranceCell(IntVec3 c)
@@ -128,12 +141,13 @@ namespace LCAnomalyStory.Sites
                 return;
             }
 
+            int targetWarning = System.Math.Max(ConstantFirstWarningPoints, warningPoints);
             if (Find.CurrentMap == map)
             {
                 holdingFirstWarning = true;
-                if (lcGame.CurWarningPoints < ConstantFirstWarningPoints)
+                if (lcGame.CurWarningPoints < targetWarning)
                 {
-                    lcGame.CurWarningPoints = ConstantFirstWarningPoints;
+                    lcGame.CurWarningPoints = targetWarning;
                 }
                 else if (Setting_LCAnomalyCore_Main.Settings.If_EnableLCWarningMusic && Find.MusicManagerPlay != null)
                 {
@@ -166,9 +180,10 @@ namespace LCAnomalyStory.Sites
                 return;
             }
 
+            int targetWarning = System.Math.Max(ConstantFirstWarningPoints, warningPoints);
             GameComponent_LC lcGame = GameComponent_LC.Instance;
             if (lcGame != null
-                && lcGame.CurWarningPoints <= ConstantFirstWarningPoints
+                && lcGame.CurWarningPoints <= targetWarning
                 && !HasOtherActiveWarningThreats())
             {
                 lcGame.CurWarningPoints = 0;

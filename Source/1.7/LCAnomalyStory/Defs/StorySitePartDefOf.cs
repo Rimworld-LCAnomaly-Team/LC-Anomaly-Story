@@ -9,6 +9,9 @@ namespace LCAnomalyStory.Defs
     public static class StorySitePartDefOf
     {
         public static SitePartDef LCStory_AbandonedBranchEntry;
+        public static SitePartDef LCStory_DeepBranchRuin;
+        public static SitePartDef LCStory_SunkenVaultBranch;
+        public static SitePartDef LCStory_AbyssalOriginBranch;
 
         static StorySitePartDefOf()
         {

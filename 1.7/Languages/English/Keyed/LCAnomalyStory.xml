@@ -98,4 +98,129 @@
   <LCStory_LetterMainTerminalBody>{0} successfully decrypted the abandoned branch main console, recovering core containment wall, door, and terminal schematics (Unlocked: Entity Containment).</LCStory_LetterMainTerminalBody>
   <LCStory_LetterCogitoCacheTitle>Recovered: Cogito Processing &amp; Personnel Files</LCStory_LetterCogitoCacheTitle>
   <LCStory_LetterCogitoCacheBody>{0} salvaged Cogito stasis documentation and emergency medical supplies from the ruin (Unlocked: Cogito Usages).</LCStory_LetterCogitoCacheBody>
+
+  <!-- Console tabs and phase stepper -->
+  <LCStory_Tab_Tree>Development Tree</LCStory_Tab_Tree>
+  <LCStory_Tab_Departments>Departments &amp; Cores</LCStory_Tab_Departments>
+  <LCStory_Tab_Chronicles>Branch Chronicles</LCStory_Tab_Chronicles>
+  <LCStory_PhaseFilterAll>All ({0}/{1})</LCStory_PhaseFilterAll>
+  <LCStory_PhaseShort_0>P0 ({0}/{1})</LCStory_PhaseShort_0>
+  <LCStory_PhaseShort_1>P1 ({0}/{1})</LCStory_PhaseShort_1>
+  <LCStory_PhaseShort_2>P2 ({0}/{1})</LCStory_PhaseShort_2>
+  <LCStory_PhaseShort_3>P3 ({0}/{1})</LCStory_PhaseShort_3>
+  <LCStory_PhaseShort_4>P4 ({0}/{1})</LCStory_PhaseShort_4>
+  <LCStory_PhaseShort_5>P5 ({0}/{1})</LCStory_PhaseShort_5>
+  <LCStory_PhaseBanner>Phase {0}</LCStory_PhaseBanner>
+
+  <!-- Department & Core Suppression cards -->
+  <LCStory_DeptStatus_Open>Opened</LCStory_DeptStatus_Open>
+  <LCStory_DeptStatus_Prioritized>Prioritized</LCStory_DeptStatus_Prioritized>
+  <LCStory_DeptStatus_Pending>Available for priority</LCStory_DeptStatus_Pending>
+  <LCStory_DeptStatus_Locked>Unlocks at Phase {0}</LCStory_DeptStatus_Locked>
+  <LCStory_DeptSuppression_Done>Core Suppression: Complete ({0})</LCStory_DeptSuppression_Done>
+  <LCStory_DeptSuppression_Active>Core Suppression: In progress ({0} left)</LCStory_DeptSuppression_Active>
+  <LCStory_DeptSuppression_Ready>Core Suppression: Pending ({0})</LCStory_DeptSuppression_Ready>
+  <LCStory_DeptSuppression_None>Core Suppression: No dedicated meltdown protocol</LCStory_DeptSuppression_None>
+  <LCStory_DeptAction_SetPriority>Set priority</LCStory_DeptAction_SetPriority>
+  <LCStory_DeptAction_Prioritized>Prioritized</LCStory_DeptAction_Prioritized>
+  <LCStory_DeptAction_InspectNode>Inspect node</LCStory_DeptAction_InspectNode>
+
+  <!-- Branch chronicles archive -->
+  <LCStory_Chronicle_LockedEntry>[Encrypted Archive — Phase {0} Clearance Required]</LCStory_Chronicle_LockedEntry>
+  <LCStory_Chronicle_LockedHint>Complete the development node "{0}" to decrypt this branch chronicle.</LCStory_Chronicle_LockedHint>
+  <LCStory_Chronicle_SelectPrompt>Select a chronicle entry on the left to read the branch record.</LCStory_Chronicle_SelectPrompt>
+
+  <!-- New conditions & rewards -->
+  <LCStory_Condition_CoreSuppressions>Completed Core Suppressions</LCStory_Condition_CoreSuppressions>
+  <LCStory_Condition_DeepCoreRecovered>Recover Deep Branch Black-Box Vault</LCStory_Condition_DeepCoreRecovered>
+  <LCStory_Reward_CoreSuppression_Tiphereth>Core Mastery (Central Command): Cross-sector employee mental break threshold -10%</LCStory_Reward_CoreSuppression_Tiphereth>
+  <LCStory_Reward_CoreSuppression_Chesed>Core Mastery (Welfare): Bonus PE-Box chance +15% &amp; work success chance +8%</LCStory_Reward_CoreSuppression_Chesed>
+  <LCStory_Reward_CoreSuppression_Hokma>Core Mastery (Record): Facility global work speed +10% &amp; research speed +15%</LCStory_Reward_CoreSuppression_Hokma>
+  <LCStory_Reward_RimBranchVictory>RimWorld Light Ascension: Bonus PE-Box +15%, four-stat XP +50% &amp; Frontier Branch Finale</LCStory_Reward_RimBranchVictory>
+
+  <!-- T2 Deep Branch Ruin & Victory dialog -->
+  <LCStory_LocateDeepBranch>Locate Deep Ruin</LCStory_LocateDeepBranch>
+  <LCStory_ScanDeepBranch>Scan Deep Pulse</LCStory_ScanDeepBranch>
+  <LCStory_DeepBranchLocked>Requires Organizational Integration first.</LCStory_DeepBranchLocked>
+  <LCStory_DeepBranchComplete>Deep Branch black-box vault already recovered.</LCStory_DeepBranchComplete>
+  <LCStory_DeepBranchArrivedText>Your expedition has arrived just outside the southern airlock of the Deep Branch Ruin (Second Warning remains active across the sector). Prepare heavy firepower and psychic resilience: escaped HE/TETH entities, 5 high-tier berserk employees, 4 panicked clerks, and 6 wandering Peccatula guard the deep corridors leading to the Deep Core Black-Box Vault.</LCStory_DeepBranchArrivedText>
+  <LCStory_Action_RecoverDeepCoreVault>Decrypt Deep Core Black-Box Vault</LCStory_Action_RecoverDeepCoreVault>
+  <LCStory_LetterDeepBranchDiscoveredTitle>Deep Signal Locked: Subterranean Core Ruin</LCStory_LetterDeepBranchDiscoveredTitle>
+  <LCStory_LetterDeepBranchDiscoveredText>Following the integration of Information and Training, your telemetry array isolated an encrypted pulse from a deeper outer sector. Inside lies a forgotten subterranean L-Corp core ruin holding the Deep Core Black-Box Vault needed for Core Suppressions—guarded under perpetual Second Warning by escaped entities and berserk staff.\n\nSend a seasoned expedition caravan to recover the black box before the signal fades.</LCStory_LetterDeepBranchDiscoveredText>
+  <LCStory_LetterDeepCoreVaultTitle>Recovered: Deep Branch Black-Box Vault</LCStory_LetterDeepCoreVaultTitle>
+  <LCStory_LetterDeepCoreVaultBody>{0} unsealed the Deep Core Black-Box Vault, recovering emergency ultratech supplies and executive suppression keys. Your independent branch is now ready to challenge the Department Core Suppressions.</LCStory_LetterDeepCoreVaultBody>
+  <LCStory_VictoryDialogTitle>RimLight — Ascension of the Independent Branch</LCStory_VictoryDialogTitle>
+  <LCStory_VictoryDialogText>As the final Qliphoth stabilizer locks into place and a gentle pillar of white-gold Light resonates above the RimWorld horizon, your independent branch—forged from abandoned ruins—breaks free from the old Wing's endless cycle.\n\nYou refused to become silent fuel for a fallen Headquarters. Instead, with E.G.O, resolve, and unextinguished humanity, you raised a Tree of Light of your very own.\n\nChoose whether to view the victory credits now or continue managing your RimWorld branch.</LCStory_VictoryDialogText>
+  <LCStory_VictoryDialogContinue>Continue managing branch</LCStory_VictoryDialogContinue>
+  <LCStory_VictoryDialogShowCredits>View victory credits</LCStory_VictoryDialogShowCredits>
+  <LCStory_VictoryCreditsIntro>From the ashes of a collapsed old Wing, an independent RimWorld branch ignited a Seed of Light of its own.</LCStory_VictoryCreditsIntro>
+  <LCStory_VictoryCreditsEnding>May everyone who once stared into the abyss find the courage to lift their eyes toward tomorrow.</LCStory_VictoryCreditsEnding>
+
+  <!-- Original frontier branch chronicles (Phases 0-5) -->
+  <LCStory_Chronicle_OriginTerminalTitle>Chronicle 00-A · First Signal from the Ruin</LCStory_Chronicle_OriginTerminalTitle>
+  <LCStory_Chronicle_OriginTerminalText>First Warning klaxons still echo faintly between rusted bulkheads and dust. At the end of a stained corridor we pried open the main console housing—its cracked phosphor screen still looping Lobotomy Corporation self-check telemetry.\n\nNo shuttle from Headquarters will ever come. Yet by carrying these containment wall and terminal schematics back to our colony, we will no longer face the unnameable in the dark unprepared.</LCStory_Chronicle_OriginTerminalText>
+  <LCStory_Chronicle_OriginCogitoTitle>Chronicle 00-B · Spring Beneath the Frost</LCStory_Chronicle_OriginCogitoTitle>
+  <LCStory_Chronicle_OriginCogitoText>Beside shattered Cogito stasis vats, the final medical officer had sealed one note inside an iron box: "The well was buried long ago; all we ever drew was dew condensing from someone else's nightmare."\n\nBring those battered neural protocols home. To shepherd abnormalities on the Rim, our staff will have to face Fortitude, Prudence, Temperance, and Justice within themselves.</LCStory_Chronicle_OriginCogitoText>
+  <LCStory_Chronicle_CompanyCharterTitle>Chronicle 01-A · Charter of the Independent Rim Branch</LCStory_Chronicle_CompanyCharterTitle>
+  <LCStory_Chronicle_CompanyCharterText>The green ready lamp of the Containment Terminal lit up at last, and One Sin and Hundreds of Good Deeds from the ruin was safely anchored inside our walls. No Wing seal, no cold central AI watching from the ceiling—only rules written by our own hands.\n\nAs the Extraction Well rumbled awake, a branch neither enslaved nor abandoned opened its doors.</LCStory_Chronicle_CompanyCharterText>
+  <LCStory_Chronicle_FoundationTitle>Chronicle 01-B · Crossing from One to Many</LCStory_Chronicle_FoundationTitle>
+  <LCStory_Chronicle_FoundationText>On the day our second abnormality was entered into the codex, our first true Level II agent buckled on standardized work armor. Containment ceased to be mere luck; it became shifts, observation logs, and disciplined dialogue.\n\nWe began to learn that terror lies not in the unknown, but in forgetting the humanity required to tend it.</LCStory_Chronicle_FoundationText>
+  <LCStory_Chronicle_BasicEnergyTitle>Chronicle 01-C · The First Glow of PE-Box</LCStory_Chronicle_BasicEnergyTitle>
+  <LCStory_Chronicle_BasicEnergyText>Under scattered warning chimes, our branch cleared its initial stability trial. The first refined PE-Boxes distilled into clear azure Enkephalin, flooding our frozen frontier outpost with warmth and power.\n\nThe Control Team's shutters rolled open—Manager, hold tightly to the schedule, and never let quotas erase a comrade's name.</LCStory_Chronicle_BasicEnergyText>
+  <LCStory_Chronicle_UpperIntegrationTitle>Chronicle 02-A · Upper Sector Convergence</LCStory_Chronicle_UpperIntegrationTitle>
+  <LCStory_Chronicle_UpperIntegrationText>Encrypted observation ledgers from Information and cadet drills from Training converged onto a single dispatch chart. Our first Enkephalin power array roared online, replacing wood burners and crude generators.\n\nNone of us expected its low harmonic hum to awaken a deeper encrypted beacon buried beneath the frontier crust...</LCStory_Chronicle_UpperIntegrationText>
+  <LCStory_Chronicle_DeepBranchTitle>Chronicle 02-B · Sealed Orders in the Black Box</LCStory_Chronicle_DeepBranchTitle>
+  <LCStory_Chronicle_DeepBranchText>Through Second Warning strobes and berserk veterans, our expedition pried open the Deep Core Black-Box Vault. Inside lay neither gold nor miracles—only final dispatches sent to outer branches before the fall: "If the Tree of Light cannot take root here, scatter the sparks across nameless skies."\n\nNow the keys to our own Core Suppressions rest in our hands.</LCStory_Chronicle_DeepBranchText>
+  <LCStory_Chronicle_InstitutionalCrisisTitle>Chronicle 04-A · Fractures and the Extraction Forge</LCStory_Chronicle_InstitutionalCrisisTitle>
+  <LCStory_Chronicle_InstitutionalCrisisText>When WAW-class silhouettes began battering the containment gates and three Qliphoth Meltdowns rattled every bulkhead, grit alone could no longer carry the shift.\n\nWe unsealed the lower gates of the Extraction Team—where E.G.O gear is forged not just to slay monsters, but to ask what kind of heart still wields the blade.</LCStory_Chronicle_InstitutionalCrisisText>
+  <LCStory_Chronicle_CorporateEndgameTitle>Chronicle 05-A · Eve of the Architecture Finale</LCStory_Chronicle_CorporateEndgameTitle>
+  <LCStory_Chronicle_CorporateEndgameText>Full squads of Level IV elites armed head-to-toe in E.G.O lined up along the corridor, five meltdowns etched cleanly across their armor plates. The Architecture schematics now spread across the main console—not to repeat Headquarters' tragedy, but to declare we are ready for the final resonance.</LCStory_Chronicle_CorporateEndgameText>
+  <LCStory_Chronicle_SuppressMalkuthTitle>Core Suppression · Control: The Will to Stand Up Straight</LCStory_Chronicle_SuppressMalkuthTitle>
+  <LCStory_Chronicle_SuppressMalkuthText>"Watch me! As long as I finish every single checklist line, it proves I wasn't helpless..."\n\nAs scrambled command lamps steadied into calm amber, Control's core let go of blind perfection. Every agent hurrying down our halls learned how to keep step through chaos.</LCStory_Chronicle_SuppressMalkuthText>
+  <LCStory_Chronicle_SuppressYesodTitle>Core Suppression · Information: The Rationality to Maintain Discretion</LCStory_Chronicle_SuppressYesodTitle>
+  <LCStory_Chronicle_SuppressYesodText>"Do not let appearances or panic cloud your eyes—record what truly transpired."\n\nCutting through distorted telemetry noise, Information learned to face grim reality with both precision and mercy. Reports ceased to be sterile blindfolds and became shields for the living.</LCStory_Chronicle_SuppressYesodText>
+  <LCStory_Chronicle_SuppressHodTitle>Core Suppression · Training: The Hope to be a Better Person</LCStory_Chronicle_SuppressHodTitle>
+  <LCStory_Chronicle_SuppressHodText>"Even after unforgivable cowardice and betrayal, I still want to guide every newcomer who steps through that door."\n\nCompleting ten grueling shifts under crushing fatigue, Training finally forgave its own flawed kindness—true growth begins by admitting where we are weak.</LCStory_Chronicle_SuppressHodText>
+  <LCStory_Chronicle_SuppressNetzachTitle>Core Suppression · Safety: The Fearlessness to Keep on Living</LCStory_Chronicle_SuppressNetzachTitle>
+  <LCStory_Chronicle_SuppressNetzachText>"Since the regenerators are locked down anyway... this time we look out for each other ourselves."\n\nStripped of automated healing mist, frontline staff carried one another through the shift. That lukewarm can of beer tasted, for once, like a tiny tomorrow.</LCStory_Chronicle_SuppressNetzachText>
+  <LCStory_Chronicle_SuppressTipherethTitle>Core Suppression · Central Command: The Expectation for the Meaning of Existence</LCStory_Chronicle_SuppressTipherethTitle>
+  <LCStory_Chronicle_SuppressTipherethText>"No matter how many times we lose someone, those who remain must finish the road left half-walked."\n\nCross-sector alarms settled into clarity. Central Command no longer hid grief behind aloof efficiency, forging steadier hearts across every hall.</LCStory_Chronicle_SuppressTipherethText>
+  <LCStory_Chronicle_SuppressChesedTitle>Core Suppression · Welfare: Those Who Can be Trusted</LCStory_Chronicle_SuppressChesedTitle>
+  <LCStory_Chronicle_SuppressChesedText>"Alright—even with the coffee pot empty and rations cut to zero, I won't shove anyone else onto the sacrifice table."\n\nShared hardship bound isolated wings into one crew, turning Welfare's choices into genuine protection and richer harvests.</LCStory_Chronicle_SuppressChesedText>
+  <LCStory_Chronicle_SuppressGeburaTitle>Core Suppression · Disciplinary: The Courage to Protect</LCStory_Chronicle_SuppressGeburaTitle>
+  <LCStory_Chronicle_SuppressGeburaText>"Stop treating E.G.O as a club for your rage—lift it only so no one else is torn apart."\n\nAs crimson fury cooled into quiet resolve, Disciplinary expanded both our facility's E.G.O armory capacity and frontline tactical reserves.</LCStory_Chronicle_SuppressGeburaText>
+  <LCStory_Chronicle_SuppressHokmaTitle>Core Suppression · Record: The Eye Facing the Fear; Breaking the Cycle</LCStory_Chronicle_SuppressHokmaTitle>
+  <LCStory_Chronicle_SuppressHokmaText>"The clock's gears never turn backward—and precisely for that reason, every step taken right now carries weight."\n\nInside sluggish, high-entropy hours, Record released the ghosts of yesterday and inscribed patient mastery into the branch's pulse.</LCStory_Chronicle_SuppressHokmaText>
+  <LCStory_Chronicle_SuppressBinahTitle>Core Suppression · Extraction: An Arbiter</LCStory_Chronicle_SuppressBinahTitle>
+  <LCStory_Chronicle_SuppressBinahText>"The tea is still warm. Since you insist on unraveling the abyss thread by thread, let us see what blooms in this soil."\n\nEnduring the deepest recoil of Cogito, Extraction unlocked free dual-extraction mastery—ancient, razor-sharp craft entrusted at last to guardians.</LCStory_Chronicle_SuppressBinahText>
+  <LCStory_Chronicle_RimLightTitle>Finale Chronicle · Tree of Light on the Rim</LCStory_Chronicle_RimLightTitle>
+  <LCStory_Chronicle_RimLightText>The resonance of nine mastered departments converged above the Architecture core. A clear, gentle pillar of white-gold Light pierced the colony's ceiling and touched every survivor standing shoulder to shoulder.\n\nWhat began as an abandoned frontier ruin now stands wholly as the Independent Rim Branch—carrying every scar and lesson of Lobotomy Corporation, yet bound by no script save your own. You have prevailed.</LCStory_Chronicle_RimLightText>
+
+  <!-- T3 Sunken Armory Vault & T4 Abyssal Origin Sanctuary -->
+  <LCStory_Condition_SunkenVaultRecovered>Recover Sunken E.G.O Armory Vault</LCStory_Condition_SunkenVaultRecovered>
+  <LCStory_Condition_AbyssalOriginRecovered>Recover Old Wing Origin Light Vault</LCStory_Condition_AbyssalOriginRecovered>
+  <LCStory_LocateSunkenVault>Locate Sunken Vault</LCStory_LocateSunkenVault>
+  <LCStory_ScanSunkenVault>Scan Sunken Ruin</LCStory_ScanSunkenVault>
+  <LCStory_SunkenVaultLocked>Requires Phase 4 Institutional Crisis first.</LCStory_SunkenVaultLocked>
+  <LCStory_SunkenVaultComplete>Sunken E.G.O armory branch archives recovered.</LCStory_SunkenVaultComplete>
+  <LCStory_LocateAbyssalOrigin>Locate Origin Sanctuary</LCStory_LocateAbyssalOrigin>
+  <LCStory_ScanAbyssalOrigin>Scan Sanctuary Pulse</LCStory_ScanAbyssalOrigin>
+  <LCStory_AbyssalOriginLocked>Requires Phase 5 Corporate Endgame first.</LCStory_AbyssalOriginLocked>
+  <LCStory_AbyssalOriginComplete>Old Wing Origin Sanctuary expedition already cleared.</LCStory_AbyssalOriginComplete>
+  <LCStory_SunkenVaultArrivedText>Your expedition has arrived just outside the southern airlock of the Sunken E.G.O Armory Branch (Third Warning echoes across the complex). Brace for escaped WAW/HE entities and 6 E.G.O-armed Level IV elites defending the northern Sunken E.G.O Armory Vault.</LCStory_SunkenVaultArrivedText>
+  <LCStory_AbyssalOriginArrivedText>Your expedition stands outside the Abyssal Origin Sanctuary airlock under maximum Third Warning. ALEPH-class entities, White Fixer protocols, and apex Level V veterans guard the halls leading to the Old Wing Origin Light Vault.</LCStory_AbyssalOriginArrivedText>
+  <LCStory_Action_RecoverSunkenVault>Decrypt Sunken Armory Vault</LCStory_Action_RecoverSunkenVault>
+  <LCStory_Action_RecoverAbyssalOrigin>Unseal Origin Light Vault</LCStory_Action_RecoverAbyssalOrigin>
+  <LCStory_LetterSunkenVaultDiscoveredTitle>Third Warning Echo: Sunken E.G.O Armory</LCStory_LetterSunkenVaultDiscoveredTitle>
+  <LCStory_LetterSunkenVaultDiscoveredText>Unlocking Extraction's lower clearance revealed a submerged branch armory locked beneath Third Warning.\n\nSealed WAW-class E.G.O armaments, K-Corp ampoules, and dense Enkephalin stores wait inside alongside roaming WAW entities and berserk Level IV veterans. Ready your finest suppression squad.</LCStory_LetterSunkenVaultDiscoveredText>
+  <LCStory_LetterAbyssalOriginDiscoveredTitle>Final Telemetry Decrypted: Abyssal Origin Sanctuary</LCStory_LetterAbyssalOriginDiscoveredTitle>
+  <LCStory_LetterAbyssalOriginDiscoveredText>Upon establishing Architecture, the main console decrypted coordinates to an unlisted Old Wing core sanctuary trapped at peak Third Warning.\n\nThis optional endgame gauntlet houses ALEPH entities, White Fixer remnants, and Level V apex veterans. Clearing it is never mandatory for the RimLight finale—yet unmatched ALEPH E.G.O relics await anyone bold enough to prevail.</LCStory_LetterAbyssalOriginDiscoveredText>
+  <LCStory_LetterSunkenVaultTitle>Recovered: Sunken E.G.O Armory Archive</LCStory_LetterSunkenVaultTitle>
+  <LCStory_LetterSunkenVaultBody>{0} unsealed the Sunken E.G.O Armory Vault, securing an intact WAW/HE E.G.O weapon, K-Corp ampoules, and concentrated Enkephalin supplies.</LCStory_LetterSunkenVaultBody>
+  <LCStory_LetterAbyssalOriginTitle>Unsealed: Old Wing Origin Light Relics</LCStory_LetterAbyssalOriginTitle>
+  <LCStory_LetterAbyssalOriginBody>{0} fought through the apex sanctuary and unsealed the Origin Light Vault, claiming an intact ALEPH E.G.O armament and rare neural augmentation cores.</LCStory_LetterAbyssalOriginBody>
+  <LCStory_Chronicle_SunkenVaultTitle>Chronicle 04-B · Embers in the Sunken Armory</LCStory_Chronicle_SunkenVaultTitle>
+  <LCStory_Chronicle_SunkenVaultText>Crimson Third Warning beams sliced through condensation inside the submerged armory. Its veteran guards had long since lost themselves amid WAW breaches, yet the vault doors held fast.\n\nWiping rust and Enkephalin frost from intact E.G.O prototypes, our squad reclaimed weapons forged to protect rather than condemn.</LCStory_Chronicle_SunkenVaultText>
+  <LCStory_Chronicle_AbyssalOriginTitle>Chronicle 05-B · Final Echo of the Old Wing</LCStory_Chronicle_AbyssalOriginTitle>
+  <LCStory_Chronicle_AbyssalOriginText>Even with White Fixers and ALEPH entities standing before the final bulkhead, our finest agents carved through the storm on pure E.G.O resonance.\n\nAs the Origin Light Vault's beacon fell silent, headquarters' endless cycle ended at last—leaving only our own name etched upon the Rim.</LCStory_Chronicle_AbyssalOriginText>
 </LanguageData>

@@ -12,4 +12,12 @@
   <LCStory_Node_SuppressGebura.description>通过惩戒部核心抑制考核，全设施 E.G.O 最大提取上限永久 +1，主管战术子弹上限 +2。</LCStory_Node_SuppressGebura.description>
   <LCStory_Node_SuppressBinah.label>研发部核心抑制</LCStory_Node_SuppressBinah.label>
   <LCStory_Node_SuppressBinah.description>通过研发部核心抑制考核，全设施 E.G.O 提取消耗永久额外降低 20%、战术子弹充能加速，并永久解锁每轮异想体免费“二次提取”与额外 -30% 提取冷却。</LCStory_Node_SuppressBinah.description>
+  <LCStory_Node_SuppressTiphereth.label>中央本部核心抑制</LCStory_Node_SuppressTiphereth.label>
+  <LCStory_Node_SuppressTiphereth.description>通过中央本部核心抑制考核，跨扇区员工的精神崩溃阈值永久降低 10%，心灵抵抗与意志韧性显著提升。</LCStory_Node_SuppressTiphereth.description>
+  <LCStory_Node_SuppressChesed.label>福利部核心抑制</LCStory_Node_SuppressChesed.label>
+  <LCStory_Node_SuppressChesed.description>通过福利部核心抑制考核，全设施额外 PE-Box 产出概率再 +15%，工作成功率 +8%，逆卡巴拉熔毁耐受强化。</LCStory_Node_SuppressChesed.description>
+  <LCStory_Node_SuppressHokma.label>记录部核心抑制</LCStory_Node_SuppressHokma.label>
+  <LCStory_Node_SuppressHokma.description>通过记录部核心抑制考核，全体在编员工全局工作速度再 +10%、研究速度 +15%，并掌握档案时序纪律。</LCStory_Node_SuppressHokma.description>
+  <LCStory_Node_RimLightAscension.label>终章：边缘光之树升格</LCStory_Node_RimLightAscension.label>
+  <LCStory_Node_RimLightAscension.description>汇聚九大部门核心抑制果实，成立构筑部并启动边缘独立分部的光之种子共鸣终局考核，迎接独立分部的自由终章。</LCStory_Node_RimLightAscension.description>
 </LanguageData>
