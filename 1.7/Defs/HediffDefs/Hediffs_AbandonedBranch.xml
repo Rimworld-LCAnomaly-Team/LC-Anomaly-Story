@@ -3,10 +3,14 @@
   <HediffDef>
     <defName>LCStory_BranchDoomedStaff</defName>
     <label>abandoned branch madness</label>
-    <description>Psychological breakdown suffered inside a collapsed Lobotomy Corporation branch. Subjects succumb immediately upon collapsing, leaving no usable equipment intact.</description>
+    <description>Severe psychological collapse suffered inside a sealed Lobotomy Corporation branch. Victims succumb immediately upon collapsing, leave no usable gear intact, and either turn uncontrollably berserk or flee in terror.</description>
+    <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <everCurableByItem>false</everCurableByItem>
     <makesSickThought>false</makesSickThought>
     <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="LCAnomalyStory.Sites.HediffCompProperties_BranchMadness" />
+    </comps>
   </HediffDef>
 </Defs>

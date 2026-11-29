@@ -10,20 +10,33 @@ namespace LCAnomalyStory.Patches
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
     public static class Patch_Pawn_Kill_BranchDoomedStaff
     {
-        private static void Prefix(Pawn __instance)
+        internal static bool IsDoomedBranchStaff(Pawn pawn)
         {
-            if (__instance == null
-                || __instance.Dead
-                || StoryHediffDefOf.LCStory_BranchDoomedStaff == null
-                || __instance.health?.hediffSet?.HasHediff(StoryHediffDefOf.LCStory_BranchDoomedStaff) != true)
+            return pawn != null
+                && !pawn.Dead
+                && StoryHediffDefOf.LCStory_BranchDoomedStaff != null
+                && pawn.health?.hediffSet?.HasHediff(StoryHediffDefOf.LCStory_BranchDoomedStaff) == true;
+        }
+
+        internal static void DestroyAllGear(Pawn pawn)
+        {
+            if (pawn == null)
             {
                 return;
             }
 
-            __instance.equipment?.DestroyAllEquipment();
-            __instance.apparel?.DestroyAll();
-            __instance.inventory?.DestroyAll();
-            __instance.carryTracker?.DestroyCarriedThing();
+            pawn.equipment?.DestroyAllEquipment();
+            pawn.apparel?.DestroyAll();
+            pawn.inventory?.DestroyAll();
+            pawn.carryTracker?.DestroyCarriedThing();
+        }
+
+        private static void Prefix(Pawn __instance)
+        {
+            if (IsDoomedBranchStaff(__instance))
+            {
+                DestroyAllGear(__instance);
+            }
         }
     }
 }

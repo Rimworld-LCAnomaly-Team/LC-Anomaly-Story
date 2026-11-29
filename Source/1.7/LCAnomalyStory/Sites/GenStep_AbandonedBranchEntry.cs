@@ -14,27 +14,37 @@ using Verse.AI.Group;
 namespace LCAnomalyStory.Sites
 {
     /// <summary>
-    /// T1 废弃 L 社外围支部遗址（入口层）地图生成器：
-    /// 生成残破收容设施、主控终端、Cogito 暂存罐、固定的一罪与百善蛋、2~3 只低阶出逃异想体（击杀不化蛋）、
-    /// 3 名发疯低级员工、约 5 名文职（倒地即死且死亡销毁装备）及前任工作人员尸体。
+    /// T1 废弃 L 社外围支部遗址（入口层）复杂全封闭 4 层探索地图生成器：
+    /// 1. 45×39 外墙 100% 完好无破口，仅南侧正门设有单一入口，并在门外预留整洁接驳区；
+    /// 2. 4 层约 20 间内部舱室（门厅、宿舍、食堂、医务室、副发电机、中层生产车间、主控室、Cogito实验室与北翼深层收容区）；
+    /// 3. 主控终端、生产工作台与 Cogito 休眠罐位于中段及以上区域，固定一罪与百善蛋位于北翼深层紧急收容舱；
+    /// 4. 2~3 只非罪种低阶出逃 TETH 异想体（已移除虚空之梦，击杀不化蛋）在深中层游荡；
+    /// 5. 固定 6 只游荡罪种（击杀不化蛋）；
+    /// 6. 5 名发疯低级（&lt;3级）员工与 6 名慌乱/发疯文职（倒地即死且死亡销毁装备）；
+    /// 7. 8~12 具无战利品前任人员遗骸与血迹瓦砾分布各层。
     /// </summary>
     public class GenStep_AbandonedBranchEntry : GenStep
     {
-        private const int FacilityWidth = 25;
-        private const int FacilityHeight = 21;
+        private const int FacilityWidth = 45;
+        private const int FacilityHeight = 39;
 
-        private static readonly string[] RoamingLowTierAbnormalityPool =
+        // Non-SevenSin TETH roaming abnormalities (VoidDream removed)
+        private static readonly string[] RoamingNonSinAbnormalityPool =
+        {
+            "FragmentOfTheUniverse",
+            "Ppodae",
+            "MeatLanternEscaped"
+        };
+
+        // Peccatula (罪种) pool replacing Clerks
+        private static readonly string[] PeccatulumPool =
         {
             "GluttonyEntity",
             "LustEntity",
             "MelancholyEntity",
             "PrideEntity",
             "SlothEntity",
-            "WrathEntity",
-            "VoidDream",
-            "FragmentOfTheUniverse",
-            "Ppodae",
-            "MeatLanternEscaped"
+            "WrathEntity"
         };
 
         private static readonly string[] LowTierEgoSuitPool =
@@ -52,7 +62,7 @@ namespace LCAnomalyStory.Sites
             "EgoWeapon_WellCheers"
         };
 
-        public override int SeedPart => 17051943;
+        public override int SeedPart => 17051944;
 
         public override void Generate(Map map, GenStepParams parms)
         {
@@ -66,68 +76,92 @@ namespace LCAnomalyStory.Sites
             usedRects.Add(rect);
             MapGenerator.SetVar("RectOfInterest", rect);
 
-            ClearAndPrepareFootprint(map, rect);
-            BuildFacilityArchitecture(map, rect, out List<IntVec3> corridorCells, out IntVec3 westTerminalPos, out IntVec3 eastCachePos, out IntVec3 northTerminalPos, out IntVec3 eggPos);
+            int zL1 = rect.minZ + 8;
+            int zL2 = rect.minZ + 18;
+            int zL3 = rect.minZ + 29;
 
-            SpawnRelicsAndOriginEgg(map, westTerminalPos, eastCachePos, northTerminalPos, eggPos);
-            SpawnRoamingAbnormalities(map, rect, corridorCells);
+            ClearAndPrepareFootprint(map, rect, zL1, zL2, zL3);
+            BuildFourLayerArchitecture(
+                map,
+                rect,
+                zL1,
+                zL2,
+                zL3,
+                out HashSet<IntVec3> structuralBlocked,
+                out List<IntVec3> layer1Cells,
+                out List<IntVec3> layer2Cells,
+                out List<IntVec3> layer3Cells,
+                out List<IntVec3> layer4Cells);
 
-            Faction hostileFaction = FindOrFallbackHostileFaction();
-            if (hostileFaction != null)
+            SpawnPropsRelicsAndOriginEgg(map, rect, zL1, zL2, zL3, structuralBlocked);
+
+            var southMidCells = layer1Cells.Concat(layer2Cells).Concat(layer3Cells).ToList();
+            var midDeepCells = layer3Cells.Concat(layer4Cells).ToList();
+            var empCells = layer2Cells.Concat(layer3Cells).ToList();
+            var allInteriorCells = southMidCells.Concat(layer4Cells).ToList();
+
+            SpawnRoamingTethAbnormalities(map, rect, zL3, midDeepCells);
+            SpawnPeccatula(map, rect, southMidCells);
+            SpawnMaddenedEmployees(map, empCells);
+            SpawnMaddenedClerks(map, southMidCells);
+            SpawnRuinedCorpses(map, allInteriorCells);
+
+            IntVec3 mainEntranceDoor = new IntVec3(rect.minX + 22, 0, rect.minZ);
+            IntVec3 entranceSpawnCell = new IntVec3(mainEntranceDoor.x, 0, Mathf.Max(3, rect.minZ - 5));
+            PrepareSouthEntranceStagingArea(map, rect, mainEntranceDoor, entranceSpawnCell);
+            map.GetComponent<MapComponent_AbandonedBranchSite>()?.Configure(rect, mainEntranceDoor, entranceSpawnCell);
+
+            if (map.fogGrid != null)
             {
-                var defenders = new List<Pawn>();
-                SpawnMaddenedEmployees(map, corridorCells, hostileFaction, defenders);
-                SpawnHostileClerks(map, corridorCells, hostileFaction, defenders);
-                if (defenders.Count > 0)
-                {
-                    LordMaker.MakeNewLord(hostileFaction, new LordJob_DefendPoint(rect.CenterCell, 16f, 24f), map, defenders);
-                }
+                map.fogGrid.Refog(rect.ContractedBy(1));
             }
-
-            SpawnRuinedCorpses(map, rect, corridorCells);
         }
 
         private static CellRect FindFacilityRect(Map map)
         {
             IntVec3 center = map.Center;
-            for (int radius = 0; radius <= 36; radius += 4)
+            int halfW = FacilityWidth / 2;
+            int halfH = FacilityHeight / 2;
+            for (int radius = 0; radius <= 32; radius += 4)
             {
                 IntVec3 candidateCenter = radius == 0
                     ? center
                     : new IntVec3(
-                        Mathf.Clamp(center.x + Rand.RangeInclusive(-radius, radius), FacilityWidth / 2 + 8, map.Size.x - FacilityWidth / 2 - 8),
+                        Mathf.Clamp(center.x + Rand.RangeInclusive(-radius, radius), halfW + 10, map.Size.x - halfW - 10),
                         0,
-                        Mathf.Clamp(center.z + Rand.RangeInclusive(-radius, radius), FacilityHeight / 2 + 8, map.Size.z - FacilityHeight / 2 - 8));
+                        Mathf.Clamp(center.z + Rand.RangeInclusive(-radius, radius), halfH + 10, map.Size.z - halfH - 10));
 
-                CellRect candidate = CellRect.CenteredOn(candidateCenter, FacilityWidth / 2, FacilityHeight / 2).ClipInsideMap(map);
-                if (candidate.Width < FacilityWidth - 2 || candidate.Height < FacilityHeight - 2)
+                CellRect candidate = CellRect.CenteredOn(candidateCenter, FacilityWidth, FacilityHeight).ClipInsideMap(map);
+                if (candidate.Width < FacilityWidth || candidate.Height < FacilityHeight)
                 {
                     continue;
                 }
 
-                bool waterBlocked = false;
+                bool blocked = false;
                 foreach (IntVec3 c in candidate)
                 {
                     TerrainDef terrain = c.GetTerrain(map);
                     if (terrain != null && (terrain.IsWater || !terrain.affordances.Contains(TerrainAffordanceDefOf.Heavy)))
                     {
-                        waterBlocked = true;
+                        blocked = true;
                         break;
                     }
                 }
-                if (!waterBlocked)
+                if (!blocked)
                 {
                     return candidate;
                 }
             }
 
-            return CellRect.CenteredOn(center, FacilityWidth / 2, FacilityHeight / 2).ClipInsideMap(map);
+            return CellRect.CenteredOn(center, FacilityWidth, FacilityHeight).ClipInsideMap(map);
         }
 
-        private static void ClearAndPrepareFootprint(Map map, CellRect rect)
+        private static void ClearAndPrepareFootprint(Map map, CellRect rect, int zL1, int zL2, int zL3)
         {
-            TerrainDef floorDef = DefDatabase<TerrainDef>.GetNamedSilentFail("LC_HoldingPlatformPlate")
+            TerrainDef baseFloor = DefDatabase<TerrainDef>.GetNamedSilentFail("LC_HoldingPlatformPlate")
                 ?? TerrainDefOf.MetalTile;
+            TerrainDef sterileFloor = DefDatabase<TerrainDef>.GetNamedSilentFail("SterileTile")
+                ?? baseFloor;
 
             foreach (IntVec3 c in rect)
             {
@@ -152,104 +186,263 @@ namespace LCAnomalyStory.Sites
                     map.terrainGrid.SetTerrain(c, TerrainDefOf.Concrete);
                 }
 
-                map.terrainGrid.SetTerrain(c, floorDef);
+                bool isEastClinic = c.z > zL1 && c.z < zL2 && c.x > rect.minX + 26 && c.x < rect.minX + 35;
+                bool isEastCogitoLab = c.z > zL2 && c.z < zL3 && c.x > rect.minX + 30 && c.x < rect.maxX;
+                map.terrainGrid.SetTerrain(c, (isEastClinic || isEastCogitoLab) ? sterileFloor : baseFloor);
                 map.roofGrid.SetRoof(c, RoofDefOf.RoofConstructed);
             }
         }
 
-        private static void BuildFacilityArchitecture(
+        private static void BuildFourLayerArchitecture(
             Map map,
             CellRect rect,
-            out List<IntVec3> corridorCells,
-            out IntVec3 westTerminalPos,
-            out IntVec3 eastCachePos,
-            out IntVec3 northTerminalPos,
-            out IntVec3 eggPos)
+            int zL1,
+            int zL2,
+            int zL3,
+            out HashSet<IntVec3> structuralBlocked,
+            out List<IntVec3> layer1Cells,
+            out List<IntVec3> layer2Cells,
+            out List<IntVec3> layer3Cells,
+            out List<IntVec3> layer4Cells)
         {
-            corridorCells = new List<IntVec3>();
+            structuralBlocked = new HashSet<IntVec3>();
+            layer1Cells = new List<IntVec3>();
+            layer2Cells = new List<IntVec3>();
+            layer3Cells = new List<IntVec3>();
+            layer4Cells = new List<IntVec3>();
 
-            int xWestSplit = rect.minX + 7;
-            int xEastSplit = rect.maxX - 7;
-            int zSouthSplit = rect.minZ + 5;
-            int zNorthSplit = rect.maxZ - 5;
+            int cx = rect.minX + 22;
+            int xMidW = rect.minX + 9;
+            int xSpineL = rect.minX + 18;
+            int xSpineR = rect.minX + 26;
+            int xMidE = rect.minX + 35;
 
-            IntVec3 southDoor = new IntVec3(rect.CenterCell.x, 0, rect.minZ);
-            IntVec3 westDoor = new IntVec3(xWestSplit, 0, rect.CenterCell.z);
-            IntVec3 eastDoor = new IntVec3(xEastSplit, 0, rect.CenterCell.z);
-            IntVec3 northDoor = new IntVec3(rect.CenterCell.x, 0, zNorthSplit);
+            int zAirlock = rect.minZ + 4;
+            int xL3SplitW = rect.minX + 14;
+            int xL3SplitE = rect.minX + 30;
 
-            var doors = new HashSet<IntVec3> { southDoor, westDoor, eastDoor, northDoor };
-            var breachGaps = new HashSet<IntVec3>
+            int xD1 = rect.minX + 10;
+            int xD2 = rect.minX + 18;
+            int xD3 = rect.minX + 26;
+            int xD4 = rect.minX + 34;
+            int zDeepVaultGate = zL3 + 3;
+
+            // Only ONE door on the entire outer perimeter: South main entrance
+            IntVec3 mainEntranceDoor = new IntVec3(cx, 0, rect.minZ);
+
+            var interiorDoors = new HashSet<IntVec3>
             {
-                new IntVec3(rect.CenterCell.x - 1, 0, rect.minZ),
-                new IntVec3(rect.CenterCell.x + 1, 0, rect.minZ),
-                new IntVec3(rect.minX, 0, rect.CenterCell.z - 2),
-                new IntVec3(rect.maxX, 0, rect.CenterCell.z + 2),
-                new IntVec3(xWestSplit, 0, rect.minZ + 3),
-                new IntVec3(xEastSplit, 0, rect.maxZ - 3)
+                // Layer 1 doors
+                new IntVec3(cx, 0, zAirlock),
+                new IntVec3(cx, 0, zL1),
+                new IntVec3(xSpineL, 0, rect.minZ + 6),
+                new IntVec3(xSpineR, 0, rect.minZ + 6),
+                new IntVec3(xMidW, 0, rect.minZ + 3),
+                new IntVec3(xMidE, 0, rect.minZ + 3),
+                new IntVec3(rect.minX + 13, 0, zL1),
+
+                // Layer 2 doors
+                new IntVec3(xSpineL, 0, zL1 + 5),
+                new IntVec3(xSpineR, 0, zL1 + 5),
+                new IntVec3(xMidW, 0, zL1 + 5),
+                new IntVec3(xMidE, 0, zL1 + 5),
+                new IntVec3(rect.minX + 5, 0, zL2),
+                new IntVec3(cx, 0, zL2),
+
+                // Layer 3 mid-depth core bulkhead doors
+                new IntVec3(xL3SplitW, 0, zL2 + 5),
+                new IntVec3(xL3SplitE, 0, zL2 + 5),
+
+                // Layer 4 deep containment doors
+                new IntVec3(rect.minX + 6, 0, zL3),
+                new IntVec3(cx, 0, zL3),
+                new IntVec3(rect.maxX - 6, 0, zL3),
+                new IntVec3(xD1, 0, zL3 + 4),
+                new IntVec3(xD4, 0, zL3 + 4),
+                new IntVec3(cx, 0, zDeepVaultGate)
+            };
+
+            // Breached gaps strictly on INTERIOR containment cell partitions (NEVER outer walls)
+            var interiorBreaches = new HashSet<IntVec3>
+            {
+                new IntVec3(rect.minX + 14, 0, zL3),
+                new IntVec3(rect.minX + 15, 0, zL3),
+                new IntVec3(xD2, 0, zL3 + 5),
+                new IntVec3(xD2, 0, zL3 + 6),
+                new IntVec3(rect.maxX - 14, 0, zL3),
+                new IntVec3(rect.maxX - 15, 0, zL3),
+                new IntVec3(xD3, 0, zL3 + 5),
+                new IntVec3(xD3, 0, zL3 + 6)
             };
 
             foreach (IntVec3 c in rect)
             {
                 bool onOuterBorder = c.x == rect.minX || c.x == rect.maxX || c.z == rect.minZ || c.z == rect.maxZ;
-                bool onInnerWest = c.x == xWestSplit && c.z > rect.minZ && c.z < zNorthSplit;
-                bool onInnerEast = c.x == xEastSplit && c.z > rect.minZ && c.z < zNorthSplit;
-                bool onInnerNorth = c.z == zNorthSplit && c.x > rect.minX && c.x < rect.maxX;
-                bool onInnerSouthLobby = c.z == zSouthSplit && c.x > xWestSplit && c.x < xEastSplit && Math.Abs(c.x - rect.CenterCell.x) > 2;
+                if (onOuterBorder)
+                {
+                    if (c == mainEntranceDoor)
+                    {
+                        PlaceDoor(map, c);
+                    }
+                    else
+                    {
+                        // Outer walls are 100% intact, full HP, zero breaches
+                        PlaceWall(map, c, damaged: false);
+                    }
+                    structuralBlocked.Add(c);
+                    continue;
+                }
 
-                if (doors.Contains(c))
+                bool isHorizontalLayerWall = c.z == zL1 || c.z == zL2 || c.z == zL3;
+                bool isL1Partition = c.z > rect.minZ && c.z < zL1
+                    && (c.x == xMidW || c.x == xSpineL || c.x == xSpineR || c.x == xMidE || (c.z == zAirlock && c.x > xSpineL && c.x < xSpineR));
+                bool isL2Partition = c.z > zL1 && c.z < zL2
+                    && (c.x == xMidW || c.x == xSpineL || c.x == xSpineR || c.x == xMidE);
+                bool isL3Partition = c.z > zL2 && c.z < zL3
+                    && (c.x == xL3SplitW || c.x == xL3SplitE);
+                bool isL4Partition = c.z > zL3 && c.z < rect.maxZ
+                    && (c.x == xD1 || c.x == xD2 || c.x == xD3 || c.x == xD4 || (c.z == zDeepVaultGate && c.x > xD2 && c.x < xD3));
+
+                if (!(isHorizontalLayerWall || isL1Partition || isL2Partition || isL3Partition || isL4Partition))
+                {
+                    continue;
+                }
+
+                if (interiorDoors.Contains(c))
                 {
                     PlaceDoor(map, c);
+                    structuralBlocked.Add(c);
                     continue;
                 }
 
-                if (breachGaps.Contains(c))
+                if (interiorBreaches.Contains(c))
                 {
-                    map.roofGrid.SetRoof(c, null);
                     TrySpawnFilth(map, c, RimWorld.ThingDefOf.Filth_RubbleBuilding);
+                    structuralBlocked.Add(c);
                     continue;
                 }
 
-                if (onOuterBorder || onInnerWest || onInnerEast || onInnerNorth || onInnerSouthLobby)
-                {
-                    bool damageWall = onOuterBorder && Rand.Chance(0.35f);
-                    PlaceWall(map, c, damageWall);
-                }
+                bool damageInterior = c.z >= zL3 && Rand.Chance(0.28f);
+                PlaceWall(map, c, damageInterior);
+                structuralBlocked.Add(c);
             }
 
-            // Collect walkable central hall / side corridor tiles for spawning pawns & corpses
             foreach (IntVec3 c in rect)
             {
-                if (c.x > rect.minX + 1 && c.x < rect.maxX - 1 && c.z > rect.minZ + 1 && c.z < zNorthSplit
-                    && c.Standable(map) && c.GetEdifice(map) == null)
+                if (structuralBlocked.Contains(c) || !c.Standable(map) || c.GetEdifice(map) != null)
                 {
-                    corridorCells.Add(c);
+                    continue;
+                }
+
+                if (c.z < zL1)
+                {
+                    layer1Cells.Add(c);
+                }
+                else if (c.z < zL2)
+                {
+                    layer2Cells.Add(c);
+                }
+                else if (c.z < zL3)
+                {
+                    layer3Cells.Add(c);
+                }
+                else
+                {
+                    layer4Cells.Add(c);
                 }
             }
 
-            westTerminalPos = new IntVec3(rect.minX + 3, 0, rect.CenterCell.z);
-            eastCachePos = new IntVec3(rect.maxX - 4, 0, rect.CenterCell.z);
-            northTerminalPos = new IntVec3(rect.CenterCell.x - 2, 0, rect.maxZ - 2);
-            eggPos = new IntVec3(rect.CenterCell.x + 2, 0, rect.maxZ - 2);
-
-            // Exclude 2x2 relic/terminal footprints from random spawn cells
-            var blocked = new HashSet<IntVec3>();
-            foreach (IntVec3 basePos in new[] { westTerminalPos, eastCachePos, northTerminalPos })
+            List<IntVec3> allWalkable = layer1Cells.Concat(layer2Cells).Concat(layer3Cells).Concat(layer4Cells).ToList();
+            for (int i = 0; i < 42 && allWalkable.Count > 0; i++)
             {
-                foreach (IntVec3 occupied in CellRect.CenteredOn(basePos, 1, 1))
-                {
-                    blocked.Add(occupied);
-                }
-            }
-            blocked.Add(eggPos);
-            corridorCells.RemoveAll(c => blocked.Contains(c));
-
-            // Scatter atmosphere debris & blood across facility
-            for (int i = 0; i < 18 && corridorCells.Count > 0; i++)
-            {
-                IntVec3 c = corridorCells.RandomElement();
-                ThingDef filth = Rand.Chance(0.5f) ? RimWorld.ThingDefOf.Filth_Blood : RimWorld.ThingDefOf.Filth_RubbleBuilding;
+                IntVec3 c = allWalkable.RandomElement();
+                ThingDef filth = Rand.Chance(0.55f) ? RimWorld.ThingDefOf.Filth_Blood : RimWorld.ThingDefOf.Filth_RubbleBuilding;
                 TrySpawnFilth(map, c, filth);
+            }
+        }
+
+        private static void SpawnPropsRelicsAndOriginEgg(
+            Map map,
+            CellRect rect,
+            int zL1,
+            int zL2,
+            int zL3,
+            HashSet<IntVec3> occupied)
+        {
+            int cx = rect.minX + 22;
+
+            // === Layer 1 Props & Minor Salvage ===
+            TryPlaceProp(map, new IntVec3(rect.minX + 4, 0, rect.minZ + 4), "Shelf", Rot4.North, occupied, out _);
+            TryDropStackNear(map, new IntVec3(rect.minX + 4, 0, rect.minZ + 4), ThingDefOf.Silver, 45);
+            TryPlaceProp(map, new IntVec3(rect.minX + 13, 0, rect.minZ + 4), "Table1x2c", Rot4.East, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 13, 0, rect.minZ + 3), "DiningChair", Rot4.North, occupied, out _);
+            TryPlaceProp(map, new IntVec3(cx - 2, 0, rect.minZ + 6), "StandingLamp", Rot4.South, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 30, 0, rect.minZ + 4), "Table1x2c", Rot4.North, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.maxX - 4, 0, rect.minZ + 4), "Shelf", Rot4.West, occupied, out _);
+            TryDropStackNear(map, new IntVec3(rect.maxX - 4, 0, rect.minZ + 4), ThingDefOf.MealSurvivalPack, 4);
+
+            // === Layer 2 Dormitory, Mess, Clinic & Auxiliary Storage ===
+            TryPlaceProp(map, new IntVec3(rect.minX + 3, 0, zL1 + 3), "Bed", Rot4.East, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 3, 0, zL1 + 6), "Bed", Rot4.East, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 13, 0, zL1 + 5), "Table1x2c", Rot4.North, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 13, 0, zL1 + 4), "DiningChair", Rot4.North, occupied, out _);
+            TryPlaceProp(map, new IntVec3(cx + 2, 0, zL1 + 5), "StandingLamp", Rot4.South, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 30, 0, zL1 + 3), "Bed", Rot4.North, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 30, 0, zL1 + 7), "Bed", Rot4.South, occupied, out _);
+            TryDropStackNear(map, new IntVec3(rect.minX + 31, 0, zL1 + 5), RimWorld.ThingDefOf.MedicineIndustrial, 2);
+            TryPlaceProp(map, new IntVec3(rect.maxX - 4, 0, zL1 + 4), "Shelf", Rot4.West, occupied, out _);
+            TryDropStackNear(map, new IntVec3(rect.maxX - 4, 0, zL1 + 4), ThingDefOf.Steel, 35);
+            TryDropStackNear(map, new IntVec3(rect.maxX - 4, 0, zL1 + 6), RimWorld.ThingDefOf.ComponentIndustrial, 2);
+
+            // === Layer 3 Mid-Depth Core Exploration Sector ===
+            // West Mid-Core: Branch Control Command Room (Main Terminal)
+            IntVec3 mainTerminalPos = new IntVec3(rect.minX + 7, 0, zL2 + 5);
+            TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchMainTerminal, mainTerminalPos, Rot4.North, false, occupied);
+            TryPlaceProp(map, new IntVec3(rect.minX + 4, 0, zL2 + 2), "Table1x2c", Rot4.North, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 4, 0, zL2 + 3), "DiningChair", Rot4.South, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.minX + 10, 0, zL2 + 7), "StandingLamp", Rot4.South, occupied, out _);
+
+            // Center Mid-Core: Production & Energy Bay (LC_UniversalBench + EnkephalinGenerator)
+            TryPlaceProp(map, new IntVec3(cx - 3, 0, zL2 + 6), "LC_UniversalBench", Rot4.South, occupied, out _, damaged: true);
+            TryPlaceProp(map, new IntVec3(cx + 3, 0, zL2 + 6), "EnkephalinGenerator", Rot4.South, occupied, out _, damaged: true);
+            TryPlaceProp(map, new IntVec3(cx - 4, 0, zL2 + 3), "Shelf", Rot4.East, occupied, out _);
+            TryDropStackNear(map, new IntVec3(cx - 3, 0, zL2 + 3), ThingDefOf.Steel, 40);
+            ThingDef peBoxDef = DefDatabase<ThingDef>.GetNamedSilentFail("EnkephalinBox");
+            if (peBoxDef != null)
+            {
+                TryDropStackNear(map, new IntVec3(cx + 3, 0, zL2 + 3), peBoxDef, 6);
+            }
+
+            // East Mid-Core: Cogito Stasis Lab (Cogito Cache)
+            IntVec3 cogitoCachePos = new IntVec3(rect.maxX - 7, 0, zL2 + 5);
+            TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchCogitoCache, cogitoCachePos, Rot4.North, false, occupied);
+            TryPlaceProp(map, new IntVec3(rect.maxX - 4, 0, zL2 + 2), "Bed", Rot4.West, occupied, out _);
+            TryPlaceProp(map, new IntVec3(rect.maxX - 10, 0, zL2 + 7), "StandingLamp", Rot4.South, occupied, out _);
+
+            // === Layer 4 Deep North Containment Wing ===
+            // West & East Deep Archive Alcoves
+            TryPlaceProp(map, new IntVec3(rect.minX + 4, 0, zL3 + 6), "Shelf", Rot4.South, occupied, out _);
+            TryDropStackNear(map, new IntVec3(rect.minX + 4, 0, zL3 + 6), RimWorld.ThingDefOf.ComponentIndustrial, 2);
+            TryPlaceProp(map, new IntVec3(rect.maxX - 4, 0, zL3 + 6), "Shelf", Rot4.South, occupied, out _);
+            TryDropStackNear(map, new IntVec3(rect.maxX - 4, 0, zL3 + 6), RimWorld.ThingDefOf.MedicineIndustrial, 2);
+
+            // NW & NE Breached Side Containment Cells (damaged terminals)
+            TryPlaceProp(map, new IntVec3(rect.minX + 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.South, occupied, out _, damaged: true);
+            TryPlaceProp(map, new IntVec3(rect.maxX - 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.South, occupied, out _, damaged: true);
+
+            // Deep North-Center Emergency Cell 01 (LC_ContainmentTerminal + Fixed OneSinEgg!)
+            TryPlaceProp(map, new IntVec3(cx - 2, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.South, occupied, out _, damaged: true);
+            IntVec3 eggPos = new IntVec3(cx + 1, 0, rect.maxZ - 3);
+            occupied.Add(eggPos);
+            ThingDef oneSinEggDef = DefDatabase<ThingDef>.GetNamedSilentFail("OneSinEgg");
+            if (oneSinEggDef != null)
+            {
+                Thing egg = ThingMaker.MakeThing(oneSinEggDef);
+                GenPlace.TryPlaceThing(egg, eggPos, map, ThingPlaceMode.Direct);
+            }
+            else
+            {
+                TryDropStackNear(map, eggPos, ThingDefOf.Silver, 150);
             }
         }
 
@@ -260,7 +453,7 @@ namespace LCAnomalyStory.Sites
             Thing wall = ThingMaker.MakeThing(wallDef, stuff);
             if (damaged && wall.def.useHitPoints)
             {
-                wall.HitPoints = Mathf.Max(20, Rand.RangeInclusive(wall.MaxHitPoints / 4, wall.MaxHitPoints * 3 / 4));
+                wall.HitPoints = Mathf.Max(40, Rand.RangeInclusive(wall.MaxHitPoints / 3, wall.MaxHitPoints * 3 / 4));
             }
             GenSpawn.Spawn(wall, pos, map);
         }
@@ -277,62 +470,88 @@ namespace LCAnomalyStory.Sites
             GenSpawn.Spawn(door, pos, map);
         }
 
-        private static void SpawnRelicsAndOriginEgg(Map map, IntVec3 westTerminalPos, IntVec3 eastCachePos, IntVec3 northTerminalPos, IntVec3 eggPos)
+        private static bool TryPlaceProp(
+            Map map,
+            IntVec3 pos,
+            string defName,
+            Rot4 rot,
+            HashSet<IntVec3> occupied,
+            out Thing placed,
+            bool damaged = false)
         {
-            if (StoryThingDefOf.LCStory_BranchMainTerminal != null)
-            {
-                GenSpawn.Spawn(ThingMaker.MakeThing(StoryThingDefOf.LCStory_BranchMainTerminal), westTerminalPos, map);
-            }
-
-            if (StoryThingDefOf.LCStory_BranchCogitoCache != null)
-            {
-                GenSpawn.Spawn(ThingMaker.MakeThing(StoryThingDefOf.LCStory_BranchCogitoCache), eastCachePos, map);
-            }
-
-            ThingDef terminalDef = DefDatabase<ThingDef>.GetNamedSilentFail("LC_ContainmentTerminal");
-            if (terminalDef != null)
-            {
-                Thing ruinedTerminal = ThingMaker.MakeThing(terminalDef);
-                if (ruinedTerminal.def.useHitPoints)
-                {
-                    ruinedTerminal.HitPoints = Mathf.Max(30, ruinedTerminal.MaxHitPoints / 2);
-                }
-                GenSpawn.Spawn(ruinedTerminal, northTerminalPos, map);
-            }
-
-            ThingDef oneSinEggDef = DefDatabase<ThingDef>.GetNamedSilentFail("OneSinEgg");
-            if (oneSinEggDef != null)
-            {
-                Thing egg = ThingMaker.MakeThing(oneSinEggDef);
-                GenPlace.TryPlaceThing(egg, eggPos, map, ThingPlaceMode.Near);
-            }
-            else
-            {
-                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
-                silver.stackCount = 150;
-                GenPlace.TryPlaceThing(silver, eggPos, map, ThingPlaceMode.Near);
-            }
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            placed = TryPlaceCustomThing(map, def, pos, rot, damaged, occupied);
+            return placed != null;
         }
 
-        private static void SpawnRoamingAbnormalities(Map map, CellRect rect, List<IntVec3> corridorCells)
+        private static Thing TryPlaceCustomThing(
+            Map map,
+            ThingDef def,
+            IntVec3 pos,
+            Rot4 rot,
+            bool damaged,
+            HashSet<IntVec3> occupied)
         {
-            List<PawnKindDef> pool = RoamingLowTierAbnormalityPool
+            if (def == null || !pos.InBounds(map))
+            {
+                return null;
+            }
+
+            CellRect footprints = GenAdj.OccupiedRect(pos, rot, def.Size);
+            foreach (IntVec3 c in footprints)
+            {
+                if (!c.InBounds(map) || occupied.Contains(c) || c.GetEdifice(map) != null)
+                {
+                    return null;
+                }
+            }
+
+            ThingDef stuff = def.MadeFromStuff ? (GenStuff.DefaultStuffFor(def) ?? ThingDefOf.Steel) : null;
+            Thing thing = ThingMaker.MakeThing(def, stuff);
+            if (damaged && thing.def.useHitPoints)
+            {
+                thing.HitPoints = Mathf.Max(30, Rand.RangeInclusive(thing.MaxHitPoints * 2 / 5, thing.MaxHitPoints * 3 / 4));
+            }
+
+            Thing spawned = GenSpawn.Spawn(thing, pos, map, rot);
+            foreach (IntVec3 c in footprints)
+            {
+                occupied.Add(c);
+            }
+            return spawned;
+        }
+
+        private static void TryDropStackNear(Map map, IntVec3 pos, ThingDef def, int count)
+        {
+            if (map == null || def == null || count <= 0 || !pos.InBounds(map))
+            {
+                return;
+            }
+
+            Thing item = ThingMaker.MakeThing(def);
+            item.stackCount = Mathf.Min(count, item.def.stackLimit);
+            GenPlace.TryPlaceThing(item, pos, map, ThingPlaceMode.Near);
+        }
+
+        private static void SpawnRoamingTethAbnormalities(Map map, CellRect rect, int zL3, List<IntVec3> candidateCells)
+        {
+            List<PawnKindDef> pool = RoamingNonSinAbnormalityPool
                 .Select(DefDatabase<PawnKindDef>.GetNamedSilentFail)
                 .Where(k => k != null)
                 .ToList();
-            if (pool.Count == 0 || corridorCells.Count == 0)
+            if (pool.Count == 0 || candidateCells.Count == 0)
             {
                 return;
             }
 
             Faction abnFaction = LCContainmentUtility.AbnormalityFaction;
-            int targetCount = Rand.RangeInclusive(2, 3);
+            int count = Rand.RangeInclusive(2, 3);
             var lordPawns = new List<Pawn>();
 
-            for (int i = 0; i < targetCount; i++)
+            for (int i = 0; i < count; i++)
             {
                 PawnKindDef kind = pool.RandomElement();
-                IntVec3 cell = corridorCells.RandomElement();
+                IntVec3 cell = candidateCells.RandomElement();
                 Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
                     kind,
                     abnFaction,
@@ -357,7 +576,56 @@ namespace LCAnomalyStory.Sites
 
             if (abnFaction != null && lordPawns.Count > 0)
             {
-                LordMaker.MakeNewLord(abnFaction, new LordJob_DefendPoint(rect.CenterCell, 18f, 26f), map, lordPawns);
+                IntVec3 patrolCenter = new IntVec3(rect.CenterCell.x, 0, (zL3 + rect.maxZ) / 2);
+                LordMaker.MakeNewLord(abnFaction, new LordJob_DefendPoint(patrolCenter, 16f, 24f), map, lordPawns);
+            }
+        }
+
+        private static void SpawnPeccatula(Map map, CellRect rect, List<IntVec3> candidateCells)
+        {
+            List<PawnKindDef> pool = PeccatulumPool
+                .Select(DefDatabase<PawnKindDef>.GetNamedSilentFail)
+                .Where(k => k != null)
+                .ToList();
+            if (pool.Count == 0 || candidateCells.Count == 0)
+            {
+                return;
+            }
+
+            pool.Shuffle();
+            Faction abnFaction = LCContainmentUtility.AbnormalityFaction;
+            const int count = 6;
+            var lordPawns = new List<Pawn>();
+
+            for (int i = 0; i < count; i++)
+            {
+                PawnKindDef kind = pool[i % pool.Count];
+                IntVec3 cell = candidateCells.RandomElement();
+                Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                    kind,
+                    abnFaction,
+                    PawnGenerationContext.NonPlayer,
+                    map.Tile,
+                    forceGenerateNewPawn: true,
+                    canGeneratePawnRelations: false));
+                GenSpawn.Spawn(pawn, cell, map);
+
+                CompAbnormality abnComp = pawn.TryGetComp<CompAbnormality>();
+                if (abnComp != null)
+                {
+                    abnComp.suppressEggOnDeath = true;
+                    abnComp.MarkRoamingWithoutAlert();
+                }
+
+                if (abnFaction != null && pawn.Faction == abnFaction)
+                {
+                    lordPawns.Add(pawn);
+                }
+            }
+
+            if (abnFaction != null && lordPawns.Count > 0)
+            {
+                LordMaker.MakeNewLord(abnFaction, new LordJob_DefendPoint(rect.CenterCell, 20f, 30f), map, lordPawns);
             }
         }
 
@@ -373,8 +641,14 @@ namespace LCAnomalyStory.Sites
                 .FirstOrDefault(f => f != null && !f.IsPlayer && !f.defeated && f.HostileTo(Faction.OfPlayer) && f.def.humanlikeFaction);
         }
 
-        private static void SpawnMaddenedEmployees(Map map, List<IntVec3> corridorCells, Faction faction, List<Pawn> defenders)
+        private static void SpawnMaddenedEmployees(Map map, List<IntVec3> candidateCells)
         {
+            Faction hostileFaction = FindOrFallbackHostileFaction();
+            if (hostileFaction == null || candidateCells.Count == 0)
+            {
+                return;
+            }
+
             List<ThingDef> suitPool = LowTierEgoSuitPool
                 .Select(DefDatabase<ThingDef>.GetNamedSilentFail)
                 .Where(d => d != null)
@@ -385,11 +659,12 @@ namespace LCAnomalyStory.Sites
                 .ToList();
 
             PawnKindDef baseKind = PawnKindDefOf.SpaceRefugee ?? PawnKindDefOf.Colonist;
-            for (int i = 0; i < 3 && corridorCells.Count > 0; i++)
+            // No group Lord assigned: 5 employees run their own BerserkPermanent (3) / PanicFlee (2) madness independently
+            for (int i = 0; i < 5; i++)
             {
                 Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
                     baseKind,
-                    faction,
+                    hostileFaction,
                     PawnGenerationContext.NonPlayer,
                     map.Tile,
                     forceGenerateNewPawn: true,
@@ -399,68 +674,128 @@ namespace LCAnomalyStory.Sites
                 StripGeneratedGear(pawn);
                 EquipMaddenedEmployee(pawn, suitPool, weaponPool);
                 ConfigureLowTierEmployeeStatus(pawn);
-                ApplyDoomedBranchStaffStatus(pawn);
+                bool fleeMode = i >= 3;
+                HediffComp_BranchMadness madness = ApplyDoomedBranchStaffStatus(pawn, fleeMode);
 
-                IntVec3 spawnCell = corridorCells.RandomElement();
+                IntVec3 spawnCell = candidateCells.RandomElement();
                 GenSpawn.Spawn(pawn, spawnCell, map);
-                defenders.Add(pawn);
+                madness?.ApplyMadnessNow();
             }
         }
 
-        private static void SpawnHostileClerks(Map map, List<IntVec3> corridorCells, Faction faction, List<Pawn> defenders)
+        private static void SpawnMaddenedClerks(Map map, List<IntVec3> candidateCells)
         {
-            int clerkCount = Rand.RangeInclusive(4, 6);
+            Faction hostileFaction = FindOrFallbackHostileFaction();
+            if (hostileFaction == null || candidateCells.Count == 0)
+            {
+                return;
+            }
+
             PawnKindDef baseKind = PawnKindDefOf.SpaceRefugee ?? PawnKindDefOf.Colonist;
             ThingDef shirtDef = DefDatabase<ThingDef>.GetNamedSilentFail("Apparel_CollarShirt");
             ThingDef pantsDef = DefDatabase<ThingDef>.GetNamedSilentFail("Apparel_Pants");
+            ThingDef jacketDef = DefDatabase<ThingDef>.GetNamedSilentFail("Apparel_Jacket");
             ThingDef pistolDef = DefDatabase<ThingDef>.GetNamedSilentFail("Gun_Autopistol");
+            ThingDef revolverDef = DefDatabase<ThingDef>.GetNamedSilentFail("Gun_Revolver");
             ThingDef knifeDef = DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Knife");
 
-            for (int i = 0; i < clerkCount && corridorCells.Count > 0; i++)
+            // 6 Clerks: 4 PanicFlee + 2 BerserkPermanent, poor gear, instant death on down & zero gear drops
+            for (int i = 0; i < 6; i++)
             {
                 Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
                     baseKind,
-                    faction,
+                    hostileFaction,
                     PawnGenerationContext.NonPlayer,
                     map.Tile,
                     forceGenerateNewPawn: true,
                     canGeneratePawnRelations: false,
-                    fixedBiologicalAge: Rand.Range(19f, 45f)));
+                    fixedBiologicalAge: Rand.Range(20f, 44f)));
 
                 StripGeneratedGear(pawn);
-                TryWearCloth(pawn, shirtDef, new Color(0.86f, 0.88f, 0.90f));
-                TryWearCloth(pawn, pantsDef, new Color(0.22f, 0.24f, 0.28f));
+                TryWearCloth(pawn, shirtDef, new Color(0.88f, 0.90f, 0.93f));
+                TryWearCloth(pawn, pantsDef, new Color(0.18f, 0.19f, 0.22f));
+                TryWearCloth(pawn, jacketDef, new Color(0.20f, 0.24f, 0.30f));
 
-                ThingDef weaponDef = Rand.Chance(0.65f) ? (pistolDef ?? knifeDef) : (knifeDef ?? pistolDef);
-                if (weaponDef != null)
+                ThingDef weaponDef = (i % 2 == 0 ? pistolDef : revolverDef) ?? pistolDef ?? revolverDef ?? knifeDef;
+                if (weaponDef != null && pawn.equipment != null)
                 {
                     ThingDef stuff = weaponDef.MadeFromStuff ? (GenStuff.DefaultStuffFor(weaponDef) ?? ThingDefOf.Steel) : null;
                     if (ThingMaker.MakeThing(weaponDef, stuff) is ThingWithComps weapon)
                     {
-                        CompQuality qual = weapon.TryGetComp<CompQuality>();
-                        qual?.SetQuality(QualityCategory.Poor, ArtGenerationContext.Outsider);
-                        pawn.equipment?.AddEquipment(weapon);
+                        weapon.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Poor, ArtGenerationContext.Outsider);
+                        pawn.equipment.AddEquipment(weapon);
                     }
                 }
 
-                ApplyDoomedBranchStaffStatus(pawn);
+                bool fleeMode = i < 4;
+                HediffComp_BranchMadness madness = ApplyDoomedBranchStaffStatus(pawn, fleeMode);
 
-                IntVec3 spawnCell = corridorCells.RandomElement();
+                IntVec3 spawnCell = candidateCells.RandomElement();
                 GenSpawn.Spawn(pawn, spawnCell, map);
-                defenders.Add(pawn);
+                madness?.ApplyMadnessNow();
             }
         }
 
-        private static void SpawnRuinedCorpses(Map map, CellRect rect, List<IntVec3> corridorCells)
+        private static void PrepareSouthEntranceStagingArea(
+            Map map,
+            CellRect facilityRect,
+            IntVec3 mainEntranceDoor,
+            IntVec3 entranceSpawnCell)
         {
-            int corpseCount = Rand.RangeInclusive(5, 7);
+            int minZ = Mathf.Max(1, Mathf.Min(entranceSpawnCell.z - 3, facilityRect.minZ - 8));
+            int maxZ = facilityRect.minZ - 1;
+            if (maxZ < minZ)
+            {
+                return;
+            }
+
+            CellRect apron = CellRect.FromLimits(
+                mainEntranceDoor.x - 4,
+                minZ,
+                mainEntranceDoor.x + 4,
+                maxZ).ClipInsideMap(map);
+
+            foreach (IntVec3 c in apron)
+            {
+                if (!c.InBounds(map) || facilityRect.Contains(c))
+                {
+                    continue;
+                }
+
+                List<Thing> things = c.GetThingList(map);
+                for (int i = things.Count - 1; i >= 0; i--)
+                {
+                    Thing t = things[i];
+                    if (t != null && !(t is Pawn))
+                    {
+                        t.Destroy(DestroyMode.Vanish);
+                    }
+                }
+
+                if (map.roofGrid != null)
+                {
+                    map.roofGrid.SetRoof(c, null);
+                }
+
+                TerrainDef curTerrain = c.GetTerrain(map);
+                bool onWalkway = Mathf.Abs(c.x - mainEntranceDoor.x) <= 1;
+                if (onWalkway || (curTerrain != null && (curTerrain.IsWater || !curTerrain.affordances.Contains(TerrainAffordanceDefOf.Heavy))))
+                {
+                    map.terrainGrid.SetTerrain(c, TerrainDefOf.Concrete);
+                }
+            }
+        }
+
+        private static void SpawnRuinedCorpses(Map map, List<IntVec3> candidateCells)
+        {
+            int corpseCount = Rand.RangeInclusive(8, 12);
             PawnKindDef baseKind = PawnKindDefOf.SpaceRefugee ?? PawnKindDefOf.Colonist;
             ThingDef shirtDef = DefDatabase<ThingDef>.GetNamedSilentFail("Apparel_CollarShirt");
             ThingDef pantsDef = DefDatabase<ThingDef>.GetNamedSilentFail("Apparel_Pants");
 
-            for (int i = 0; i < corpseCount && corridorCells.Count > 0; i++)
+            for (int i = 0; i < corpseCount && candidateCells.Count > 0; i++)
             {
-                IntVec3 cell = corridorCells.RandomElement();
+                IntVec3 cell = candidateCells.RandomElement();
                 Pawn victim = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
                     baseKind,
                     null,
@@ -468,12 +803,12 @@ namespace LCAnomalyStory.Sites
                     map.Tile,
                     forceGenerateNewPawn: true,
                     canGeneratePawnRelations: false,
-                    fixedBiologicalAge: Rand.Range(20f, 50f)));
+                    fixedBiologicalAge: Rand.Range(20f, 52f)));
 
                 StripGeneratedGear(victim);
                 TryWearCloth(victim, shirtDef, new Color(0.75f, 0.77f, 0.80f), tattered: true);
                 TryWearCloth(victim, pantsDef, new Color(0.25f, 0.26f, 0.28f), tattered: true);
-                ApplyDoomedBranchStaffStatus(victim);
+                ApplyDoomedBranchStaffStatus(victim, fleeMode: false);
 
                 GenSpawn.Spawn(victim, cell, map);
                 victim.Kill(null);
@@ -481,9 +816,9 @@ namespace LCAnomalyStory.Sites
                 if (victim.Corpse != null)
                 {
                     CompRottable rot = victim.Corpse.GetComp<CompRottable>();
-                    if (rot != null && Rand.Chance(0.7f))
+                    if (rot != null && Rand.Chance(0.75f))
                     {
-                        rot.RotProgress += Rand.Range(200000f, 600000f);
+                        rot.RotProgress += Rand.Range(200000f, 650000f);
                     }
                 }
 
@@ -553,21 +888,28 @@ namespace LCAnomalyStory.Sites
             status.SetPawnStatusEnabled(true);
         }
 
-        private static void ApplyDoomedBranchStaffStatus(Pawn pawn)
+        private static HediffComp_BranchMadness ApplyDoomedBranchStaffStatus(Pawn pawn, bool fleeMode)
         {
             if (pawn == null)
             {
-                return;
+                return null;
             }
 
-            if (StoryHediffDefOf.LCStory_BranchDoomedStaff != null)
+            HediffComp_BranchMadness madnessComp = null;
+            if (StoryHediffDefOf.LCStory_BranchDoomedStaff != null && pawn.health != null)
             {
-                pawn.health?.AddHediff(StoryHediffDefOf.LCStory_BranchDoomedStaff);
+                Hediff hediff = pawn.health.AddHediff(StoryHediffDefOf.LCStory_BranchDoomedStaff);
+                madnessComp = hediff?.TryGetComp<HediffComp_BranchMadness>();
+                if (madnessComp != null)
+                {
+                    madnessComp.fleeMode = fleeMode;
+                }
             }
             if (pawn.health != null)
             {
                 pawn.health.overrideDeathOnDownedChance = 1f;
             }
+            return madnessComp;
         }
 
         private static void TryWearCloth(Pawn pawn, ThingDef apparelDef, Color color, bool tattered = false)

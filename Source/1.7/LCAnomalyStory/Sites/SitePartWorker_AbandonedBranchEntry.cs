@@ -12,7 +12,10 @@ namespace LCAnomalyStory.Sites
         public override string GetArrivedLetterPart(Map map, out LetterDef preferredLetterDef, out LookTargets lookTargets)
         {
             preferredLetterDef = LetterDefOf.NeutralEvent;
-            lookTargets = map == null ? LookTargets.Invalid : new LookTargets(map.Center, map);
+            MapComponent_AbandonedBranchSite branchComp = map?.GetComponent<MapComponent_AbandonedBranchSite>();
+            lookTargets = branchComp != null && branchComp.isAbandonedBranchSite
+                ? new LookTargets(branchComp.GetValidEntranceSpawnCell(), map)
+                : (map == null ? LookTargets.Invalid : new LookTargets(map.Center, map));
             return "LCStory_SiteArrivedText".Translate();
         }
     }

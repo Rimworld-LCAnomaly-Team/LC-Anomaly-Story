@@ -13,18 +13,23 @@ namespace LCAnomalyStory.Patches
         private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> PawnField =
             AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
 
+        private static void Prefix(Pawn_HealthTracker __instance)
+        {
+            Pawn pawn = __instance != null ? PawnField(__instance) : null;
+            if (Patch_Pawn_Kill_BranchDoomedStaff.IsDoomedBranchStaff(pawn))
+            {
+                // Destroy gear before vanilla MakeDowned calls DropAndForbidEverything().
+                Patch_Pawn_Kill_BranchDoomedStaff.DestroyAllGear(pawn);
+            }
+        }
+
         private static void Postfix(Pawn_HealthTracker __instance, DamageInfo? dinfo, Hediff hediff)
         {
             Pawn pawn = __instance != null ? PawnField(__instance) : null;
-            if (pawn == null
-                || pawn.Dead
-                || StoryHediffDefOf.LCStory_BranchDoomedStaff == null
-                || pawn.health?.hediffSet?.HasHediff(StoryHediffDefOf.LCStory_BranchDoomedStaff) != true)
+            if (Patch_Pawn_Kill_BranchDoomedStaff.IsDoomedBranchStaff(pawn))
             {
-                return;
+                pawn.Kill(dinfo, hediff);
             }
-
-            pawn.Kill(dinfo, hediff);
         }
     }
 }

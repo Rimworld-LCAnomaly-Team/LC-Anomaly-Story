@@ -3,7 +3,7 @@
   <SitePartDef>
     <defName>LCStory_AbandonedBranchEntry</defName>
     <label>abandoned L-Corp branch outpost</label>
-    <description>A collapsed outer Lobotomy Corporation branch facility. Survivors' logs, a dormant One Sin egg, and unstable escaped entities still linger behind its breached bulkheads.</description>
+    <description>A sealed outer Lobotomy Corporation branch complex held under perpetual First Warning. Survivors' corpses, 6 wandering Peccatula, 5 crazed employees, 6 panicked clerks, escaped low-tier entities in the inner sectors, and a dormant One Sin egg lie behind its single front airlock.</description>
     <workerClass>LCAnomalyStory.Sites.SitePartWorker_AbandonedBranchEntry</workerClass>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
