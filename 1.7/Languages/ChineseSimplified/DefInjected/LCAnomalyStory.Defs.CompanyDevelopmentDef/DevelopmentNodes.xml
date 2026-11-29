@@ -1,31 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LCStory_CompanyCharter.label>公司经营许可</LCStory_CompanyCharter.label>
-  <LCStory_CompanyCharter.description>建立异想体提取、收容与 Cogito 处理所需的最低经营权限。</LCStory_CompanyCharter.description>
-  <LCStory_Foundation.label>建立收容业务</LCStory_Foundation.label>
-  <LCStory_Foundation.description>建成可用的收容室控制终端，并登记公司的第一个异想体。</LCStory_Foundation.description>
+  <LCStory_OriginBranchContainment.label>探索废弃支部：主控终端</LCStory_OriginBranchContainment.label>
+  <LCStory_OriginBranchContainment.description>派远行队前往崩溃的 L 社外围支部遗址，破译残存的主控终端以回收异想体收容室与终端蓝图。</LCStory_OriginBranchContainment.description>
+  <LCStory_OriginBranchCogito.label>探索废弃支部：Cogito 档案</LCStory_OriginBranchCogito.label>
+  <LCStory_OriginBranchCogito.description>搜索废弃支部医务/暂存区，回收残破的 Cogito 休眠罐与人员档案，恢复 Cogito 制备与员工改造协议。</LCStory_OriginBranchCogito.description>
+  <LCStory_CompanyCharter.label>挂牌成立边缘独立分部</LCStory_CompanyCharter.label>
+  <LCStory_CompanyCharter.description>在基地建成收容室控制终端，并将自废弃支部带回的一罪与百善绑定收容。初步稳定后，正式启用异想体提取井。</LCStory_CompanyCharter.description>
+  <LCStory_Foundation.label>扩建收容业务</LCStory_Foundation.label>
+  <LCStory_Foundation.description>在初始异想体之外再收容或提取一只异想体，并培养出殖民地第一名 II 级员工。</LCStory_Foundation.description>
   <LCStory_OperationalPractice.label>形成运营经验</LCStory_OperationalPractice.label>
-  <LCStory_OperationalPractice.description>重复完成异想体工作，积累 PE-Box，并建立基础研究认知。</LCStory_OperationalPractice.description>
+  <LCStory_OperationalPractice.description>在常规班次中完成异想体观察与收容工作，将图鉴知识推进至 II 级并验证初始 PE-Box 产出。</LCStory_OperationalPractice.description>
   <LCStory_BasicEnergyManagement.label>批准基础能源管理</LCStory_BasicEnergyManagement.label>
-  <LCStory_BasicEnergyManagement.description>在运营条件得到验证后，由玩家批准公司的第一项永久能源管理能力。</LCStory_BasicEnergyManagement.description>
+  <LCStory_BasicEnergyManagement.description>通过控制部轻度收容不稳定考核，正式开放控制部并解锁脑啡肽提炼。</LCStory_BasicEnergyManagement.description>
   <LCStory_InformationPractice.label>情报实践</LCStory_InformationPractice.label>
-  <LCStory_InformationPractice.description>优先发展情报工作，完成新的动态指令并深化异想体研究。</LCStory_InformationPractice.description>
+  <LCStory_InformationPractice.description>优先发展情报工作，将图鉴认知推至 III 级并完成部门动态指令，解锁脑啡肽制药。</LCStory_InformationPractice.description>
   <LCStory_TrainingPractice.label>培训实践</LCStory_TrainingPractice.label>
-  <LCStory_TrainingPractice.description>优先发展培训，持续完成工作并积累足以支持物质转化的 PE-Box。</LCStory_TrainingPractice.description>
+  <LCStory_TrainingPractice.description>优先发展培训工作，培养至少两名 II 级员工并稳定产出 PE-Box，解锁物质转化技术。</LCStory_TrainingPractice.description>
   <LCStory_OrganizationalIntegration.label>组织整合</LCStory_OrganizationalIntegration.label>
-  <LCStory_OrganizationalIntegration.description>将情报与培训实践整合为稳定的生产组织。</LCStory_OrganizationalIntegration.description>
+  <LCStory_OrganizationalIntegration.description>整合情报与培训实践并收容至少一只 TETH 级以上异想体，正式批准脑啡肽能源发电设施。</LCStory_OrganizationalIntegration.description>
   <LCStory_SecurityExpansion.label>安保扩张</LCStory_SecurityExpansion.label>
-  <LCStory_SecurityExpansion.description>优先发展安保，并在扩大后的运营风险下维持工作。</LCStory_SecurityExpansion.description>
+  <LCStory_SecurityExpansion.description>优先发展安保部，在实战中解除逆卡巴拉熔毁，并解锁高功率脑啡肽发电机组。</LCStory_SecurityExpansion.description>
   <LCStory_CentralCommandEstablishment.label>设立中央本部</LCStory_CentralCommandEstablishment.label>
-  <LCStory_CentralCommandEstablishment.description>优先发展中央本部，在多收容扇区间建立协同的中层调度体系。</LCStory_CentralCommandEstablishment.description>
+  <LCStory_CentralCommandEstablishment.description>优先发展中央本部，同时管辖四只以上异想体（含 HE 级高危实体），建立跨扇区中层调度体系。</LCStory_CentralCommandEstablishment.description>
   <LCStory_WelfareExpansion.label>福利扩张</LCStory_WelfareExpansion.label>
-  <LCStory_WelfareExpansion.description>优先发展福利，并证明公司能够长期维持高效生产。</LCStory_WelfareExpansion.description>
+  <LCStory_WelfareExpansion.description>优先发展福利部，培养两名以上 III 级资深员工，解锁高能效环保型脑啡肽发电机。</LCStory_WelfareExpansion.description>
   <LCStory_DisciplinaryDoctrine.label>惩戒教条</LCStory_DisciplinaryDoctrine.label>
-  <LCStory_DisciplinaryDoctrine.description>优先发展惩戒部，锻造 E.G.O 武装并建立高压镇压军械体系。</LCStory_DisciplinaryDoctrine.description>
+  <LCStory_DisciplinaryDoctrine.description>优先发展惩戒部，提取并武装至少两套 E.G.O 装备投入实战镇压体系。</LCStory_DisciplinaryDoctrine.description>
   <LCStory_RecordPreservation.label>记录归档</LCStory_RecordPreservation.label>
-  <LCStory_RecordPreservation.description>优先发展记录部，在持续轮班中证明高质量工作的长期稳定性。</LCStory_RecordPreservation.description>
+  <LCStory_RecordPreservation.description>优先发展记录部，保持三名 III 级员工在岗并完成多次高质量“优”评级工作归档。</LCStory_RecordPreservation.description>
   <LCStory_InstitutionalCrisis.label>制度危机</LCStory_InstitutionalCrisis.label>
-  <LCStory_InstitutionalCrisis.description>完成至少一条高级部门路线后，整合高风险运营制度。</LCStory_InstitutionalCrisis.description>
-  <LCStory_CorporateEndgame.label>公司终局</LCStory_CorporateEndgame.label>
-  <LCStory_CorporateEndgame.description>建立终局公司工程及后续叙事结局所需的架构。</LCStory_CorporateEndgame.description>
+  <LCStory_InstitutionalCrisis.description>收容 WAW 级以上高危异想体并成功应对三次逆卡巴拉熔毁，正式开启研发/提取部深层权限。</LCStory_InstitutionalCrisis.description>
+  <LCStory_CorporateEndgame.label>分部终局架构</LCStory_CorporateEndgame.label>
+  <LCStory_CorporateEndgame.description>打造一支全副武装 E.G.O 的 IV 级精锐员工队伍，将图鉴认知推进至 IV 级并度过五次熔毁，成立架构部。</LCStory_CorporateEndgame.description>
 </LanguageData>

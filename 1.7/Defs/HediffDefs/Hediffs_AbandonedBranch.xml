@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>LCStory_BranchDoomedStaff</defName>
+    <label>abandoned branch madness</label>
+    <description>Psychological breakdown suffered inside a collapsed Lobotomy Corporation branch. Subjects succumb immediately upon collapsing, leaving no usable equipment intact.</description>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+</Defs>

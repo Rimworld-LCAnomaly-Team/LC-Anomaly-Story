@@ -1,28 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <!-- Phase 0: Origin Discovery via Abandoned Branch -->
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
-    <defName>LCStory_CompanyCharter</defName>
-    <label>Company charter</label>
-    <description>Establish the minimum operating authority required to begin abnormality extraction, containment, and Cogito handling.</description>
+    <defName>LCStory_OriginBranchContainment</defName>
+    <label>Abandoned branch: main console</label>
+    <description>Expedition teams located a collapsed outer Lobotomy Corporation branch. Decrypt its surviving main console to recover foundational abnormality containment schematics.</description>
     <phase>0</phase>
     <displayOrder>0</displayOrder>
     <kind>Milestone</kind>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast">
+        <labelKey>LCStory_Condition_BranchTerminalHacked</labelKey>
+        <statistic>branchTerminalHacked</statistic>
+        <target>1</target>
+        <sinceNodeActivation>false</sinceNodeActivation>
+      </li>
+    </conditions>
     <rewards>
-      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>ExtractAbnormalityRiturals</project></li>
-      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>CogitoUsages</project></li>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>LC_EntityContainment</project></li>
     </rewards>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
-    <defName>LCStory_Foundation</defName>
-    <label>Establish containment operations</label>
-    <description>Build a functioning containment room terminal and register the company's first abnormality.</description>
-    <phase>1</phase>
+    <defName>LCStory_OriginBranchCogito</defName>
+    <label>Abandoned branch: Cogito archive</label>
+    <description>Recover the surviving Cogito stasis vat dossiers from the abandoned branch medical sector to restore Cogito processing and employee augmentation protocols.</description>
+    <phase>0</phase>
+    <displayOrder>5</displayOrder>
+    <kind>Milestone</kind>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast">
+        <labelKey>LCStory_Condition_BranchCogitoRecovered</labelKey>
+        <statistic>branchCogitoRecovered</statistic>
+        <target>1</target>
+        <sinceNodeActivation>false</sinceNodeActivation>
+      </li>
+    </conditions>
+    <rewards>
+      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>CogitoUsages</project></li>
+    </rewards>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_CompanyCharter</defName>
+    <label>Establish independent RimWorld branch</label>
+    <description>Construct a home containment terminal and bind the recovered One Sin abnormality. Once initial containment stabilizes, authorize independent abnormality extraction.</description>
+    <phase>0</phase>
     <displayOrder>10</displayOrder>
     <kind>Milestone</kind>
     <prerequisites>
-      <li>LCStory_CompanyCharter</li>
+      <li>LCStory_OriginBranchContainment</li>
+      <li>LCStory_OriginBranchCogito</li>
     </prerequisites>
     <conditions>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_ThingCountAtLeast">
@@ -35,12 +63,38 @@
         <count>1</count>
       </li>
     </conditions>
+    <rewards>
+      <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>ExtractAbnormalityRiturals</project></li>
+    </rewards>
+  </LCAnomalyStory.Defs.CompanyDevelopmentDef>
+
+  <!-- Phase 1: Naming & Upper Establishment -->
+  <LCAnomalyStory.Defs.CompanyDevelopmentDef>
+    <defName>LCStory_Foundation</defName>
+    <label>Expand containment operations</label>
+    <description>Extract or secure a second abnormality alongside the branch's original specimen and train your first Level II employee.</description>
+    <phase>1</phase>
+    <displayOrder>15</displayOrder>
+    <kind>Milestone</kind>
+    <prerequisites>
+      <li>LCStory_CompanyCharter</li>
+    </prerequisites>
+    <conditions>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_CoreAnomalyCountAtLeast">
+        <labelKey>LCStory_Condition_AnomalyCount</labelKey>
+        <count>2</count>
+      </li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_EmployeeLevelAtLeast">
+        <minLevel>2</minLevel>
+        <count>1</count>
+      </li>
+    </conditions>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_OperationalPractice</defName>
     <label>Build operational experience</label>
-    <description>Demonstrate repeatable abnormality work, collect PE-Box output, and establish basic research knowledge.</description>
+    <description>Perform structured abnormality observation, advance codex knowledge to level II, and confirm initial PE-Box yield.</description>
     <phase>1</phase>
     <displayOrder>20</displayOrder>
     <kind>DepartmentTask</kind>
@@ -52,7 +106,7 @@
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast">
         <labelKey>LCStory_Condition_ValidWorks</labelKey>
         <statistic>validWorks</statistic>
-        <target>5</target>
+        <target>3</target>
         <sinceNodeActivation>true</sinceNodeActivation>
       </li>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AnyCoreStudyLevelAtLeast">
@@ -62,7 +116,7 @@
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast">
         <labelKey>LCStory_Condition_PEBox</labelKey>
         <statistic>peBoxProduced</statistic>
-        <target>20</target>
+        <target>12</target>
         <sinceNodeActivation>true</sinceNodeActivation>
       </li>
     </conditions>
@@ -71,7 +125,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_BasicEnergyManagement</defName>
     <label>Authorize basic energy management</label>
-    <description>Approve the company's first permanent energy-management capability after the operating requirements have been demonstrated.</description>
+    <description>Overcome the Control Team instability assessment to formally open the Control Team and unlock raw Enkephalin processing.</description>
     <phase>1</phase>
     <displayOrder>30</displayOrder>
     <kind>StageGate</kind>
@@ -95,10 +149,11 @@
     </rewards>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
+  <!-- Phase 2: Upper Wing Consolidation -->
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_InformationPractice</defName>
     <label>Information practice</label>
-    <description>Prioritize information work, complete fresh directives, and deepen abnormality research.</description>
+    <description>Prioritize the Information Team, unlock deep study level III codex records, and fulfill department telemetry directives.</description>
     <phase>2</phase>
     <displayOrder>40</displayOrder>
     <kind>DepartmentTask</kind>
@@ -107,7 +162,7 @@
     <conditions>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_DepartmentPrioritized"><department>LCStory_Information</department></li>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AnyCoreStudyLevelAtLeast"><level>3</level></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>2</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>1</target><sinceNodeActivation>true</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Information</department></li>
@@ -118,7 +173,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_TrainingPractice</defName>
     <label>Training practice</label>
-    <description>Prioritize training, sustain repeated work, and accumulate enough PE-Box to support material conversion.</description>
+    <description>Prioritize the Training Team, elevate at least two employees to Level II, and prove steady Enkephalin production for material conversion.</description>
     <phase>2</phase>
     <displayOrder>50</displayOrder>
     <kind>DepartmentTask</kind>
@@ -126,8 +181,8 @@
     <prerequisites><li>LCStory_BasicEnergyManagement</li></prerequisites>
     <conditions>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_DepartmentPrioritized"><department>LCStory_Training</department></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>validWorks</statistic><target>10</target><sinceNodeActivation>true</sinceNodeActivation></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>peBoxProduced</statistic><target>50</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_EmployeeLevelAtLeast"><minLevel>2</minLevel><count>2</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>peBoxProduced</statistic><target>25</target><sinceNodeActivation>true</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Training</department></li>
@@ -138,7 +193,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_OrganizationalIntegration</defName>
     <label>Organizational integration</label>
-    <description>Integrate information and training practices into a stable production organization.</description>
+    <description>Integrate Information and Training into a reliable facility and contain at least one TETH-class or higher threat to justify full Enkephalin power generation.</description>
     <phase>2</phase>
     <displayOrder>60</displayOrder>
     <kind>StageGate</kind>
@@ -147,17 +202,19 @@
       <li>LCStory_TrainingPractice</li>
     </prerequisites>
     <conditions>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>2</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AbnormalityRiskAtLeast"><minRisk>TETH</minRisk><count>1</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>1</target><sinceNodeActivation>true</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_FinishResearch"><project>Enkephalin_ElectricGenerator</project></li>
     </rewards>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
+  <!-- Phase 3: Middle Wing Industrialization -->
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_SecurityExpansion</defName>
     <label>Safety expansion</label>
-    <description>Prioritize the Safety Team and demonstrate sustained work under expanded operating risk.</description>
+    <description>Prioritize the Safety Team, resolve live Qliphoth meltdowns, and prove facility resilience under rising containment pressure.</description>
     <phase>3</phase>
     <displayOrder>70</displayOrder>
     <kind>DepartmentTask</kind>
@@ -165,8 +222,8 @@
     <prerequisites><li>LCStory_OrganizationalIntegration</li></prerequisites>
     <conditions>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_DepartmentPrioritized"><department>LCStory_Security</department></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>validWorks</statistic><target>15</target><sinceNodeActivation>true</sinceNodeActivation></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>3</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_MeltdownsResolved</labelKey><statistic>meltdownsResolved</statistic><target>1</target><sinceNodeActivation>false</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>2</target><sinceNodeActivation>true</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Security</department></li>
@@ -177,7 +234,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_CentralCommandEstablishment</defName>
     <label>Central Command establishment</label>
-    <description>Prioritize Central Command and establish coordinated mid-layer management across multiple containment sectors.</description>
+    <description>Prioritize Central Command while managing a multi-sector containment wing of at least four abnormalities, including a HE-class entity.</description>
     <phase>3</phase>
     <displayOrder>75</displayOrder>
     <kind>DepartmentTask</kind>
@@ -185,8 +242,8 @@
     <prerequisites><li>LCStory_OrganizationalIntegration</li></prerequisites>
     <conditions>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_DepartmentPrioritized"><department>LCStory_CentralCommand</department></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_ValidWorks</labelKey><statistic>validWorks</statistic><target>18</target><sinceNodeActivation>true</sinceNodeActivation></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_PEBox</labelKey><statistic>peBoxProduced</statistic><target>80</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_CoreAnomalyCountAtLeast"><labelKey>LCStory_Condition_AnomalyCount</labelKey><count>4</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AbnormalityRiskAtLeast"><minRisk>HE</minRisk><count>1</count></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_CentralCommand</department></li>
@@ -196,7 +253,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_WelfareExpansion</defName>
     <label>Welfare expansion</label>
-    <description>Prioritize welfare and prove that the company can sustain efficient production over time.</description>
+    <description>Prioritize Welfare, cultivate a veteran workforce of Level III agents, and standardize eco-tuned Enkephalin generation.</description>
     <phase>3</phase>
     <displayOrder>80</displayOrder>
     <kind>DepartmentTask</kind>
@@ -204,8 +261,8 @@
     <prerequisites><li>LCStory_OrganizationalIntegration</li></prerequisites>
     <conditions>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_DepartmentPrioritized"><department>LCStory_Welfare</department></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>peBoxProduced</statistic><target>100</target><sinceNodeActivation>true</sinceNodeActivation></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>3</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_EmployeeLevelAtLeast"><minLevel>3</minLevel><count>2</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>2</target><sinceNodeActivation>true</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Welfare</department></li>
@@ -213,10 +270,11 @@
     </rewards>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
+  <!-- Phase 4: Lower Wing, E.G.O Armaments & Abyss -->
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_DisciplinaryDoctrine</defName>
     <label>Disciplinary doctrine</label>
-    <description>Prioritize the Disciplinary Team, forge E.G.O armaments, and establish an aggressive suppression armory.</description>
+    <description>Prioritize the Disciplinary Team, forge E.G.O equipment, and deploy at least two E.G.O-armed agents into active duty.</description>
     <phase>4</phase>
     <displayOrder>85</displayOrder>
     <kind>DepartmentTask</kind>
@@ -227,8 +285,8 @@
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AnyNodeCompleted">
         <nodes><li>LCStory_SecurityExpansion</li><li>LCStory_CentralCommandEstablishment</li><li>LCStory_WelfareExpansion</li></nodes>
       </li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_EgoExtracted</labelKey><statistic>egoExtracted</statistic><target>1</target><sinceNodeActivation>true</sinceNodeActivation></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_ValidWorks</labelKey><statistic>validWorks</statistic><target>20</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_EgoExtracted</labelKey><statistic>egoExtracted</statistic><target>1</target><sinceNodeActivation>false</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_EgoEquippedAtLeast"><count>2</count></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Disciplinary</department></li>
@@ -238,7 +296,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_RecordPreservation</defName>
     <label>Record preservation</label>
-    <description>Prioritize the Record Team and prove consistent high-quality operations across repeated work cycles.</description>
+    <description>Prioritize the Record Team, maintain three Level III agents, and uphold consistent Good-grade archival shifts.</description>
     <phase>4</phase>
     <displayOrder>88</displayOrder>
     <kind>DepartmentTask</kind>
@@ -249,8 +307,8 @@
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AnyNodeCompleted">
         <nodes><li>LCStory_SecurityExpansion</li><li>LCStory_CentralCommandEstablishment</li><li>LCStory_WelfareExpansion</li></nodes>
       </li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_GoodWorks</labelKey><statistic>goodWorks</statistic><target>10</target><sinceNodeActivation>true</sinceNodeActivation></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>3</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_EmployeeLevelAtLeast"><minLevel>3</minLevel><count>3</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_GoodWorks</labelKey><statistic>goodWorks</statistic><target>6</target><sinceNodeActivation>true</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Record</department></li>
@@ -260,7 +318,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_InstitutionalCrisis</defName>
     <label>Institutional crisis</label>
-    <description>Consolidate a high-risk operating doctrine after completing at least one advanced department route.</description>
+    <description>Contain a WAW-class or higher abnormality and survive three Qliphoth meltdowns to unlock the Extraction Team's high-risk doctrine.</description>
     <phase>4</phase>
     <displayOrder>90</displayOrder>
     <kind>StageGate</kind>
@@ -270,26 +328,29 @@
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AnyNodeCompleted">
         <nodes><li>LCStory_SecurityExpansion</li><li>LCStory_CentralCommandEstablishment</li><li>LCStory_WelfareExpansion</li></nodes>
       </li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>directivesCompleted</statistic><target>5</target><sinceNodeActivation>true</sinceNodeActivation></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AbnormalityRiskAtLeast"><minRisk>WAW</minRisk><count>1</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_MeltdownsResolved</labelKey><statistic>meltdownsResolved</statistic><target>3</target><sinceNodeActivation>false</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Extraction</department></li>
     </rewards>
   </LCAnomalyStory.Defs.CompanyDevelopmentDef>
 
+  <!-- Phase 5: Architecture & RimWorld Branch Endgame Foundation -->
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_CorporateEndgame</defName>
     <label>Corporate endgame</label>
-    <description>Establish the architecture required for terminal company projects and future narrative endings.</description>
+    <description>Raise an elite Level IV task force equipped with E.G.O armaments, master level IV abnormality research, and prove operational mastery through five meltdowns to establish the Architecture Team.</description>
     <phase>5</phase>
     <displayOrder>100</displayOrder>
     <kind>Milestone</kind>
     <department>LCStory_Architecture</department>
     <prerequisites><li>LCStory_InstitutionalCrisis</li></prerequisites>
     <conditions>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>validWorks</statistic><target>100</target><sinceNodeActivation>true</sinceNodeActivation></li>
-      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><statistic>peBoxProduced</statistic><target>500</target><sinceNodeActivation>true</sinceNodeActivation></li>
       <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_AnyCoreStudyLevelAtLeast"><level>4</level></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_EmployeeLevelAtLeast"><minLevel>4</minLevel><count>3</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_EgoEquippedAtLeast"><count>4</count></li>
+      <li Class="LCAnomalyStory.Conditions.DevelopmentCondition_StatisticAtLeast"><labelKey>LCStory_Condition_MeltdownsResolved</labelKey><statistic>meltdownsResolved</statistic><target>5</target><sinceNodeActivation>false</sinceNodeActivation></li>
     </conditions>
     <rewards>
       <li Class="LCAnomalyStory.Rewards.DevelopmentReward_OpenDepartment"><department>LCStory_Architecture</department></li>

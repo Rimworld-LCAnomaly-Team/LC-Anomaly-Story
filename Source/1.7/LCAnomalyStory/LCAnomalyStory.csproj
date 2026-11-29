@@ -16,10 +16,13 @@
     <Compile Include="Components\DirectiveRuntime.cs" />
     <Compile Include="Components\GameComponent_CompanyDevelopment.cs" />
     <Compile Include="Conditions\DevelopmentCondition.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_AbnormalityRiskAtLeast.cs" />
     <Compile Include="Conditions\DevelopmentCondition_StatisticAtLeast.cs" />
     <Compile Include="Conditions\DevelopmentCondition_ThingCountAtLeast.cs" />
     <Compile Include="Conditions\DevelopmentCondition_CoreAnomalyCountAtLeast.cs" />
     <Compile Include="Conditions\DevelopmentCondition_AnyCoreStudyLevelAtLeast.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_EgoEquippedAtLeast.cs" />
+    <Compile Include="Conditions\DevelopmentCondition_EmployeeLevelAtLeast.cs" />
     <Compile Include="Conditions\DevelopmentCondition_ExaminationPassed.cs" />
     <Compile Include="Conditions\DevelopmentCondition_DepartmentPrioritized.cs" />
     <Compile Include="Conditions\DevelopmentCondition_AnyNodeCompleted.cs" />
@@ -33,6 +36,10 @@
     <Compile Include="Defs\ExaminationObjective.cs" />
     <Compile Include="Defs\ExaminationObjective_Statistic.cs" />
     <Compile Include="Defs\CompanyExaminationDef.cs" />
+    <Compile Include="Defs\StoryHediffDefOf.cs" />
+    <Compile Include="Defs\StoryJobDefOf.cs" />
+    <Compile Include="Defs\StorySitePartDefOf.cs" />
+    <Compile Include="Defs\StoryThingDefOf.cs" />
     <Compile Include="Examinations\ExaminationOutcome.cs" />
     <Compile Include="Examinations\CompanyExaminationWorker.cs" />
     <Compile Include="Examinations\ExaminationContext.cs" />
@@ -44,6 +51,8 @@
     <Compile Include="Patches\Patch_CompAbnormality_NotifyStudied.cs" />
     <Compile Include="Patches\Patch_CompPeBoxProduce_CheckSpawnPeBox.cs" />
     <Compile Include="Patches\Patch_CompAbnormality_StudySuccessRateCalculate.cs" />
+    <Compile Include="Patches\Patch_Pawn_HealthTracker_MakeDowned_BranchDoomedStaff.cs" />
+    <Compile Include="Patches\Patch_Pawn_Kill_BranchDoomedStaff.cs" />
     <Compile Include="Patches\Patch_ResearchProjectDef_IsHidden.cs" />
     <Compile Include="Patches\Patch_ResearchProjectDef_CanStartNow.cs" />
     <Compile Include="Patches\Patch_ResearchManager_SetCurrentProject.cs" />
@@ -53,6 +62,12 @@
     <Compile Include="Rewards\DevelopmentReward_FinishResearch.cs" />
     <Compile Include="Rewards\DevelopmentReward_OpenDepartment.cs" />
     <Compile Include="Rewards\DevelopmentReward_CoreSuppression.cs" />
+    <Compile Include="Sites\BranchIntelUnlockKind.cs" />
+    <Compile Include="Sites\CompBranchIntelRelic.cs" />
+    <Compile Include="Sites\CompProperties_BranchIntelRelic.cs" />
+    <Compile Include="Sites\GenStep_AbandonedBranchEntry.cs" />
+    <Compile Include="Sites\JobDriver_InspectBranchRelic.cs" />
+    <Compile Include="Sites\SitePartWorker_AbandonedBranchEntry.cs" />
     <Compile Include="UI\MainTabWindow_CompanyDevelopment.cs" />
     <ProjectReference Include="..\..\..\..\LC Anomaly Core\Source\1.7\LCAnomalyCore\LCAnomalyCore.csproj"><Private>false</Private></ProjectReference>
     <Reference Include="0Harmony"><HintPath>$(HarmonyAssembliesDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>

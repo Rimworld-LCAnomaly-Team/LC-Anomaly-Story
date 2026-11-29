@@ -98,9 +98,11 @@ namespace LCAnomalyStory.UI
                 Text.Font = GameFont.Medium;
                 Text.Anchor = TextAnchor.MiddleLeft;
                 GUI.color = GoldAccentColor;
-                Widgets.Label(new Rect(headerRect.x + 16f, headerRect.y + 4f, headerRect.width - 32f, 38f), "LCStory_WindowTitle".Translate(component.CurrentPhase));
+                Widgets.Label(new Rect(headerRect.x + 16f, headerRect.y + 4f, headerRect.width - 230f, 38f), "LCStory_WindowTitle".Translate(component.CurrentPhase));
                 GUI.color = Color.white;
                 Text.Font = GameFont.Small;
+
+                DrawOriginBranchHeaderButton(headerRect, component);
 
                 if (TexHazardDivider != null)
                 {
@@ -467,6 +469,37 @@ namespace LCAnomalyStory.UI
                 {
                     component.PrioritizeDepartment(candidate);
                 }
+            }
+        }
+
+        private static void DrawOriginBranchHeaderButton(Rect headerRect, GameComponent_CompanyDevelopment component)
+        {
+            if (component == null)
+            {
+                return;
+            }
+
+            RimWorld.Planet.Site activeSite = component.ActiveOriginBranchSite;
+            bool canRescan = component.CanRescanOriginBranch(out string reason);
+            if (activeSite == null && !canRescan && !component.IsOriginDiscoveryPending)
+            {
+                return;
+            }
+
+            Rect btnRect = new Rect(headerRect.xMax - 208f, headerRect.y + 8f, 196f, 30f);
+            string label = activeSite != null
+                ? "LCStory_LocateOriginBranch".Translate().ToString()
+                : "LCStory_RescanOriginBranch".Translate().ToString();
+
+            bool enabled = activeSite != null || canRescan;
+            if (!enabled && !reason.NullOrEmpty())
+            {
+                TooltipHandler.TipRegion(btnRect, reason);
+            }
+
+            if (DrawLobCorpButton(btnRect, label, activeLook: activeSite != null) && enabled)
+            {
+                component.TrySpawnAbandonedBranchSite(manual: true);
             }
         }
     }

@@ -75,4 +75,26 @@
   <LCStory_DirectiveFailed>指令失败：{0}</LCStory_DirectiveFailed>
   <LCStory_DepartmentPriority>优先部门：{0}</LCStory_DepartmentPriority>
   <LCStory_Condition_AbnormalitiesExtracted>提取 {0} 份异想体收容匣</LCStory_Condition_AbnormalitiesExtracted>
+  <LCStory_Condition_BranchTerminalHacked>破译废弃支部主控终端</LCStory_Condition_BranchTerminalHacked>
+  <LCStory_Condition_BranchCogitoRecovered>回收废弃支部 Cogito 档案</LCStory_Condition_BranchCogitoRecovered>
+  <LCStory_Condition_RiskCount>登记 {0} 级以上异想体</LCStory_Condition_RiskCount>
+  <LCStory_Condition_EmployeeLevel>在编 {0} 级以上员工</LCStory_Condition_EmployeeLevel>
+  <LCStory_Condition_EgoEquipped>装备 E.G.O 的殖民者</LCStory_Condition_EgoEquipped>
+  <LCStory_LocateOriginBranch>定位废弃支部</LCStory_LocateOriginBranch>
+  <LCStory_RescanOriginBranch>扫描支部残响</LCStory_RescanOriginBranch>
+  <LCStory_OriginBranchArchivesComplete>已回收全部入口层支部档案。</LCStory_OriginBranchArchivesComplete>
+  <LCStory_OriginBranchRescanCooldown>通讯阵列冷却中（还需 {0} 游戏小时）。</LCStory_OriginBranchRescanCooldown>
+  <LCStory_OriginBranchNoHomeMap>需要拥有殖民地主基地后才能校准信号。</LCStory_OriginBranchNoHomeMap>
+  <LCStory_LetterOriginBranchDiscoveredTitle>旧翼残响：废弃支部信号</LCStory_LetterOriginBranchDiscoveredTitle>
+  <LCStory_LetterOriginBranchDiscoveredText>殖民地的通讯阵列截获了一段来自旧世界设施的自动求救与自检残响。\n\n源头位于殖民地附近的一座「废弃 L 社支部遗址」。内部似乎仍留有可用的收容技术档案、Cogito 制备协议与一枚休眠的初始异想体蛋（一罪与百善），但破损隔舱中也徘徊着失去理智的旧员工、文职以及几只逃脱的低阶异想体。\n\n派遣远行队前去回收这些技术与样本，迈出建立边缘独立分部的第一步吧。</LCStory_LetterOriginBranchDiscoveredText>
+  <LCStory_SiteArrivedText>远行队已抵达废弃 L 社支部遗址入口层。搜寻西北侧控制室的「废弃支部主控终端」、东侧医疗区的「Cogito 休眠罐」以回收基础蓝图，并在北侧应急收容舱取回「一罪与百善」的蛋。务必当心走廊中徘徊的失控员工与逃脱异想体。</LCStory_SiteArrivedText>
+  <LCStory_BranchRelicInspectDone>状态：已完成档案解密与数据回收</LCStory_BranchRelicInspectDone>
+  <LCStory_BranchRelicInspectReady>状态：待探索解密（右键指派殖民者检索）</LCStory_BranchRelicInspectReady>
+  <LCStory_Action_DecryptMainTerminal>破译主控终端档案</LCStory_Action_DecryptMainTerminal>
+  <LCStory_Action_RecoverCogitoCache>回收 Cogito 暂存罐档案</LCStory_Action_RecoverCogitoCache>
+  <LCStory_BranchUnknownColonist>探索队员</LCStory_BranchUnknownColonist>
+  <LCStory_LetterMainTerminalTitle>已回收：基础收容技术蓝图</LCStory_LetterMainTerminalTitle>
+  <LCStory_LetterMainTerminalBody>{0} 成功破译了废弃支部主控终端内残留的加密协议，取回了完整的异想体收容墙、强化门与收容室控制终端工程图（已解锁「异常收容」）。</LCStory_LetterMainTerminalBody>
+  <LCStory_LetterCogitoCacheTitle>已回收：Cogito 制备与员工档案</LCStory_LetterCogitoCacheTitle>
+  <LCStory_LetterCogitoCacheBody>{0} 从破裂的休眠罐旁抢救出了 Cogito 处理协议与幸存物资，殖民地现已掌握员工心理属性测定与脑脊髓神经改造技术（已解锁「Cogito 应用」）。</LCStory_LetterCogitoCacheBody>
 </LanguageData>

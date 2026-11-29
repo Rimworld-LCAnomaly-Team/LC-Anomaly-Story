@@ -75,4 +75,26 @@
   <LCStory_DirectiveFailed>Directive failed: {0}</LCStory_DirectiveFailed>
   <LCStory_DepartmentPriority>Priority department: {0}</LCStory_DepartmentPriority>
   <LCStory_Condition_AbnormalitiesExtracted>Extract {0} Abnormality container(s)</LCStory_Condition_AbnormalitiesExtracted>
+  <LCStory_Condition_BranchTerminalHacked>Decrypt abandoned branch main console</LCStory_Condition_BranchTerminalHacked>
+  <LCStory_Condition_BranchCogitoRecovered>Recover abandoned branch Cogito cache</LCStory_Condition_BranchCogitoRecovered>
+  <LCStory_Condition_RiskCount>Registered {0}+ abnormalities</LCStory_Condition_RiskCount>
+  <LCStory_Condition_EmployeeLevel>Active Level {0}+ employees</LCStory_Condition_EmployeeLevel>
+  <LCStory_Condition_EgoEquipped>Colonists equipped with E.G.O</LCStory_Condition_EgoEquipped>
+  <LCStory_LocateOriginBranch>Locate branch</LCStory_LocateOriginBranch>
+  <LCStory_RescanOriginBranch>Scan branch echo</LCStory_RescanOriginBranch>
+  <LCStory_OriginBranchArchivesComplete>All entry-level branch archives recovered.</LCStory_OriginBranchArchivesComplete>
+  <LCStory_OriginBranchRescanCooldown>Relay cooling down ({0}h remaining).</LCStory_OriginBranchRescanCooldown>
+  <LCStory_OriginBranchNoHomeMap>Requires an established player home map.</LCStory_OriginBranchNoHomeMap>
+  <LCStory_LetterOriginBranchDiscoveredTitle>Signal from Nowhere: Abandoned L-Corp Branch</LCStory_LetterOriginBranchDiscoveredTitle>
+  <LCStory_LetterOriginBranchDiscoveredText>Your colony intercepted an automated distress telemetry loop from an abandoned outer Lobotomy Corporation branch nearby.\n\nSurviving containment blueprints, Cogito files, and a dormant One Sin egg are believed to remain inside, guarded by roaming low-tier escaped entities and crazed former staff.\n\nSend an expedition caravan to recover the technology and establish your own RimWorld branch.</LCStory_LetterOriginBranchDiscoveredText>
+  <LCStory_SiteArrivedText>Your caravan has reached the entry wing of the abandoned L-Corp branch. Decrypt the Main Console and Cogito Stasis Vat to recover lost technology, and claim the dormant One Sin egg in the northern chamber. Beware of roaming entities and crazed former personnel.</LCStory_SiteArrivedText>
+  <LCStory_BranchRelicInspectDone>Status: Decrypted and archived</LCStory_BranchRelicInspectDone>
+  <LCStory_BranchRelicInspectReady>Status: Intact archive (Right-click with a colonist to decrypt)</LCStory_BranchRelicInspectReady>
+  <LCStory_Action_DecryptMainTerminal>Decrypt main console archive</LCStory_Action_DecryptMainTerminal>
+  <LCStory_Action_RecoverCogitoCache>Recover Cogito stasis cache</LCStory_Action_RecoverCogitoCache>
+  <LCStory_BranchUnknownColonist>Expedition scout</LCStory_BranchUnknownColonist>
+  <LCStory_LetterMainTerminalTitle>Recovered: Foundation Containment Schematics</LCStory_LetterMainTerminalTitle>
+  <LCStory_LetterMainTerminalBody>{0} successfully decrypted the abandoned branch main console, recovering core containment wall, door, and terminal schematics (Unlocked: Entity Containment).</LCStory_LetterMainTerminalBody>
+  <LCStory_LetterCogitoCacheTitle>Recovered: Cogito Processing &amp; Personnel Files</LCStory_LetterCogitoCacheTitle>
+  <LCStory_LetterCogitoCacheBody>{0} salvaged Cogito stasis documentation and emergency medical supplies from the ruin (Unlocked: Cogito Usages).</LCStory_LetterCogitoCacheBody>
 </LanguageData>

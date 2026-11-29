@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LCStory_BranchMainTerminal.label>废弃支部主控终端</LCStory_BranchMainTerminal.label>
+  <LCStory_BranchMainTerminal.description>一台已部分损毁的 L 社外围支部主控台。破译其中残存的数据库可回收收容室与终端建造蓝图。</LCStory_BranchMainTerminal.description>
+  <LCStory_BranchCogitoCache.label>废弃 Cogito 休眠罐</LCStory_BranchCogitoCache.label>
+  <LCStory_BranchCogitoCache.description>布满裂痕的 Cogito 休眠储液罐与支部医疗档案柜。回收其完整记录可解锁 Cogito 制备与员工改造协议。</LCStory_BranchCogitoCache.description>
+</LanguageData>

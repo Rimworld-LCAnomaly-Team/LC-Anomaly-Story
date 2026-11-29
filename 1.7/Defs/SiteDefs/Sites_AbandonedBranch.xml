@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef>
+    <defName>LCStory_AbandonedBranchEntry</defName>
+    <label>abandoned L-Corp branch outpost</label>
+    <description>A collapsed outer Lobotomy Corporation branch facility. Survivors' logs, a dormant One Sin egg, and unstable escaped entities still linger behind its breached bulkheads.</description>
+    <workerClass>LCAnomalyStory.Sites.SitePartWorker_AbandonedBranchEntry</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <forceExitAndRemoveMapCountdownDurationDays>6</forceExitAndRemoveMapCountdownDurationDays>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minMapSize>(150, 1, 150)</minMapSize>
+    <tags>
+      <li>LCStory_AbandonedBranchEntry</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>LCStory_GenStep_AbandonedBranchEntry</defName>
+    <linkWithSite>LCStory_AbandonedBranchEntry</linkWithSite>
+    <order>460</order>
+    <genStep Class="LCAnomalyStory.Sites.GenStep_AbandonedBranchEntry" />
+  </GenStepDef>
+</Defs>

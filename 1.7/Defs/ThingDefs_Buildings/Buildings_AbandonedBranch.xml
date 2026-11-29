@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LCStory_BranchMainTerminal</defName>
+    <label>abandoned branch main terminal</label>
+    <description>A damaged Lobotomy Corporation regional branch main console. Decrypting its surviving storage banks recovers foundational abnormality containment blueprints.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/DepartmentCore/Base_25p</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <blockWind>false</blockWind>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <size>(2, 2)</size>
+    <selectable>true</selectable>
+    <building>
+      <claimable>false</claimable>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <hasTooltip>true</hasTooltip>
+    <repairEffect>Repair</repairEffect>
+    <comps>
+      <li Class="LCAnomalyStory.Sites.CompProperties_BranchIntelRelic">
+        <unlockKind>MainTerminal</unlockKind>
+        <workTicks>180</workTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>LCStory_BranchCogitoCache</defName>
+    <label>abandoned Cogito stasis vat</label>
+    <description>A cracked Cogito stasis vat beside shattered branch medical records. Recovering its preserved dossiers unlocks Cogito handling and employee augmentation protocols.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/TheBucket/TheBucket_WithFloor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <blockWind>false</blockWind>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <size>(2, 2)</size>
+    <selectable>true</selectable>
+    <building>
+      <claimable>false</claimable>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <hasTooltip>true</hasTooltip>
+    <repairEffect>Repair</repairEffect>
+    <comps>
+      <li Class="LCAnomalyStory.Sites.CompProperties_BranchIntelRelic">
+        <unlockKind>CogitoCache</unlockKind>
+        <workTicks>180</workTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

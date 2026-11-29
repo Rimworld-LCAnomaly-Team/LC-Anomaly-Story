@@ -5,13 +5,14 @@ using LCAnomalyStory.Compatibility;
 using LCAnomalyStory.Defs;
 using LCAnomalyStory.Examinations;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace LCAnomalyStory.Components
 {
     public class GameComponent_CompanyDevelopment : GameComponent
     {
-        public const int CurrentDataVersion = 3;
+        public const int CurrentDataVersion = 4;
         public const int ExaminationFrameworkApiVersion = CompanyExaminationDef.FrameworkApiVersion;
         public const string StatisticValidWorks = "validWorks";
         public const string StatisticGoodWorks = "goodWorks";
@@ -22,6 +23,12 @@ namespace LCAnomalyStory.Components
         public const string StatisticMeltdownsResolved = "meltdownsResolved";
         public const string StatisticMeltdownsBreached = "meltdownsBreached";
         public const string StatisticAbnormalitiesExtracted = "abnormalitiesExtracted";
+        public const string StatisticBranchTerminalHacked = "branchTerminalHacked";
+        public const string StatisticBranchCogitoRecovered = "branchCogitoRecovered";
+
+        public const string NodeOriginContainment = "LCStory_OriginBranchContainment";
+        public const string NodeOriginCogito = "LCStory_OriginBranchCogito";
+        public const string NodeCompanyCharter = "LCStory_CompanyCharter";
 
         private int dataVersion = CurrentDataVersion;
         private int nextEvaluationTick;
@@ -36,6 +43,10 @@ namespace LCAnomalyStory.Components
         private DirectiveRuntime activeDirective;
         private int nextDirectiveTick;
         private string prioritizedDepartment;
+        private bool originBranchSpawned;
+        private int originBranchScheduledTick;
+        private int nextOriginRescanTick;
+        private Site activeOriginBranchSite;
         private bool evaluating;
 
         public GameComponent_CompanyDevelopment(Game game)
@@ -113,6 +124,26 @@ namespace LCAnomalyStory.Components
             get { return prioritizedDepartment.NullOrEmpty() ? null : DefDatabase<CompanyDepartmentDef>.GetNamedSilentFail(prioritizedDepartment); }
         }
 
+        public Site ActiveOriginBranchSite
+        {
+            get
+            {
+                if (activeOriginBranchSite == null || activeOriginBranchSite.Destroyed || !activeOriginBranchSite.Spawned)
+                {
+                    return null;
+                }
+                return activeOriginBranchSite;
+            }
+        }
+
+        public bool IsOriginDiscoveryPending
+        {
+            get
+            {
+                return !completedNodes.Contains(NodeCompanyCharter);
+            }
+        }
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref dataVersion, "dataVersion", 0);
@@ -127,6 +158,10 @@ namespace LCAnomalyStory.Components
             Scribe_Deep.Look(ref activeDirective, "activeDirective");
             Scribe_Values.Look(ref nextDirectiveTick, "nextDirectiveTick", 0);
             Scribe_Values.Look(ref prioritizedDepartment, "prioritizedDepartment");
+            Scribe_Values.Look(ref originBranchSpawned, "originBranchSpawned", false);
+            Scribe_Values.Look(ref originBranchScheduledTick, "originBranchScheduledTick", 0);
+            Scribe_Values.Look(ref nextOriginRescanTick, "nextOriginRescanTick", 0);
+            Scribe_References.Look(ref activeOriginBranchSite, "activeOriginBranchSite");
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -154,6 +189,7 @@ namespace LCAnomalyStory.Components
                 return;
             }
             nextEvaluationTick = Find.TickManager.TicksGame + 250;
+            EvaluateOriginBranchTrigger();
             EvaluateAvailableNodes();
             EvaluateDirective();
         }
@@ -622,6 +658,10 @@ namespace LCAnomalyStory.Components
             activeDirective = null;
             nextDirectiveTick = 0;
             prioritizedDepartment = null;
+            originBranchSpawned = false;
+            originBranchScheduledTick = 0;
+            nextOriginRescanTick = 0;
+            activeOriginBranchSite = null;
             InitializeRuntime(false);
         }
 
@@ -643,6 +683,13 @@ namespace LCAnomalyStory.Components
             ManagedResearchUtility.StopManagedCurrentProject();
             ActivateAvailableNodes();
             ApplyMissingRewards();
+            if (!completedNodes.Contains(NodeCompanyCharter)
+                && !originBranchSpawned
+                && originBranchScheduledTick <= 0
+                && Find.TickManager != null)
+            {
+                originBranchScheduledTick = Find.TickManager.TicksGame + 120000;
+            }
             nextEvaluationTick = Find.TickManager == null ? 0 : Find.TickManager.TicksGame + 60;
             if (nextDirectiveTick <= 0 && Find.TickManager != null)
             {
@@ -688,7 +735,128 @@ namespace LCAnomalyStory.Components
                 }
                 dataVersion = 3;
             }
+            if (dataVersion < 4)
+            {
+                if (completedNodes.Contains(NodeCompanyCharter))
+                {
+                    completedNodes.Add(NodeOriginContainment);
+                    completedNodes.Add(NodeOriginCogito);
+                    originBranchSpawned = true;
+                }
+                dataVersion = 4;
+            }
             dataVersion = CurrentDataVersion;
+        }
+
+        public bool CanRescanOriginBranch(out string reason)
+        {
+            if (completedNodes.Contains(NodeOriginContainment) && completedNodes.Contains(NodeOriginCogito))
+            {
+                reason = "LCStory_OriginBranchArchivesComplete".Translate();
+                return false;
+            }
+
+            if (ActiveOriginBranchSite != null)
+            {
+                reason = null;
+                return true;
+            }
+
+            int now = Find.TickManager == null ? 0 : Find.TickManager.TicksGame;
+            if (now < nextOriginRescanTick)
+            {
+                int hours = Math.Max(1, (nextOriginRescanTick - now) / 2500);
+                reason = "LCStory_OriginBranchRescanCooldown".Translate(hours);
+                return false;
+            }
+
+            if ((Find.AnyPlayerHomeMap ?? Find.CurrentMap) == null)
+            {
+                reason = "LCStory_OriginBranchNoHomeMap".Translate();
+                return false;
+            }
+
+            reason = null;
+            return StorySitePartDefOf.LCStory_AbandonedBranchEntry != null;
+        }
+
+        public bool TrySpawnAbandonedBranchSite(bool manual)
+        {
+            if (ActiveOriginBranchSite != null)
+            {
+                if (manual)
+                {
+                    CameraJumper.TryJumpAndSelect(ActiveOriginBranchSite);
+                }
+                return true;
+            }
+
+            if (StorySitePartDefOf.LCStory_AbandonedBranchEntry == null)
+            {
+                return false;
+            }
+
+            Map homeMap = Find.AnyPlayerHomeMap ?? Find.CurrentMap;
+            if (homeMap == null || !homeMap.Tile.Valid)
+            {
+                return false;
+            }
+
+            if (!TileFinder.TryFindNewSiteTile(out PlanetTile tile, homeMap.Tile, 3, 6)
+                && !TileFinder.TryFindNewSiteTile(out tile, homeMap.Tile, 2, 14))
+            {
+                return false;
+            }
+
+            Site site = SiteMaker.MakeSite(StorySitePartDefOf.LCStory_AbandonedBranchEntry, tile, null, ifHostileThenMustRemainHostile: false);
+            if (site == null)
+            {
+                return false;
+            }
+
+            Find.WorldObjects.Add(site);
+            activeOriginBranchSite = site;
+            originBranchSpawned = true;
+            int now = Find.TickManager == null ? 0 : Find.TickManager.TicksGame;
+            nextOriginRescanTick = now + 15000;
+
+            Find.LetterStack.ReceiveLetter(
+                "LCStory_LetterOriginBranchDiscoveredTitle".Translate(),
+                "LCStory_LetterOriginBranchDiscoveredText".Translate(),
+                LetterDefOf.NeutralEvent,
+                site);
+
+            if (manual)
+            {
+                CameraJumper.TryJumpAndSelect(site);
+            }
+
+            return true;
+        }
+
+        private void EvaluateOriginBranchTrigger()
+        {
+            if (originBranchSpawned
+                || completedNodes.Contains(NodeCompanyCharter)
+                || completedNodes.Contains(NodeOriginContainment) && completedNodes.Contains(NodeOriginCogito))
+            {
+                return;
+            }
+
+            if (originBranchScheduledTick <= 0 || Find.TickManager == null || Find.TickManager.TicksGame < originBranchScheduledTick)
+            {
+                return;
+            }
+
+            if (Find.AnyPlayerHomeMap == null)
+            {
+                return;
+            }
+
+            if (!TrySpawnAbandonedBranchSite(manual: false))
+            {
+                originBranchScheduledTick = Find.TickManager.TicksGame + 15000;
+            }
         }
 
         private IEnumerable<CompanyDevelopmentDef> OrderedNodes()
