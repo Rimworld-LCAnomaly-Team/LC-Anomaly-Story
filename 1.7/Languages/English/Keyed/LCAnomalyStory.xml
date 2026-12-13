@@ -223,4 +223,40 @@
   <LCStory_Chronicle_SunkenVaultText>Crimson Third Warning beams sliced through condensation inside the submerged armory. Its veteran guards had long since lost themselves amid WAW breaches, yet the vault doors held fast.\n\nWiping rust and Enkephalin frost from intact E.G.O prototypes, our squad reclaimed weapons forged to protect rather than condemn.</LCStory_Chronicle_SunkenVaultText>
   <LCStory_Chronicle_AbyssalOriginTitle>Chronicle 05-B · Final Echo of the Old Wing</LCStory_Chronicle_AbyssalOriginTitle>
   <LCStory_Chronicle_AbyssalOriginText>Even with White Fixers and ALEPH entities standing before the final bulkhead, our finest agents carved through the storm on pure E.G.O resonance.\n\nAs the Origin Light Vault's beacon fell silent, headquarters' endless cycle ended at last—leaving only our own name etched upon the Rim.</LCStory_Chronicle_AbyssalOriginText>
+
+  <!-- Core Suppression signature mechanics, overlays & boss calls -->
+  <LCStory_Overlay_Malkuth>CONTROL CORE SUPPRESSION · Work protocols scrambled periodically</LCStory_Overlay_Malkuth>
+  <LCStory_Overlay_Yesod>INFORMATION CORE SUPPRESSION · Work telemetry redacted under violet static</LCStory_Overlay_Yesod>
+  <LCStory_Overlay_Hod>TRAINING CORE SUPPRESSION · Branch conditioning debuff active (-25% Speed)</LCStory_Overlay_Hod>
+  <LCStory_Overlay_Netzach>SAFETY CORE SUPPRESSION · Core room regenerators locked offline</LCStory_Overlay_Netzach>
+  <LCStory_Overlay_Tiphereth>CENTRAL COMMAND SUPPRESSION · Accelerated Qliphoth Meltdown surges active</LCStory_Overlay_Tiphereth>
+  <LCStory_Overlay_Chesed>WELFARE / FINALE SUPPRESSION · Vulnerable damage type: {0} (+{1}% taken)</LCStory_Overlay_Chesed>
+  <LCStory_Overlay_Gebura>DISCIPLINARY CORE SUPPRESSION · The Red Mist manifested</LCStory_Overlay_Gebura>
+  <LCStory_Overlay_Hokma>RECORD CORE SUPPRESSION · Temporal discipline active (pausing harms colonists)</LCStory_Overlay_Hokma>
+  <LCStory_Overlay_Binah>EXTRACTION CORE SUPPRESSION · An Arbiter descended</LCStory_Overlay_Binah>
+  <LCStory_DamageColor_Red>RED</LCStory_DamageColor_Red>
+  <LCStory_DamageColor_White>WHITE</LCStory_DamageColor_White>
+  <LCStory_DamageColor_Black>BLACK</LCStory_DamageColor_Black>
+  <LCStory_DamageColor_Pale>PALE</LCStory_DamageColor_Pale>
+  <LCStory_HokmaPausePenaltyMsg>Record Core temporal recoil: Pausing time inflicted psychic backlash across colonists!</LCStory_HokmaPausePenaltyMsg>
+  <LCStory_Condition_DefeatRedMist>Defeat Core Projection: The Red Mist</LCStory_Condition_DefeatRedMist>
+  <LCStory_Condition_DefeatArbiter>Defeat Core Projection: An Arbiter</LCStory_Condition_DefeatArbiter>
+  <LCStory_BossCall_RedMist_P2>The Red Mist Phase II: Crimson Mimicry unleashed!</LCStory_BossCall_RedMist_P2>
+  <LCStory_BossCall_RedMist_P3>The Red Mist Phase III: Full Crimson Rampage!</LCStory_BossCall_RedMist_P3>
+  <LCStory_BossCall_Arbiter_P2>An Arbiter Phase II: Chains &amp; Fairy Pillars</LCStory_BossCall_Arbiter_P2>
+  <LCStory_BossCall_Arbiter_P3>An Arbiter Phase III: Qliphoth Meltdown Cascade!</LCStory_BossCall_Arbiter_P3>
+
+  <!-- T1-T4 Branch Field Logs -->
+  <LCStory_FieldLog_InspectReady>Status: T{0} branch field log unread (Right-click with a colonist to read)</LCStory_FieldLog_InspectReady>
+  <LCStory_FieldLog_InspectDone>Status: T{0} branch field log archived</LCStory_FieldLog_InspectDone>
+  <LCStory_Action_ReadFieldLog>Read T{0} branch field log</LCStory_Action_ReadFieldLog>
+  <LCStory_Action_RereadFieldLog>Reread T{0} branch field log</LCStory_Action_RereadFieldLog>
+  <LCStory_FieldLog_T1Title>T1 Branch Log · "Airlock &amp; First Warning"</LCStory_FieldLog_T1Title>
+  <LCStory_FieldLog_T1Text>"Evacuation telemetry died half an hour ago. All we could still seal was the main southern airlock... clerks hid inside the quarters while One Sin's vessel kept humming in the north.\n\nWhoever finds this hall later: recover the Main Console's containment schematics before confronting what lurks deeper inside."</LCStory_FieldLog_T1Text>
+  <LCStory_FieldLog_T2Title>T2 Reactor Log · "Eve of the Ring Overload"</LCStory_FieldLog_T2Title>
+  <LCStory_FieldLog_T2Text>"The advanced Enkephalin reactor inside the central ring hub has run ninety straight hours. Second Warning blue strobes haven't flickered out once.\n\nWe sealed Headquarters' suppression keys inside the northern bunker. Whoever cracks that airlock next, keep a steadier hand than we did."</LCStory_FieldLog_T2Text>
+  <LCStory_FieldLog_T3Title>T3 Armory Log · "Sandbags in the South Hall"</LCStory_FieldLog_T3Title>
+  <LCStory_FieldLog_T3Text>"Those WAW prototype armaments in the western wing were meant for suppression teams—until all four eastern cells breached in the same minute. We stacked barricades across the southern hall as a last line.\n\nThe north armory vault is double-locked. Clear the berserk veterans first before trying to unseal the black box."</LCStory_FieldLog_T3Text>
+  <LCStory_FieldLog_T4Title>T4 Sanctuary Log · "Watch Before the Ashes"</LCStory_FieldLog_T4Title>
+  <LCStory_FieldLog_T4Text>"The moment White Fixers arrived to quarantine this sanctuary, we knew no relief shuttle would ever descend. ALEPH entities were left loose in the crucible nave solely to bury the Old Wing's final vault forever.\n\nIf you are standing alive among these columns reading this line—then Headquarters' nightmare has finally met its end."</LCStory_FieldLog_T4Text>
 </LanguageData>

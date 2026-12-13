@@ -14,6 +14,7 @@ namespace LCAnomalyStory.Defs
         public static ThingDef LCStory_BranchDeepCoreVault;
         public static ThingDef LCStory_BranchEgoArmoryVault;
         public static ThingDef LCStory_BranchOriginLightVault;
+        public static ThingDef LCStory_BranchFieldLog;
 
         static StoryThingDefOf()
         {

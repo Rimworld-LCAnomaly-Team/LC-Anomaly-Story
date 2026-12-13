@@ -6,7 +6,7 @@
     <description>A damaged Lobotomy Corporation regional branch main console. Decrypting its surviving storage banks recovers foundational abnormality containment blueprints.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/DepartmentCore/Base_25p</texPath>
+      <texPath>Things/Building/BranchRelics/BranchMainTerminal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
       <damageData>
@@ -51,7 +51,7 @@
     <description>A cracked Cogito stasis vat beside shattered branch medical records. Recovering its preserved dossiers unlocks Cogito handling and employee augmentation protocols.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/TheBucket/TheBucket_WithFloor</texPath>
+      <texPath>Things/Building/BranchRelics/BranchCogitoVat</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
       <damageData>
@@ -96,7 +96,7 @@
     <description>An intact mid-wing Qliphoth black-box vault inside a runaway Lobotomy Corporation branch. Decrypting its surviving containment telemetry recovers advanced abnormality suppression archives and high-density Enkephalin supplies.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/DepartmentCore/Base_25p</texPath>
+      <texPath>Things/Building/BranchRelics/BranchDeepCoreVault</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
       <damageData>
@@ -141,7 +141,7 @@
     <description>A reinforced lower-wing armory vault inside a submerged Lobotomy Corporation branch. Decrypting its surviving containment locks recovers sealed E.G.O armaments and high-density Enkephalin supplies.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/DepartmentCore/Base_25p</texPath>
+      <texPath>Things/Building/BranchRelics/BranchEgoArmoryVault</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
       <damageData>
@@ -186,7 +186,7 @@
     <description>The deepest sealed Old Wing core sanctuary archive guarded by ALEPH entities and Fixer protocols. Decrypting its final seals recovers APEX E.G.O gear and concentrated Light-borne materials.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/DepartmentCore/Base_25p</texPath>
+      <texPath>Things/Building/BranchRelics/BranchOriginLightVault</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
       <damageData>
@@ -221,6 +221,43 @@
       <li Class="LCAnomalyStory.Sites.CompProperties_BranchIntelRelic">
         <unlockKind>AbyssalOriginCore</unlockKind>
         <workTicks>360</workTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>LCStory_BranchFieldLog</defName>
+    <label>branch field log terminal</label>
+    <description>An emergency field log terminal left behind by the doomed staff of an outer Lobotomy Corporation branch. Inspecting its preserved buffer recovers eyewitness records and residual PE-Boxes.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/BranchRelics/BranchFieldLog</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <pathCost>25</pathCost>
+    <blockWind>false</blockWind>
+    <fillPercent>0.35</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <size>(1, 1)</size>
+    <selectable>true</selectable>
+    <building>
+      <claimable>false</claimable>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <hasTooltip>true</hasTooltip>
+    <comps>
+      <li Class="LCAnomalyStory.Sites.CompProperties_BranchFieldLog">
+        <defaultTier>1</defaultTier>
       </li>
     </comps>
   </ThingDef>

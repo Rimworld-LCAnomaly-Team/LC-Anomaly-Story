@@ -4,17 +4,22 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Malkuth</defName>
     <label>Control Core Suppression — The Will to Stand Up Straight</label>
-    <description>Control Team protocols scramble under severe cognitive pressure (-15% work success rate and periodic stress pulses). Complete eight valid abnormality works and produce thirty-five PE-Box before the suppression window ends.</description>
+    <description>Control Team protocols scramble under cognitive pressure (work types execute scrambled assignments rotating periodically, -10% work success rate, and stress pulses). Complete eight valid abnormality works and produce thirty-five PE-Box before the suppression window ends.</description>
     <durationTicks>75000</durationTicks>
     <retryCooldownTicks>45000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkScramble">
+        <rotateIntervalTicks>12000</rotateIntervalTicks>
+        <overlayKind>Malkuth</overlayKind>
+        <bannerKey>LCStory_Overlay_Malkuth</bannerKey>
+      </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
-        <amount>0.15</amount>
+        <amount>0.10</amount>
       </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
-        <intervalTicks>4000</intervalTicks>
-        <severity>0.04</severity>
+        <intervalTicks>4200</intervalTicks>
+        <severity>0.035</severity>
       </li>
     </effects>
     <objectives>
@@ -35,17 +40,22 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Yesod</defName>
     <label>Information Core Suppression — The Rationality to Maintain Discretion</label>
-    <description>Information telemetry degrades into distortion (-12% work success rate and periodic mental noise). Achieve six Good-grade works and forty PE-Box to stabilize the Information Core.</description>
+    <description>Information telemetry degrades into violet distortion (work success rate readouts masked in the assignment terminal, -10% work success rate, and periodic mental noise). Achieve six Good-grade works and forty PE-Box to stabilize the Information Core.</description>
     <durationTicks>75000</durationTicks>
     <retryCooldownTicks>45000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_VisualDistortion">
+        <overlayKind>Yesod</overlayKind>
+        <bannerKey>LCStory_Overlay_Yesod</bannerKey>
+        <hideTelemetry>true</hideTelemetry>
+      </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
-        <amount>0.12</amount>
+        <amount>0.10</amount>
       </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
-        <intervalTicks>3600</intervalTicks>
-        <severity>0.04</severity>
+        <intervalTicks>3800</intervalTicks>
+        <severity>0.035</severity>
       </li>
     </effects>
     <objectives>
@@ -74,6 +84,10 @@
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_ColonistHediff">
         <hediff>LC_CoreSuppression_HodDebuff</hediff>
       </li>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_VisualDistortion">
+        <overlayKind>Hod</overlayKind>
+        <bannerKey>LCStory_Overlay_Hod</bannerKey>
+      </li>
     </effects>
     <objectives>
       <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
@@ -88,12 +102,16 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Netzach</defName>
     <label>Safety Core Suppression — The Fearlessness to Keep on Living</label>
-    <description>All Department Core room regenerators are locked offline for the duration of this examination. Complete eight valid works and produce fifty PE-Box without room regeneration.</description>
+    <description>All Department Core room regenerators lock offline beneath a suffocating green haze. Complete eight valid works and produce fifty PE-Box without room regeneration.</description>
     <durationTicks>90000</durationTicks>
     <retryCooldownTicks>45000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_HealLockout" />
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_VisualDistortion">
+        <overlayKind>Netzach</overlayKind>
+        <bannerKey>LCStory_Overlay_Netzach</bannerKey>
+      </li>
     </effects>
     <objectives>
       <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
@@ -113,29 +131,31 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Gebura</defName>
     <label>Disciplinary Core Suppression — The Courage to Protect</label>
-    <description>High-intensity armory stress test (-18% work success rate and heavier mental stress pulses). Complete twelve valid works and extract one E.G.O gear piece to master Disciplinary doctrine.</description>
-    <durationTicks>105000</durationTicks>
+    <description>The Red Mist manifestation materializes at your colony's doorstep while facility efficiency drops (-12% work success rate). Defeat The Red Mist in combat and complete six valid abnormality works to master Disciplinary doctrine.</description>
+    <durationTicks>120000</durationTicks>
     <retryCooldownTicks>60000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
-      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
-        <amount>0.18</amount>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_SuppressionBoss">
+        <bossKind>LCStory_Boss_RedMist</bossKind>
+        <defeatedStatistic>bossRedMistDefeated</defeatedStatistic>
+        <overlayKind>Gebura</overlayKind>
+        <bannerKey>LCStory_Overlay_Gebura</bannerKey>
       </li>
-      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
-        <intervalTicks>3200</intervalTicks>
-        <severity>0.05</severity>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
+        <amount>0.12</amount>
       </li>
     </effects>
     <objectives>
       <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
-        <labelKey>LCStory_Condition_ValidWorks</labelKey>
-        <statistic>validWorks</statistic>
-        <target>12</target>
+        <labelKey>LCStory_Condition_DefeatRedMist</labelKey>
+        <statistic>bossRedMistDefeated</statistic>
+        <target>1</target>
       </li>
       <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
-        <labelKey>LCStory_Condition_EgoExtracted</labelKey>
-        <statistic>egoExtracted</statistic>
-        <target>1</target>
+        <labelKey>LCStory_Condition_ValidWorks</labelKey>
+        <statistic>validWorks</statistic>
+        <target>6</target>
       </li>
     </objectives>
   </LCAnomalyStory.Defs.CompanyExaminationDef>
@@ -144,29 +164,36 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Binah</defName>
     <label>Extraction Core Suppression — An Arbiter</label>
-    <description>Deep-layer Cogito backlash (-20% work success rate and sustained mental erosion). Complete twelve valid works and produce eighty PE-Box to master Extraction forging.</description>
-    <durationTicks>105000</durationTicks>
+    <description>An Arbiter manifestation descends upon the branch while triggering periodic Qliphoth Meltdown surges and -14% work success penalty. Defeat the Arbiter and complete eight valid works to unlock dual-extraction mastery.</description>
+    <durationTicks>120000</durationTicks>
     <retryCooldownTicks>60000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
-      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
-        <amount>0.20</amount>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_SuppressionBoss">
+        <bossKind>LCStory_Boss_Arbiter</bossKind>
+        <defeatedStatistic>bossArbiterDefeated</defeatedStatistic>
+        <overlayKind>Binah</overlayKind>
+        <bannerKey>LCStory_Overlay_Binah</bannerKey>
       </li>
-      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
-        <intervalTicks>3000</intervalTicks>
-        <severity>0.06</severity>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MeltdownSurge">
+        <intervalTicks>18000</intervalTicks>
+        <roomsPerSurge>2</roomsPerSurge>
+        <overrideDurationTicks>3600</overrideDurationTicks>
+      </li>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
+        <amount>0.14</amount>
       </li>
     </effects>
     <objectives>
       <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
-        <labelKey>LCStory_Condition_ValidWorks</labelKey>
-        <statistic>validWorks</statistic>
-        <target>12</target>
+        <labelKey>LCStory_Condition_DefeatArbiter</labelKey>
+        <statistic>bossArbiterDefeated</statistic>
+        <target>1</target>
       </li>
       <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">
-        <labelKey>LCStory_Condition_PEBox</labelKey>
-        <statistic>peBoxProduced</statistic>
-        <target>80</target>
+        <labelKey>LCStory_Condition_ValidWorks</labelKey>
+        <statistic>validWorks</statistic>
+        <target>8</target>
       </li>
     </objectives>
   </LCAnomalyStory.Defs.CompanyExaminationDef>
@@ -175,17 +202,24 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Tiphereth</defName>
     <label>Central Command Core Suppression — Expectations of the Twin Wings</label>
-    <description>Central Command synchronization enters overpressure (-14% work success rate and periodic mental stress pulses). Complete ten valid works and produce fifty-five PE-Box before the suppression window ends.</description>
+    <description>Central Command synchronization surges with accelerated Qliphoth Meltdown waves (-10% work success rate and periodic stress pulses). Complete ten valid works and produce fifty-five PE-Box before the suppression window ends.</description>
     <durationTicks>90000</durationTicks>
     <retryCooldownTicks>45000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MeltdownSurge">
+        <intervalTicks>15000</intervalTicks>
+        <roomsPerSurge>2</roomsPerSurge>
+        <overrideDurationTicks>3600</overrideDurationTicks>
+        <overlayKind>Tiphereth</overlayKind>
+        <bannerKey>LCStory_Overlay_Tiphereth</bannerKey>
+      </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
-        <amount>0.14</amount>
+        <amount>0.10</amount>
       </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
-        <intervalTicks>3500</intervalTicks>
-        <severity>0.05</severity>
+        <intervalTicks>3800</intervalTicks>
+        <severity>0.04</severity>
       </li>
     </effects>
     <objectives>
@@ -206,14 +240,19 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Chesed</defName>
     <label>Welfare Core Suppression — Those Who Could Save, Yet Stood By</label>
-    <description>Department Core room regenerators lock offline while work reliability degrades (-14% work success rate). Complete ten valid works and produce sixty PE-Box under austere emergency rations.</description>
+    <description>Four-color vulnerability rotates across colonists (+65% damage taken from the active vulnerable color), core regenerators lock offline, and work reliability dips (-10%). Complete ten valid works and produce sixty PE-Box under emergency rations.</description>
     <durationTicks>90000</durationTicks>
     <retryCooldownTicks>45000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_DamageVulnerabilityCycle">
+        <cycleTicks>12000</cycleTicks>
+        <multiplier>1.65</multiplier>
+        <overlayKind>Chesed</overlayKind>
+      </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_HealLockout" />
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
-        <amount>0.14</amount>
+        <amount>0.10</amount>
       </li>
     </effects>
     <objectives>
@@ -234,17 +273,21 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_CoreSuppression_Hokma</defName>
     <label>Record Core Suppression — The Price of Silence</label>
-    <description>Temporal distortion oppresses the entire branch (LC_CoreSuppression_HokmaDebuff and periodic mental stress pulses). Deliver ten Good-grade works and produce seventy PE-Box before time runs out.</description>
+    <description>Temporal discipline oppresses the branch (LC_CoreSuppression_HokmaDebuff, mental pulses, and pausing time inflicts psychic recoil across colonists). Deliver ten Good-grade works and produce seventy PE-Box before time runs out.</description>
     <durationTicks>105000</durationTicks>
     <retryCooldownTicks>60000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_TemporalDiscipline">
+        <overlayKind>Hokma</overlayKind>
+        <bannerKey>LCStory_Overlay_Hokma</bannerKey>
+      </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_ColonistHediff">
         <hediff>LC_CoreSuppression_HokmaDebuff</hediff>
       </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
-        <intervalTicks>3400</intervalTicks>
-        <severity>0.05</severity>
+        <intervalTicks>3600</intervalTicks>
+        <severity>0.04</severity>
       </li>
     </effects>
     <objectives>
@@ -265,19 +308,25 @@
   <LCAnomalyStory.Defs.CompanyExaminationDef>
     <defName>LCStory_Exam_RimLightFinale</defName>
     <label>Architecture Final Sequence — Light on the Outer Rim</label>
-    <description>All branch systems push to critical threshold (-18% work success rate, room regenerator lockout, and sustained mental stress pulses). Complete fourteen valid works and extract one hundred twenty PE-Box to ignite the independent RimWorld Branch.</description>
+    <description>All branch systems push to critical threshold (periodic Qliphoth Meltdown surges, rotating four-color vulnerability, room regenerator lockout, and -14% work success penalty). Complete fourteen valid works and extract one hundred twenty PE-Box to ignite the independent RimWorld Branch.</description>
     <durationTicks>120000</durationTicks>
     <retryCooldownTicks>60000</retryCooldownTicks>
     <workerTickInterval>60</workerTickInterval>
     <effects>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MeltdownSurge">
+        <intervalTicks>14000</intervalTicks>
+        <roomsPerSurge>3</roomsPerSurge>
+        <overrideDurationTicks>3600</overrideDurationTicks>
+      </li>
+      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_DamageVulnerabilityCycle">
+        <cycleTicks>12000</cycleTicks>
+        <multiplier>1.50</multiplier>
+        <overlayKind>Architecture</overlayKind>
+      </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_WorkSuccessPenalty">
-        <amount>0.18</amount>
+        <amount>0.14</amount>
       </li>
       <li Class="LCAnomalyStory.Examinations.ExaminationEffect_HealLockout" />
-      <li Class="LCAnomalyStory.Examinations.ExaminationEffect_MentalStressPulse">
-        <intervalTicks>3200</intervalTicks>
-        <severity>0.06</severity>
-      </li>
     </effects>
     <objectives>
       <li Class="LCAnomalyStory.Defs.ExaminationObjective_Statistic">

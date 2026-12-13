@@ -223,4 +223,40 @@
   <LCStory_Chronicle_SunkenVaultText>三级警报的猩红光束劈开沉没隔舱的水雾。昔日精锐小队早已在互相残杀与 WAW 异想体的狂潮中化为执念，但军械黑匣库依旧完好无损。\n\n擦去原型兵器上的铁锈与脑啡肽结晶，这批被深埋于地底的武装，终于再次回到理智尚未熄灭的人类手中。</LCStory_Chronicle_SunkenVaultText>
   <LCStory_Chronicle_AbyssalOriginTitle>档案 05-B · 旧日圣所的最后回声</LCStory_Chronicle_AbyssalOriginTitle>
   <LCStory_Chronicle_AbyssalOriginText>即便旧翼总部的白昼收尾人与深渊中的 ALEPH 实体一同阻挡在最后那扇门前，我们的精锐班组依然以血肉与 E.G.O 的共鸣劈开了前路。\n\n当圣所核心黑匣停止闪烁，过往那个无止境循环的“公司噩梦”也随之彻底落幕——从此以后，边缘世界只有我们的名字。</LCStory_Chronicle_AbyssalOriginText>
+
+  <!-- 核心抑制专属机制、滤镜提示与 Boss 战 -->
+  <LCStory_Overlay_Malkuth>控制部核心抑制 · 指令错位中（实际工作方式已随机错乱）</LCStory_Overlay_Malkuth>
+  <LCStory_Overlay_Yesod>情报部核心抑制 · 紫雾噪点中（终端成功率预览已加密遮蔽）</LCStory_Overlay_Yesod>
+  <LCStory_Overlay_Hod>培训部核心抑制 · 全员认知衰弱中（移动与工作速度 -25%）</LCStory_Overlay_Hod>
+  <LCStory_Overlay_Netzach>安保部核心抑制 · 再生器封锁中（部门核心无法自动治疗）</LCStory_Overlay_Netzach>
+  <LCStory_Overlay_Tiphereth>中央本部核心抑制 · 双层过载中（逆卡巴拉熔毁将周期性爆发）</LCStory_Overlay_Tiphereth>
+  <LCStory_Overlay_Chesed>福利部/终局抑制 · 当前易伤属性：{0}（承伤 +{1}%）</LCStory_Overlay_Chesed>
+  <LCStory_Overlay_Gebura>惩戒部核心抑制 · 殷红迷雾已具现</LCStory_Overlay_Gebura>
+  <LCStory_Overlay_Hokma>记录部核心抑制 · 时序戒律激活中（切勿暂停时间）</LCStory_Overlay_Hokma>
+  <LCStory_Overlay_Binah>研发部核心抑制 · 调律者已降临</LCStory_Overlay_Binah>
+  <LCStory_DamageColor_Red>红伤</LCStory_DamageColor_Red>
+  <LCStory_DamageColor_White>白伤</LCStory_DamageColor_White>
+  <LCStory_DamageColor_Black>黑伤</LCStory_DamageColor_Black>
+  <LCStory_DamageColor_Pale>苍白伤</LCStory_DamageColor_Pale>
+  <LCStory_HokmaPausePenaltyMsg>记录部时序反噬：强行暂停时间导致全员受到精神侵蚀！</LCStory_HokmaPausePenaltyMsg>
+  <LCStory_Condition_DefeatRedMist>讨伐核心投影「殷红迷雾」</LCStory_Condition_DefeatRedMist>
+  <LCStory_Condition_DefeatArbiter>讨伐核心投影「调律者」</LCStory_Condition_DefeatArbiter>
+  <LCStory_BossCall_RedMist_P2>殷红迷雾 II 阶段：猩红大剑解放！</LCStory_BossCall_RedMist_P2>
+  <LCStory_BossCall_RedMist_P3>殷红迷雾 III 阶段：全面拟态暴走！</LCStory_BossCall_RedMist_P3>
+  <LCStory_BossCall_Arbiter_P2>调律者 II 阶段：锁链与妖灵解封</LCStory_BossCall_Arbiter_P2>
+  <LCStory_BossCall_Arbiter_P3>调律者 III 阶段：熔毁调律降临！</LCStory_BossCall_Arbiter_P3>
+
+  <!-- T1-T4 支部残存日志终端 -->
+  <LCStory_FieldLog_InspectReady>状态：T{0} 支部残存日志未读取（右键指派殖民者阅读）</LCStory_FieldLog_InspectReady>
+  <LCStory_FieldLog_InspectDone>状态：T{0} 支部日志已归档（可随时重读）</LCStory_FieldLog_InspectDone>
+  <LCStory_Action_ReadFieldLog>读取 T{0} 支部日志</LCStory_Action_ReadFieldLog>
+  <LCStory_Action_RereadFieldLog>重读 T{0} 支部日志</LCStory_Action_RereadFieldLog>
+  <LCStory_FieldLog_T1Title>T1 支部遗留日志 · 「气闸与一级警报」</LCStory_FieldLog_T1Title>
+  <LCStory_FieldLog_T1Text>“撤离指令在半小时前就断了线，唯一还能锁死的就是南侧大门……文职们全都躲进了生活区，只有那几具一罪与百善的壳还在北边嗡嗡作响。\n\n后来者，如果你们打通了外廊，务必先找回主控终端里的收容墙蓝图——不要在没有防备的情况下直面深处的家伙。”</LCStory_FieldLog_T1Text>
+  <LCStory_FieldLog_T2Title>T2 深层能源日志 · 「环形堆过载前夜」</LCStory_FieldLog_T2Title>
+  <LCStory_FieldLog_T2Text>“环形走廊中心的强化反应堆已经连轴转了九十个小时，三级警报虽然没拉响，可二级警报的蓝灯再也没灭过。\n\n我们把总部加密密钥与深层核芯封进了最北边的地堡里。不管是谁撬开了这扇门，愿你们能比我们更冷静地掌控核心抑制。”</LCStory_FieldLog_T2Text>
+  <LCStory_FieldLog_T3Title>T3 沉没军械日志 · 「最后防线的沙袋」</LCStory_FieldLog_T3Title>
+  <LCStory_FieldLog_T3Text>“西翼军械库里那批 WAW 原型武器本该配发给机动小队，可东翼的四个收容室几乎在同一分钟失守……我们用沙袋在南厅筑起了最后一道防线。\n\n北金库的双重气闸已经手动死锁，只有把外面那些狂暴老兵清干净，才够时间解封军械黑匣。”</LCStory_FieldLog_T3Text>
+  <LCStory_FieldLog_T4Title>T4 圣所最终纪要 · 「旧翼灰烬前的守望」</LCStory_FieldLog_T4Title>
+  <LCStory_FieldLog_T4Text>“连白昼收尾人都被指派来封杀这片圣所时，我们就知道没有退路了。一头接一头的 ALEPH 实体被刻意放逐在北厅大殿，只为把‘旧日之光’的火种彻底锁死在无人区。\n\n如果你站在列柱之间并还活着读到这一行——说明旧翼的噩梦，今天终于迎来了终结它的人。”</LCStory_FieldLog_T4Text>
 </LanguageData>

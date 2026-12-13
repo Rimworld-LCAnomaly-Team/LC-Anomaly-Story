@@ -10,4 +10,6 @@
   <LCStory_BranchEgoArmoryVault.description>沉没支部最深处保存完好的下层军械数据金库。解封后可回收成品 WAW/HE 级 E.G.O 武器、K 公司安瓿与高纯度脑啡肽模块。</LCStory_BranchEgoArmoryVault.description>
   <LCStory_BranchOriginLightVault.label>旧日之光圣所核心库</LCStory_BranchOriginLightVault.label>
   <LCStory_BranchOriginLightVault.description>封存在旧翼终极圣所北翼的最高密级遗物金库。突破重重绝境将其解封后，可夺取成品 ALEPH 级 E.G.O 装备与稀有的脑脊髓神经改造核心。</LCStory_BranchOriginLightVault.description>
+  <LCStory_BranchFieldLog.label>废弃支部残存日志终端</LCStory_BranchFieldLog.label>
+  <LCStory_BranchFieldLog.description>留存在废弃 L 社支部廊道旁的应急记录终端。读取其未加密缓存可了解支部覆灭始末，并首次回收遗落 PE-Box 与研究经验。</LCStory_BranchFieldLog.description>
 </LanguageData>

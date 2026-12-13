@@ -66,6 +66,8 @@ namespace LCAnomalyStory.Components
         private int nextAbyssalOriginScanTick;
         private Site activeAbyssalOriginSite;
         private bool evaluating;
+        private TimeSpeed? lastObservedTimeSpeed;
+        private float lastHokmaPausePenaltyTime = -10f;
 
         public GameComponent_CompanyDevelopment(Game game)
         {
@@ -291,13 +293,71 @@ namespace LCAnomalyStory.Components
         public override void StartedNewGame()
         {
             base.StartedNewGame();
+            lastObservedTimeSpeed = null;
             InitializeRuntime(false);
         }
 
         public override void LoadedGame()
         {
             base.LoadedGame();
+            lastObservedTimeSpeed = null;
             InitializeRuntime(true);
+        }
+
+        public override void GameComponentOnGUI()
+        {
+            base.GameComponentOnGUI();
+            UI.CoreSuppressionOverlayDrawer.DrawOnGUI();
+        }
+
+        public override void GameComponentUpdate()
+        {
+            base.GameComponentUpdate();
+            if (Current.ProgramState != ProgramState.Playing || Find.TickManager == null)
+            {
+                lastObservedTimeSpeed = null;
+                return;
+            }
+
+            TimeSpeed curSpeed = Find.TickManager.CurTimeSpeed;
+            if (LCAnomalyCore.GameComponent.GameComponent_LC.Instance?.SuppressionTimeLockActive == true
+                && lastObservedTimeSpeed.HasValue
+                && lastObservedTimeSpeed.Value != TimeSpeed.Paused
+                && curSpeed == TimeSpeed.Paused)
+            {
+                ApplyHokmaPauseRecoil();
+            }
+
+            lastObservedTimeSpeed = curSpeed;
+        }
+
+        private void ApplyHokmaPauseRecoil()
+        {
+            float nowRealtime = UnityEngine.Time.realtimeSinceStartup;
+            if (nowRealtime - lastHokmaPausePenaltyTime < 3.0f)
+            {
+                return;
+            }
+
+            lastHokmaPausePenaltyTime = nowRealtime;
+            Map home = Find.AnyPlayerHomeMap ?? Find.CurrentMap;
+            var pawns = home?.mapPawns?.FreeColonistsSpawned;
+            if (pawns != null)
+            {
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p != null && !p.Dead && LCAnomalyCore.Util.DamageUtils.CanTakeMentalDamage(p))
+                    {
+                        LCAnomalyCore.Util.DamageUtils.ApplyMentalDamage(
+                            p,
+                            6f,
+                            new DamageInfo(LCAnomalyCore.Defs.DamageDefOf.LC_WhiteDamage ?? DamageDefOf.Burn, 6f));
+                    }
+                }
+            }
+
+            Messages.Message("LCStory_HokmaPausePenaltyMsg".Translate(), MessageTypeDefOf.NegativeEvent, false);
         }
 
         public override void GameComponentTick()
@@ -790,6 +850,7 @@ namespace LCAnomalyStory.Components
             abyssalOriginSpawned = false;
             nextAbyssalOriginScanTick = 0;
             activeAbyssalOriginSite = null;
+            LCAnomalyCore.GameComponent.GameComponent_LC.Instance?.ClearSuppressionRuntimeEffects();
             InitializeRuntime(false);
         }
 

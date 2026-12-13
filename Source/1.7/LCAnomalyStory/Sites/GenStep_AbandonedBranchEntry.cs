@@ -119,9 +119,14 @@ namespace LCAnomalyStory.Sites
 
         internal static CellRect FindFacilityRect(Map map)
         {
+            return FindFacilityRect(map, FacilityWidth, FacilityHeight);
+        }
+
+        internal static CellRect FindFacilityRect(Map map, int width, int height)
+        {
             IntVec3 center = map.Center;
-            int halfW = FacilityWidth / 2;
-            int halfH = FacilityHeight / 2;
+            int halfW = width / 2;
+            int halfH = height / 2;
             for (int radius = 0; radius <= 32; radius += 4)
             {
                 IntVec3 candidateCenter = radius == 0
@@ -131,8 +136,8 @@ namespace LCAnomalyStory.Sites
                         0,
                         Mathf.Clamp(center.z + Rand.RangeInclusive(-radius, radius), halfH + 10, map.Size.z - halfH - 10));
 
-                CellRect candidate = CellRect.CenteredOn(candidateCenter, FacilityWidth, FacilityHeight).ClipInsideMap(map);
-                if (candidate.Width < FacilityWidth || candidate.Height < FacilityHeight)
+                CellRect candidate = CellRect.CenteredOn(candidateCenter, width, height).ClipInsideMap(map);
+                if (candidate.Width < width || candidate.Height < height)
                 {
                     continue;
                 }
@@ -153,10 +158,10 @@ namespace LCAnomalyStory.Sites
                 }
             }
 
-            return CellRect.CenteredOn(center, FacilityWidth, FacilityHeight).ClipInsideMap(map);
+            return CellRect.CenteredOn(center, width, height).ClipInsideMap(map);
         }
 
-        internal static void ClearAndPrepareFootprint(Map map, CellRect rect, int zL1, int zL2, int zL3)
+        internal static void PrepareBaseFootprint(Map map, CellRect rect, System.Func<IntVec3, bool> sterilePredicate = null)
         {
             TerrainDef baseFloor = DefDatabase<TerrainDef>.GetNamedSilentFail("LC_HoldingPlatformPlate")
                 ?? TerrainDefOf.MetalTile;
@@ -186,11 +191,17 @@ namespace LCAnomalyStory.Sites
                     map.terrainGrid.SetTerrain(c, TerrainDefOf.Concrete);
                 }
 
-                bool isEastClinic = c.z > zL1 && c.z < zL2 && c.x > rect.minX + 26 && c.x < rect.minX + 35;
-                bool isEastCogitoLab = c.z > zL2 && c.z < zL3 && c.x > rect.minX + 30 && c.x < rect.maxX;
-                map.terrainGrid.SetTerrain(c, (isEastClinic || isEastCogitoLab) ? sterileFloor : baseFloor);
+                bool isSterile = sterilePredicate != null && sterilePredicate(c);
+                map.terrainGrid.SetTerrain(c, isSterile ? sterileFloor : baseFloor);
                 map.roofGrid.SetRoof(c, RoofDefOf.RoofConstructed);
             }
+        }
+
+        internal static void ClearAndPrepareFootprint(Map map, CellRect rect, int zL1, int zL2, int zL3)
+        {
+            PrepareBaseFootprint(map, rect, c =>
+                (c.z > zL1 && c.z < zL2 && c.x > rect.minX + 26 && c.x < rect.minX + 35)
+                || (c.z > zL2 && c.z < zL3 && c.x > rect.minX + 30 && c.x < rect.maxX));
         }
 
         internal static void BuildFourLayerArchitecture(
@@ -472,6 +483,12 @@ namespace LCAnomalyStory.Sites
             TryPlaceProp(map, new IntVec3(rect.minX + 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.North, occupied, out _, damaged: true);
             TryPlaceProp(map, new IntVec3(rect.maxX - 14, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.North, occupied, out _, damaged: true);
 
+            // Layer 2/3 corridor field log terminal
+            if (branchTier == 1)
+            {
+                TryPlaceFieldLog(map, new IntVec3(cx, 0, zL1 + 4), 1, occupied);
+            }
+
             // Deep North-Center Emergency Cell 01
             TryPlaceProp(map, new IntVec3(cx - 2, 0, rect.maxZ - 2), "LC_ContainmentTerminal", Rot4.North, occupied, out _, damaged: true);
             IntVec3 vaultPos = new IntVec3(cx + 1, 0, rect.maxZ - 3);
@@ -503,7 +520,7 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void PlaceWall(Map map, IntVec3 pos, bool damaged)
+        internal static void PlaceWall(Map map, IntVec3 pos, bool damaged)
         {
             ThingDef wallDef = DefDatabase<ThingDef>.GetNamedSilentFail("LC_ContainmentWall") ?? ThingDefOf.Wall;
             ThingDef stuff = wallDef.MadeFromStuff ? (GenStuff.DefaultStuffFor(wallDef) ?? ThingDefOf.Steel) : null;
@@ -515,7 +532,7 @@ namespace LCAnomalyStory.Sites
             GenSpawn.Spawn(wall, pos, map);
         }
 
-        private static void PlaceDoor(Map map, IntVec3 pos)
+        internal static void PlaceDoor(Map map, IntVec3 pos)
         {
             ThingDef doorDef = DefDatabase<ThingDef>.GetNamedSilentFail("LC_ContainmentDoor") ?? ThingDefOf.Door;
             ThingDef stuff = doorDef.MadeFromStuff ? (GenStuff.DefaultStuffFor(doorDef) ?? ThingDefOf.Steel) : null;
@@ -527,7 +544,7 @@ namespace LCAnomalyStory.Sites
             GenSpawn.Spawn(door, pos, map);
         }
 
-        private static bool TryPlaceProp(
+        internal static bool TryPlaceProp(
             Map map,
             IntVec3 pos,
             string defName,
@@ -541,7 +558,7 @@ namespace LCAnomalyStory.Sites
             return placed != null;
         }
 
-        private static Thing TryPlaceCustomThing(
+        internal static Thing TryPlaceCustomThing(
             Map map,
             ThingDef def,
             IntVec3 pos,
@@ -583,7 +600,13 @@ namespace LCAnomalyStory.Sites
             return spawned;
         }
 
-        private static void TryDropStackNear(Map map, IntVec3 pos, ThingDef def, int count)
+        internal static void TryPlaceFieldLog(Map map, IntVec3 pos, int tier, HashSet<IntVec3> occupied)
+        {
+            Thing spawned = TryPlaceCustomThing(map, StoryThingDefOf.LCStory_BranchFieldLog, pos, Rot4.North, false, occupied);
+            spawned?.TryGetComp<CompBranchFieldLog>()?.SetTier(tier);
+        }
+
+        internal static void TryDropStackNear(Map map, IntVec3 pos, ThingDef def, int count)
         {
             if (map == null || def == null || count <= 0 || !pos.InBounds(map))
             {
@@ -1106,7 +1129,131 @@ namespace LCAnomalyStory.Sites
             }
         }
 
-        private static void TrySpawnFilth(Map map, IntVec3 pos, ThingDef filthDef)
+        internal static void DrawPerimeterWalls(
+            Map map,
+            CellRect rect,
+            HashSet<IntVec3> structuralBlocked,
+            System.Func<IntVec3, bool> doorPredicate,
+            System.Func<IntVec3, bool> damagedPredicate = null)
+        {
+            foreach (IntVec3 c in rect.EdgeCells)
+            {
+                if (!c.InBounds(map))
+                {
+                    continue;
+                }
+
+                structuralBlocked.Add(c);
+                if (doorPredicate != null && doorPredicate(c))
+                {
+                    PlaceDoor(map, c);
+                }
+                else
+                {
+                    PlaceWall(map, c, damagedPredicate != null && damagedPredicate(c));
+                }
+            }
+        }
+
+        internal static void DrawHorizontalPartition(
+            Map map,
+            int minX,
+            int maxX,
+            int z,
+            HashSet<IntVec3> structuralBlocked,
+            System.Func<int, bool> doorXPredicate = null,
+            System.Func<int, bool> gapXPredicate = null,
+            bool damagedChance = true)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (gapXPredicate != null && gapXPredicate(x))
+                {
+                    continue;
+                }
+
+                IntVec3 c = new IntVec3(x, 0, z);
+                if (!c.InBounds(map) || c.GetEdifice(map) != null)
+                {
+                    continue;
+                }
+
+                structuralBlocked.Add(c);
+                if (doorXPredicate != null && doorXPredicate(x))
+                {
+                    PlaceDoor(map, c);
+                }
+                else
+                {
+                    PlaceWall(map, c, damagedChance && Rand.Chance(0.25f));
+                }
+            }
+        }
+
+        internal static void DrawVerticalPartition(
+            Map map,
+            int x,
+            int minZ,
+            int maxZ,
+            HashSet<IntVec3> structuralBlocked,
+            System.Func<int, bool> doorZPredicate = null,
+            System.Func<int, bool> gapZPredicate = null,
+            bool damagedChance = true)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (gapZPredicate != null && gapZPredicate(z))
+                {
+                    continue;
+                }
+
+                IntVec3 c = new IntVec3(x, 0, z);
+                if (!c.InBounds(map) || c.GetEdifice(map) != null)
+                {
+                    continue;
+                }
+
+                structuralBlocked.Add(c);
+                if (doorZPredicate != null && doorZPredicate(z))
+                {
+                    PlaceDoor(map, c);
+                }
+                else
+                {
+                    PlaceWall(map, c, damagedChance && Rand.Chance(0.25f));
+                }
+            }
+        }
+
+        internal static List<IntVec3> CollectWalkableCells(Map map, CellRect area, HashSet<IntVec3> structuralBlocked)
+        {
+            var result = new List<IntVec3>();
+            foreach (IntVec3 c in area)
+            {
+                if (c.InBounds(map) && !structuralBlocked.Contains(c) && c.GetEdifice(map) == null)
+                {
+                    result.Add(c);
+                }
+            }
+            return result;
+        }
+
+        internal static void ScatterInteriorFilth(Map map, List<IntVec3> walkable, int count)
+        {
+            if (map == null || walkable == null || walkable.Count == 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                IntVec3 c = walkable.RandomElement();
+                ThingDef filth = Rand.Chance(0.55f) ? RimWorld.ThingDefOf.Filth_Blood : RimWorld.ThingDefOf.Filth_RubbleBuilding;
+                TrySpawnFilth(map, c, filth);
+            }
+        }
+
+        internal static void TrySpawnFilth(Map map, IntVec3 pos, ThingDef filthDef)
         {
             if (map != null && filthDef != null && pos.InBounds(map))
             {
