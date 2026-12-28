@@ -61,7 +61,7 @@
   <LCStory_Reward_CoreSuppression_Malkuth>Core Mastery (Control): All assigned employees +10% Move &amp; Work Speed</LCStory_Reward_CoreSuppression_Malkuth>
   <LCStory_Reward_CoreSuppression_Yesod>Core Mastery (Information): +15% Study Rate &amp; +25% bonus PE-Box chance</LCStory_Reward_CoreSuppression_Yesod>
   <LCStory_Reward_CoreSuppression_Hod>Core Mastery (Training): All departments +50% four-attribute work XP gain</LCStory_Reward_CoreSuppression_Hod>
-  <LCStory_Reward_CoreSuppression_Netzach>Core Mastery (Safety): All Department Cores -30% fuel &amp; built-in SP heal</LCStory_Reward_CoreSuppression_Netzach>
+  <LCStory_Reward_CoreSuppression_Netzach>Safety mastery reduces healing fuel costs by 30%. Pulses restore at least 15% sanity and 15 soul integrity.</LCStory_Reward_CoreSuppression_Netzach>
   <LCStory_Reward_CoreSuppression_Gebura>Core Mastery (Disciplinary): Facility E.G.O cap +1 &amp; Manager Bullets +2</LCStory_Reward_CoreSuppression_Gebura>
   <LCStory_Reward_CoreSuppression_Binah>Core Mastery (Extraction): Facility E.G.O PE-Box cost -20%, faster bullet recharge, free Re-Extraction &amp; -30% extraction cooldown</LCStory_Reward_CoreSuppression_Binah>
   <LCStory_ResearchManagedExternally>{0} is managed through company development.</LCStory_ResearchManagedExternally>

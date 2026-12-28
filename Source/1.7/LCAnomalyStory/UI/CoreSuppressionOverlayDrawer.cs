@@ -40,7 +40,7 @@ namespace LCAnomalyStory.UI
                 }
             }
 
-            Pawn activeBoss = FindActiveBossOnMap(Find.CurrentMap);
+            var activeBoss = CompSuppressionBoss.ActiveOn(Find.CurrentMap);
             if (activeBoss != null)
             {
                 DrawBossHealthBar(activeBoss);
@@ -116,34 +116,9 @@ namespace LCAnomalyStory.UI
             }
         }
 
-        private static Pawn FindActiveBossOnMap(Map map)
+        private static void DrawBossHealthBar(CompSuppressionBoss comp)
         {
-            var pawns = map?.mapPawns?.AllPawnsSpawned;
-            if (pawns == null)
-            {
-                return null;
-            }
-
-            for (int i = 0; i < pawns.Count; i++)
-            {
-                Pawn p = pawns[i];
-                if (p != null && !p.Dead && !p.Destroyed && p.TryGetComp<CompSuppressionBoss>() != null)
-                {
-                    return p;
-                }
-            }
-
-            return null;
-        }
-
-        private static void DrawBossHealthBar(Pawn boss)
-        {
-            CompSuppressionBoss comp = boss.TryGetComp<CompSuppressionBoss>();
-            if (comp == null)
-            {
-                return;
-            }
-
+            var boss = (Pawn)comp.parent;
             GameFont oldFont = Text.Font;
             TextAnchor oldAnchor = Text.Anchor;
             Color oldColor = GUI.color;

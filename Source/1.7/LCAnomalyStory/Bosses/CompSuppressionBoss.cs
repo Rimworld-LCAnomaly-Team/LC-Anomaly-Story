@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using LCAnomalyCore.GameComponent;
 using LCAnomalyCore.Patch;
 using LCAnomalyCore.Util;
@@ -14,6 +15,31 @@ namespace LCAnomalyStory.Bosses
     /// </summary>
     public class CompSuppressionBoss : ThingComp
     {
+        private static readonly ConditionalWeakTable<Map, List<CompSuppressionBoss>> bosses = new();
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (parent.Map == null) return;
+            var list = bosses.GetOrCreateValue(parent.Map);
+            if (!list.Contains(this)) list.Add(this);
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            if (map != null && bosses.TryGetValue(map, out var list)) list.Remove(this);
+            base.PostDeSpawn(map, mode);
+        }
+
+        internal static CompSuppressionBoss ActiveOn(Map map)
+        {
+            if (map != null && bosses.TryGetValue(map, out var list))
+                foreach (var boss in list)
+                    if (boss.parent is Pawn p && p.Map == map && p.Spawned && !p.Dead && !p.Destroyed)
+                        return boss;
+            return null;
+        }
+
         private int currentPhase = 1;
         private int ticksUntilAbility = 180;
 

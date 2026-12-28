@@ -103,14 +103,14 @@ namespace LCAnomalyStory.Components
                     return activeExaminationCache;
                 }
 
-                activeExaminationCache = DefDatabase<CompanyExaminationDef>.AllDefsListForReading
-                    .FirstOrDefault(def =>
-                    {
-                        ExaminationRuntime runtime;
-                        return examinations.TryGetValue(def.defName, out runtime)
-                            && runtime != null
-                            && runtime.status == ExaminationStatus.Active;
-                    });
+                // 空闲时只读已有考验的状态，避免每个游戏刻构建捕获委托并遍历全部 Def。
+                activeExaminationCache = null;
+                foreach (var entry in examinations)
+                {
+                    if (entry.Value?.status != ExaminationStatus.Active) continue;
+                    activeExaminationCache = DefDatabase<CompanyExaminationDef>.GetNamedSilentFail(entry.Key);
+                    if (activeExaminationCache != null) break;
+                }
                 return activeExaminationCache;
             }
         }

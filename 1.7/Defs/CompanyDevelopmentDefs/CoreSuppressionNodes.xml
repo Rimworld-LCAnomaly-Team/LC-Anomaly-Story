@@ -78,7 +78,7 @@
   <LCAnomalyStory.Defs.CompanyDevelopmentDef>
     <defName>LCStory_Node_SuppressNetzach</defName>
     <label>Safety Core Suppression</label>
-    <description>Overcome the Safety Team Core Suppression to permanently upgrade all Department Cores with -30% fuel consumption and built-in mental recovery.</description>
+    <description>Completing the Safety Team Core Suppression permanently reduces treatment fuel costs by 30%. Each core pulse restores at least 15% sanity and 15 soul integrity on contact.</description>
     <phase>4</phase>
     <displayOrder>82</displayOrder>
     <kind>StageGate</kind>
